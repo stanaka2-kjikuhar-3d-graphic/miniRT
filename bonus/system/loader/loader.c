@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/14 21:59:09 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/10/08 23:01:12 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/03 22:21:24 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,6 @@
 static const t_loader	g_loader[SCENE_INPUT_COUNT] = {\
 	[CAMERA_INPUT] = {load_camera}, \
 	[AMBIENT_LIGHT_INPUT] = {load_ambient_light}, \
-	[UNIFORM_INFINITE_LIGHT_INPUT] = {load_uniform_infinite_light}, \
 	[POINT_LIGHT_INPUT] = {load_point_light}, \
 	[SPOT_LIGHT_INPUT] = {load_spot_light}, \
 	[DIRECTIONAL_LIGHT_INPUT] = {load_directional_light}, \

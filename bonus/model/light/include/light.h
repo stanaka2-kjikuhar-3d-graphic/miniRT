@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/19 20:51:44 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/10/18 11:08:15 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/03 22:19:15 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,13 +36,6 @@ typedef struct s_ambient_light
 	t_color	color;
 	float	brightness;
 }	t_ambient_light;
-
-typedef struct s_uniform_infinite_light
-{
-	t_color	radiance;
-	t_color	color;
-	float	brightness;
-}	t_uniform_infinite_light;
 
 typedef struct s_point_light
 {
@@ -81,7 +74,6 @@ typedef struct s_directional_light
 enum e_light_type
 {
 	AMBIENT_LIGHT,
-	UNIFORM_INFINITE_LIGHT,
 	POINT_LIGHT,
 	SPOT_LIGHT,
 	DIRECTIONAL_LIGHT
@@ -94,7 +86,6 @@ typedef struct s_light
 	union
 	{
 		t_ambient_light				ambient;
-		t_uniform_infinite_light	uniform_infinite;
 		t_point_light				point;
 		t_spot_light				spot;
 		t_directional_light			directional;
@@ -111,7 +102,6 @@ void			set_directional_light(t_light_id id, t_vec3 dir);
 void			set_point_light(t_light_id id, t_vec3 pos);
 void			set_spot_light(\
 					t_light_id id, t_vec3 pos, t_vec3 dir, float outer_angle);
-void			set_uniform_infinite_light(t_light_id id);
 void			set_ambient_light_radiance(\
 					t_light_id id, t_color color, float brightness);
 void			set_directional_light_radiance(\
@@ -120,6 +110,5 @@ void			set_point_light_radiance(\
 					t_light_id id, t_color color, float brightness);
 void			set_spot_light_radiance(\
 					t_light_id id, t_color color, float brightness);
-void			set_uniform_infinite_light_radiance(\
-					t_light_id id, t_color color, float brightness);
+
 #endif

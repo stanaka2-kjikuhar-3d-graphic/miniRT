@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/13 22:41:07 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/10/26 21:24:22 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/03 07:27:14 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,12 +21,6 @@ typedef struct s_ambient_light_input
 	t_color	color;
 	float	brightness;
 }	t_ambient_light_input;
-
-typedef struct s_uniform_infinite_light_input
-{
-	t_color	color;
-	float	brightness;
-}	t_uniform_infinite_light_input;
 
 typedef struct s_point_light_input
 {

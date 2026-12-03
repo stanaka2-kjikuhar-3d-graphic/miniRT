@@ -6,7 +6,7 @@
 #    By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/05/14 13:25:37 by kjikuhar          #+#    #+#              #
-#    Updated: 2026/11/07 17:51:36 by stanaka2         ###   ########.fr        #
+#    Updated: 2026/12/03 07:27:48 by stanaka2         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -380,8 +380,7 @@ SRCS	+=	load_camera.c
 SRCS	+=	load_ambient_light.c \
 			load_point_light.c \
 			load_spot_light.c \
-			load_directional_light.c \
-			load_uniform_infinite_light.c
+			load_directional_light.c
 # loader/object
 SRCS	+=	load_sphere.c \
 			load_plane.c \
@@ -467,14 +466,12 @@ SRCS	+=	light.c \
 SRCS	+=	set_ambient_light.c \
 			set_directional_light.c \
 			set_point_light.c \
-			set_spot_light.c \
-			set_uniform_infinite_light.c
+			set_spot_light.c
 # model/light/radiance
 SRCS	+=	set_ambient_light_radiance.c \
 			set_directional_light_radiance.c \
 			set_point_light_radiance.c \
-			set_spot_light_radiance.c \
-			set_uniform_infinite_light_radiance.c
+			set_spot_light_radiance.c
 # model/light/radiance/internal
 SRCS	+=	set_dist_attenuation.c
 

@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/14 21:34:36 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/10/26 22:08:17 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/03 22:19:32 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,7 +52,6 @@ typedef struct s_scene_input
 		t_camera_input					camera;
 		// light
 		t_ambient_light_input			ambient_light;
-		t_uniform_infinite_light_input	uniform_infinite_light;
 		t_point_light_input				point_light;
 		t_spot_light_input				spot_light;
 		t_directional_light_input		directional_light;
