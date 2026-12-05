@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/17 16:31:30 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/05 10:26:20 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/05 18:19:26 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,8 +23,7 @@
 void	set_hit_record(t_ray const *ray, t_hit *hit)
 {
 	hit->material = get_material(hit->object->material_id);
-	hit->uv = calc_object_uv(hit->object, hit->point);
-	hit->color = calc_object_color(hit->object, hit->material, hit->uv);
+	hit->color = hit->material->albedo;
 	hit->normal = calc_object_normal(hit->object, ray, hit->point);
 	hit->shading_normal = hit->normal;
 	hit->is_front_face = true;

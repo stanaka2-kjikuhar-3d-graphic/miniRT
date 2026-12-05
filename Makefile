@@ -6,7 +6,7 @@
 #    By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/05/14 13:25:37 by kjikuhar          #+#    #+#              #
-#    Updated: 2026/12/05 12:03:21 by stanaka2         ###   ########.fr        #
+#    Updated: 2026/12/05 18:18:06 by stanaka2         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -186,11 +186,6 @@ SRC_DIRS	+= $(addprefix mandatory/, \
 							primitive $(addprefix primitive/, \
 								internal \
 							) \
-							uv_info $(addprefix uv_info/, \
-								uv_checker \
-								uv_layout \
-								uv_pattern \
-							) \
 						) \
 						viewport \
 						window \
@@ -311,16 +306,11 @@ SRCS	+=	parse_ambient_light.c \
 			parse_cylinder.c
 # parser/parse_setting/internal
 SRCS	+=	bind_field_value.c \
-			bind_material_fields.c \
 			count_split.c \
-			get_pattern_type.c \
 			is_option_id.c \
-			optional_fields.c \
 			parse_field.c \
-			parse_optional_fields.c \
 			parse_required_fields.c \
-			required_fields.c \
-			set_default_field_value.c
+			required_fields.c
 # parser/parse_settings
 SRCS	+=	parse_settings.c
 # parser/parse_settings/internal
@@ -340,8 +330,6 @@ SRCS	+=	parse_vec3.c \
 			parse_shininess.c \
 			parse_size.c \
 			parse_long.c \
-			parse_checker_count.c \
-			parse_checker_count_even.c
 # builder
 SRCS	+=	builder.c
 # builder/accelerator
@@ -404,15 +392,11 @@ SRCS	+=	phong_lighting_ambient.c \
 			phong_lighting_point.c \
 			phong_specular_dot.c
 # renderer/surface
-SRCS	+=	calc_object_color.c \
-			calc_object_normal.c \
-			calc_object_uv.c \
+SRCS	+=	calc_object_normal.c \
 			set_hit_record.c
 # renderer/surface/internal
 SRCS	+=	adjust_uv_range.c \
-			calc_primitive_normal.c \
-			calc_primitive_tbn.c \
-			calc_primitive_uv.c
+			calc_primitive_normal.c
 
 # model/camera
 SRCS	+=	camera.c \
@@ -473,21 +457,6 @@ SRCS	+=	get_primitive.c \
 			set_disc_primitive.c
 # model/object/primitive/internal
 SRCS	+=	build_primitive.c
-# model/object/uv_info/uv_checker
-SRCS	+=	get_uv_checker.c \
-			set_uv_checker.c
-# model/object/uv_info/uv_layout
-SRCS	+=	get_uv_layout.c \
-			set_uv_layout.c \
-			set_sphere_uv_layout.c \
-			set_plane_uv_layout.c \
-			set_cylinder_uv_layout.c \
-			set_disc_uv_layout.c
-# model/object/uv_info/uv_pattern
-SRCS	+=	get_uv_pattern.c \
-			set_uv_pattern.c \
-			set_disc_uv_pattern.c \
-			set_plane_uv_pattern.c
 
 # model/render_mode
 SRCS	+=	render_mode.c \

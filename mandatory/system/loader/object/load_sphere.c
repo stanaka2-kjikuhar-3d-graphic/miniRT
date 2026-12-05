@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/24 15:48:21 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/10/26 22:08:53 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/05 18:05:41 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,8 +33,6 @@ bool	load_sphere(t_scene_input const *scene_input)
 		return (false);
 	if (!set_object_material(id, &material))
 		return (false);
-	set_sphere_uv_layout(id, UV_DEFAULT);
-	set_uv_checker(id, input->checker_count);
 	set_sphere_aabb_info(id, &(input->sphere));
 	return (true);
 }

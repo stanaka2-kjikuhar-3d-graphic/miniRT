@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/23 23:56:42 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/11/06 06:40:29 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/05 18:19:30 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,7 +28,6 @@ typedef struct s_hit
 	float				t;
 	t_material const	*material;
 	t_vec3				point;
-	t_vec2				uv;
 	t_vec3				normal;
 	t_vec3				shading_normal;
 	t_color				color;

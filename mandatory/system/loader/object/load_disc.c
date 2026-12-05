@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/29 05:59:00 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/10/26 22:10:05 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/05 18:05:37 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,9 +33,6 @@ bool	load_disc(t_scene_input const *scene_input)
 		return (false);
 	if (!set_object_material(id, &material))
 		return (false);
-	set_disc_uv_layout(id, &(input->uv_layout));
-	set_uv_checker(id, input->checker_count);
-	set_disc_uv_pattern(id, input->pattern_size);
 	set_disc_aabb_info(id, &(input->disc));
 	return (true);
 }

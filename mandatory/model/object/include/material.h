@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/25 20:45:48 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/05 11:35:44 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/05 17:52:16 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,24 +20,10 @@
 
 typedef t_id	t_material_id;
 
-enum e_pattern_type
-{
-	PATTERN_SOLID,
-	PATTERN_CHECKER
-};
-
-typedef struct s_checker_color
-{
-	t_color	color1;
-	t_color	color2;
-}	t_checker_color;
-
 typedef struct s_material
 {
 	t_material_id		id;
-	enum e_pattern_type	pattern_type;
 	t_color				albedo;
-	t_checker_color		checker;
 	float				shininess;
 }	t_material;
 

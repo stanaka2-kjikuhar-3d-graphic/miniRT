@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/12 00:05:37 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/05 11:12:09 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/05 17:55:18 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,46 +52,11 @@ typedef struct s_disc
 	float	radius;
 }	t_disc;
 
-enum e_uv_type
-{
-	UV_DEFAULT,
-	UV_UPPER_CAP,
-	UV_LOWER_CAP,
-};
-
-typedef struct s_uv_layout
-{
-	enum e_uv_type	type;
-	float			aspect;
-	t_range			u_range;
-	t_range			v_range;
-}	t_uv_layout;
-
-typedef struct s_uv_checker
-{
-	t_ivec2	count;
-	t_vec2	size;
-}	t_uv_checker;
-
-typedef struct s_uv_pattern
-{
-	float	size;
-	t_vec2	scale;
-}	t_uv_pattern;
-
-typedef struct s_uv_info
-{
-	t_uv_layout		layout;
-	t_uv_checker	checker;
-	t_uv_pattern	pattern;
-}	t_uv_info;
-
 typedef struct s_object
 {
 	t_object_id		id;
 	t_material_id	material_id;
 	t_primitive		primitive;
-	t_uv_info		uv_info;
 	t_aabb_info		aabb_info;
 }	t_object;
 
@@ -110,17 +75,6 @@ bool				set_sphere_primitive(\
 t_material const	*get_object_material(t_object_id id);
 bool				set_object_material(\
 						t_object_id id, t_material const *material);
-t_uv_layout const	*get_uv_layout(t_object_id id);
-void				set_cylinder_uv_layout(t_object_id id, \
-						enum e_uv_type type, t_cylinder const *cylinder);
-void				set_disc_uv_layout(\
-						t_object_id id, t_uv_layout const *layout);
-void				set_plane_uv_layout(t_object_id id, enum e_uv_type type);
-void				set_sphere_uv_layout(t_object_id id, enum e_uv_type type);
-t_uv_checker const	*get_uv_checker(t_object_id id);
-void				set_uv_checker(t_object_id id, t_ivec2 checker_count);
-void				set_disc_uv_pattern(t_object_id id, float pattern_size);
-void				set_plane_uv_pattern(t_object_id id, float pattern_size);
 t_aabb_info const	*get_aabb_info(t_object_id id);
 void				set_cylinder_aabb_info(\
 						t_object_id id, t_cylinder const *cylinder);
