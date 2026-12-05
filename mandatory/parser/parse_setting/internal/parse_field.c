@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/19 22:51:27 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/05 10:22:21 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/05 12:06:59 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,5 @@ bool	parse_field(enum e_field_type type, \
 		return (parser.integer(element, value.integer));
 	else if (type == FIELD_LONG)
 		return (parser.long_integer(element, value.long_integer));
-	else if (type == FIELD_BOOL)
-		return (parser.boolean(element, value.boolean));
 	return (false);
 }

@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/21 07:23:58 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/05 10:21:28 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/05 12:05:09 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,6 +28,4 @@ void	bind_field_value(\
 		value->integer = ptr;
 	else if (type == FIELD_LONG)
 		value->long_integer = ptr;
-	else if (type == FIELD_BOOL)
-		value->boolean = ptr;
 }

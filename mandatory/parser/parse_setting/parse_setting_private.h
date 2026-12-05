@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/24 06:27:29 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/05 11:34:05 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/05 12:06:52 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,13 +30,9 @@ enum e_required_field
 	REQUIRED_BRIGHTNESS,
 	REQUIRED_FOV,
 	REQUIRED_DIAMETER,
-	REQUIRED_CENTER_DIAMETER,
-	REQUIRED_CAP_DIAMETER,
 	REQUIRED_HALF_HEIGHT,
 	REQUIRED_HEIGHT,
-	REQUIRED_COEFFICIENT,
-	REQUIRED_ANGLE,
-	REQUIRED_FIELD_COUNT,
+	REQUIRED_FIELD_COUNT
 };
 
 enum e_optional_field
@@ -60,7 +56,6 @@ enum e_field_type
 	FIELD_FLOAT,
 	FIELD_INT,
 	FIELD_LONG,
-	FIELD_BOOL,
 	FIELD_TEXTURE_ID
 };
 
@@ -71,7 +66,6 @@ typedef union u_field_parser
 	bool	(*floating_point)(char const *, float *);
 	bool	(*integer)(char const *, int *);
 	bool	(*long_integer)(char const *, long *);
-	bool	(*boolean)(char const *, bool *);
 }	t_field_parser;
 
 union u_field_value
@@ -81,7 +75,6 @@ union u_field_value
 	float			*floating_point;
 	int				*integer;
 	long			*long_integer;
-	bool			*boolean;
 };
 
 union u_default_field_value
@@ -91,7 +84,6 @@ union u_default_field_value
 	float			floating_point;
 	int				integer;
 	long			long_integer;
-	bool			boolean;
 };
 
 typedef struct s_required_field
