@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/16 20:33:12 by kjikuhar          #+#    #+#             */
-/*   Updated: 2026/10/04 21:55:35 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/05 10:48:58 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -66,6 +66,5 @@ both come from the v of calc_primitive_uv.c. See docs/primitive_tbn.md.
 static bool	is_left_hand_tbn_type(enum e_primitive_type type)
 {
 	return (type == UNIT_SPHERE || type == UNIT_CYLINDER \
-			|| type == UNIT_HYPERBOLOID || type == UNIT_PARABOLOID \
 			|| type == UNIT_DISC);
 }

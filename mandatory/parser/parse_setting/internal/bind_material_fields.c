@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/13 14:59:56 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/05 10:23:58 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/05 10:38:36 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,10 +21,6 @@ void	bind_material_fields(\
 							&(material->checker.color1));
 	bind_optional_field(fields, OPTIONAL_CHECKER_COLOR2, \
 							&(material->checker.color2));
-	bind_optional_field(fields, OPTIONAL_DIRECTX_NORMAL_MAP, \
-							&(material->directx_normal_map));
-	bind_optional_field(fields, OPTIONAL_BUMP_STRENGTH, \
-							&(material->bump_strength));
 	bind_optional_field(fields, OPTIONAL_METALNESS, &(material->metalness));
 	bind_optional_field(fields, OPTIONAL_SHININESS, &(material->shininess));
 	bind_optional_field(fields, OPTIONAL_REFLECTIVITY, \

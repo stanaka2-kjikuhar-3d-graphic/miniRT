@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/24 06:21:18 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/10/24 06:49:58 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/05 10:36:37 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,14 +22,9 @@ enum e_setting
 	SETTING_AMBIENT_LIGHT,
 	SETTING_CAMERA,
 	SETTING_POINT_LIGHT,
-	SETTING_SPOT_LIGHT,
-	SETTING_DIRECTIONAL_LIGHT,
 	SETTING_SPHERE,
 	SETTING_PLANE,
 	SETTING_CYLINDER,
-	SETTING_CONE,
-	SETTING_HYPERBOLOID,
-	SETTING_PARABOLOID,
 	SETTING_ID_COUNT
 };
 

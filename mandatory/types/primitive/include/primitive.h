@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/04 20:21:03 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/10/26 21:38:04 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/05 10:48:47 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,12 +26,6 @@ each shape is a unit form in local space, placed by to_world.
     UNIT_DISC          z = 0, x^2 + y^2 <= 1
     UNIT_SPHERE        x^2 + y^2 + z^2 = 1     z_range [-1, 1]
     UNIT_CYLINDER      x^2 + y^2       = 1     z_range [-1, 1]
-    UNIT_CONE          x^2 + y^2 - z^2 = 0     z_range [ 0, 1]
-    UNIT_HYPERBOLOID   x^2 + y^2 - z^2 = 1     z_range [-zc, zc]
-    UNIT_PARABOLOID    x^2 + y^2 - z   = 0     z_range [ 0, 1]
-
-  UNIT_HYPERBOLOID keeps zc per object: the unit form fixes both scales,
-  so the z bound cannot be normalized to 1 as well.
 
   INFINITE_PLANE keeps half_size per object for the same reason: u_size
   and v_size may be given one at a time, and an infinite half cannot be
@@ -44,10 +38,7 @@ enum e_primitive_type
 	UNIT_PLANE,
 	UNIT_DISC,
 	UNIT_SPHERE,
-	UNIT_CYLINDER,
-	UNIT_CONE,
-	UNIT_HYPERBOLOID,
-	UNIT_PARABOLOID,
+	UNIT_CYLINDER
 };
 
 typedef struct s_primitive

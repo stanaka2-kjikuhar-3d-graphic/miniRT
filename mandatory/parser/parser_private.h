@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/12 01:32:55 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/05 10:21:01 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/05 10:37:13 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,14 +29,9 @@ bool	parse_settings(t_list **line_list, t_list **scene_input);
 bool	parse_ambient_light(char const **elements, t_scene_input *input);
 bool	parse_point_light(char const **elements, t_scene_input *input);
 bool	parse_camera(char const **elements, t_scene_input *input);
-bool	parse_spot_light(char const **elements, t_scene_input *input);
-bool	parse_directional_light(char const **elements, t_scene_input *input);
 bool	parse_sphere(char const **elements, t_scene_input *input);
 bool	parse_plane(char const **elements, t_scene_input *input);
 bool	parse_cylinder(char const **elements, t_scene_input *input);
-bool	parse_cone(char const **elements, t_scene_input *input);
-bool	parse_hyperboloid(char const **elements, t_scene_input *input);
-bool	parse_paraboloid(char const **elements, t_scene_input *input);
 // parse_field
 bool	parse_color(char const *element, t_color *color);
 bool	parse_coordinate(char const *element, t_vec3 *coordinate);

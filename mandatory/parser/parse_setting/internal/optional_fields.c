@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/21 07:18:42 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/05 10:22:16 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/05 10:56:27 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,14 +35,6 @@ static const t_optional_field	g_optional_fields[OPTIONAL_FIELD_COUNT] = {\
 		.parser = {.color = parse_color}, \
 		.value = {.color = NULL}, \
 		.default_value = {.color = {.r = 1.0f, .g = 1.0f, .b = 1.0f}}, \
-	}, \
-	[OPTIONAL_DIRECTX_NORMAL_MAP] = {\
-		.key = "directx_normal_map", \
-		.format_msg = "directx_normal_map=true/false", \
-		.field_type = FIELD_BOOL, \
-		.parser = {.boolean = parse_bool}, \
-		.value = {.boolean = NULL}, \
-		.default_value = {.boolean = false}, \
 	}, \
 	[OPTIONAL_BUMP_STRENGTH] = {\
 		.key = "bump_strength", \

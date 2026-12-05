@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/14 21:59:09 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/03 22:21:24 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/05 10:35:04 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,15 +23,10 @@ static const t_loader	g_loader[SCENE_INPUT_COUNT] = {\
 	[CAMERA_INPUT] = {load_camera}, \
 	[AMBIENT_LIGHT_INPUT] = {load_ambient_light}, \
 	[POINT_LIGHT_INPUT] = {load_point_light}, \
-	[SPOT_LIGHT_INPUT] = {load_spot_light}, \
-	[DIRECTIONAL_LIGHT_INPUT] = {load_directional_light}, \
 	[SPHERE_INPUT] = {load_sphere}, \
 	[PLANE_INPUT] = {load_plane}, \
 	[CYLINDER_INPUT] = {load_cylinder}, \
-	[DISC_INPUT] = {load_disc}, \
-	[CONE_INPUT] = {load_cone}, \
-	[HYPERBOLOID_INPUT] = {load_hyperboloid}, \
-	[PARABOLOID_INPUT] = {load_paraboloid},
+	[DISC_INPUT] = {load_disc}
 };
 
 bool	loader(t_list **scene_input)

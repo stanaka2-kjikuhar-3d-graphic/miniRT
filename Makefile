@@ -6,7 +6,7 @@
 #    By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/05/14 13:25:37 by kjikuhar          #+#    #+#              #
-#    Updated: 2026/12/05 10:28:29 by stanaka2         ###   ########.fr        #
+#    Updated: 2026/12/05 10:47:05 by stanaka2         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -305,15 +305,10 @@ SRCS	+=	read_next_line.c \
 # parser/parse_setting
 SRCS	+=	parse_ambient_light.c \
 			parse_point_light.c \
-			parse_spot_light.c \
-			parse_directional_light.c \
 			parse_camera.c \
 			parse_plane.c \
 			parse_sphere.c \
-			parse_cylinder.c \
-			parse_cone.c \
-			parse_hyperboloid.c \
-			parse_paraboloid.c
+			parse_cylinder.c
 # parser/parse_setting/internal
 SRCS	+=	bind_field_value.c \
 			bind_material_fields.c \
@@ -368,17 +363,12 @@ SRCS	+=	loader.c
 SRCS	+=	load_camera.c
 # loader/light
 SRCS	+=	load_ambient_light.c \
-			load_point_light.c \
-			load_spot_light.c \
-			load_directional_light.c
+			load_point_light.c
 # loader/object
 SRCS	+=	load_sphere.c \
 			load_plane.c \
 			load_cylinder.c \
-			load_disc.c \
-			load_cone.c \
-			load_hyperboloid.c \
-			load_paraboloid.c
+			load_disc.c
 # loader/object/internal
 SRCS	+=	expand_to_material.c \
 			calc_cap_disc.c
@@ -414,13 +404,10 @@ SRCS	+=	phong_lighting.c
 # renderer/lighting/attenuation
 SRCS	+=	calc_dist_attenuation.c \
 			calc_point_light_attenuation.c \
-			calc_spot_light_attenuation.c \
 			check_cutoff.c
 # renderer/lighting/phong
 SRCS	+=	phong_lighting_ambient.c \
-			phong_lighting_directional.c \
 			phong_lighting_point.c \
-			phong_lighting_spot.c \
 			phong_specular_dot.c
 # renderer/surface
 SRCS	+=	calc_object_color.c \
@@ -451,14 +438,10 @@ SRCS	+=	light.c \
 			light_id.c
 # model/light/type
 SRCS	+=	set_ambient_light.c \
-			set_directional_light.c \
-			set_point_light.c \
-			set_spot_light.c
+			set_point_light.c
 # model/light/radiance
 SRCS	+=	set_ambient_light_radiance.c \
-			set_directional_light_radiance.c \
-			set_point_light_radiance.c \
-			set_spot_light_radiance.c
+			set_point_light_radiance.c
 # model/light/radiance/internal
 SRCS	+=	set_dist_attenuation.c
 
@@ -479,10 +462,7 @@ SRCS	+=	get_aabb_info.c \
 			set_sphere_aabb_info.c \
 			set_plane_aabb_info.c \
 			set_cylinder_aabb_info.c \
-			set_disc_aabb_info.c \
-			set_cone_aabb_info.c \
-			set_hyperboloid_aabb_info.c \
-			set_paraboloid_aabb_info.c
+			set_disc_aabb_info.c
 # model/object/aabb_info/internal
 SRCS	+=	mul_extent.c
 # model/object/material
@@ -496,10 +476,7 @@ SRCS	+=	get_primitive.c \
 			set_sphere_primitive.c \
 			set_plane_primitive.c \
 			set_cylinder_primitive.c \
-			set_disc_primitive.c \
-			set_cone_primitive.c \
-			set_hyperboloid_primitive.c \
-			set_paraboloid_primitive.c
+			set_disc_primitive.c
 # model/object/primitive/internal
 SRCS	+=	build_primitive.c
 # model/object/uv_info/uv_checker
@@ -511,10 +488,7 @@ SRCS	+=	get_uv_layout.c \
 			set_sphere_uv_layout.c \
 			set_plane_uv_layout.c \
 			set_cylinder_uv_layout.c \
-			set_disc_uv_layout.c \
-			set_cone_uv_layout.c \
-			set_hyperboloid_uv_layout.c \
-			set_paraboloid_uv_layout.c
+			set_disc_uv_layout.c
 # model/object/uv_info/uv_pattern
 SRCS	+=	get_uv_pattern.c \
 			set_uv_pattern.c \

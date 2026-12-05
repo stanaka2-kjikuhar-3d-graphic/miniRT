@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/16 19:25:41 by kjikuhar          #+#    #+#             */
-/*   Updated: 2026/10/25 17:09:44 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/05 10:54:02 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -71,10 +71,6 @@ static t_vec2	lateral_uv(t_primitive const *prim, t_vec3 p)
 					+ M_PI_2) / M_PI);
 	else if (prim->type == UNIT_CYLINDER)
 		uv.v = 0.5f - p.z / 2.0f;
-	else if (prim->type == UNIT_HYPERBOLOID)
-		uv.v = 0.5f - p.z / (2.0f * prim->z_range.max);
-	else if (prim->type == UNIT_PARABOLOID)
-		uv.v = 1.0f - p.z;
 	else
 		uv.v = p.z;
 	return (uv);

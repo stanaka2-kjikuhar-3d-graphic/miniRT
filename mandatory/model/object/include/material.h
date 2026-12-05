@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/25 20:45:48 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/05 10:24:42 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/05 10:56:21 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,7 +46,6 @@ typedef struct s_material
 	t_checker_color		checker;
 	enum e_normal_type	normal_type;
 	float				bump_strength;
-	bool				directx_normal_map;
 	bool				metalness;
 	float				shininess;
 	float				reflectivity;
