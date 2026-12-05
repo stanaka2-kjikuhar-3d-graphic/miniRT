@@ -6,7 +6,7 @@
 #    By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/05/14 13:25:37 by kjikuhar          #+#    #+#              #
-#    Updated: 2026/12/05 10:47:05 by stanaka2         ###   ########.fr        #
+#    Updated: 2026/12/05 11:44:07 by stanaka2         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -340,8 +340,6 @@ SRCS	+=	parse_vec3.c \
 			parse_angle.c \
 			parse_bool.c \
 			parse_shininess.c \
-			parse_reflectivity.c \
-			parse_ior.c \
 			parse_size.c \
 			parse_long.c \
 			parse_checker_count.c \
@@ -381,8 +379,6 @@ SRCS	+=	renderer.c \
 SRCS	+=	raytrace.c \
 			phong_pixel.c \
 			trace_ray.c \
-			calc_weights.c \
-			spawn_ray.c \
 			calc_ray.c
 # renderer/intersection
 SRCS	+=	find_closest_hit.c \

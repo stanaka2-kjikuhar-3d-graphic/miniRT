@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/09 22:31:56 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/05 10:39:03 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/05 11:34:49 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,10 +22,7 @@ t_material_input	calc_cap_disc_material(t_material const *material)
 		.albedo = material->albedo, \
 		.pattern_type = material->pattern_type, \
 		.checker = material->checker, \
-		.metalness = material->metalness, \
 		.shininess = material->shininess, \
-		.reflectivity = material->reflectivity, \
-		.ior = material->ior \
 	});
 }
 

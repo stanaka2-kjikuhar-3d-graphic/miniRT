@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/30 16:39:37 by kjikuhar          #+#    #+#             */
-/*   Updated: 2026/11/03 19:26:56 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/05 11:44:00 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,18 +19,7 @@
 
 # include "../renderer_private.h"
 
-typedef struct s_weights
-{
-	float	local;
-	float	reflected;
-	float	refracted;
-}	t_weights;
-
 t_ray		calc_ray(t_ivec2 pixel, uint32_t *seed);
-t_color		trace_ray(t_ray ray, int depth);
-t_weights	calc_weights(t_ray const *ray, t_hit const *hit, int depth);
-float		calc_sin2_transmitted(t_ray const *ray, t_hit const *hit);
-t_ray		calc_reflect_ray(t_ray const *ray, t_hit const *hit);
-t_ray		calc_refract_ray(t_ray const *ray, t_hit const *hit);
+t_color		trace_ray(t_ray ray);
 
 #endif

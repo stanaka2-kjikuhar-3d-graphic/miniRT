@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/21 07:18:42 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/05 11:11:15 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/05 11:34:29 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,14 +36,6 @@ static const t_optional_field	g_optional_fields[OPTIONAL_FIELD_COUNT] = {\
 		.value = {.color = NULL}, \
 		.default_value = {.color = {.r = 1.0f, .g = 1.0f, .b = 1.0f}}, \
 	}, \
-	[OPTIONAL_METALNESS] = {\
-		.key = "metalness", \
-		.format_msg = "metalness=true/false", \
-		.field_type = FIELD_BOOL, \
-		.parser = {.boolean = parse_bool}, \
-		.value = {.boolean = NULL}, \
-		.default_value = {.boolean = false}, \
-	}, \
 	[OPTIONAL_SHININESS] = {\
 		.key = "shininess", \
 		.format_msg = "shininess=x [0.0 <= x]", \
@@ -51,22 +43,6 @@ static const t_optional_field	g_optional_fields[OPTIONAL_FIELD_COUNT] = {\
 		.parser = {.floating_point = parse_shininess}, \
 		.value = {.floating_point = NULL}, \
 		.default_value = {.floating_point = DEFAULT_SHININESS}, \
-	}, \
-	[OPTIONAL_REFLECTIVITY] = {\
-		.key = "reflectivity", \
-		.format_msg = "reflectivity=x [0.0 <= x <= 1.0]", \
-		.field_type = FIELD_FLOAT, \
-		.parser = {.floating_point = parse_reflectivity}, \
-		.value = {.floating_point = NULL}, \
-		.default_value = {.floating_point = DEFAULT_REFLECTIVITY}, \
-	}, \
-	[OPTIONAL_IOR] = {\
-		.key = "ior", \
-		.format_msg = "ior=x [0.0 <= x]", \
-		.field_type = FIELD_FLOAT, \
-		.parser = {.floating_point = parse_ior}, \
-		.value = {.floating_point = NULL}, \
-		.default_value = {.floating_point = DEFAULT_IOR}, \
 	}, \
 	[OPTIONAL_PATTERN_SIZE] = {\
 		.key = "pattern_size", \

@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/12 01:32:55 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/05 10:37:13 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/05 11:43:28 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,8 +45,6 @@ bool	parse_vec3(char const *s, t_vec3 *vector);
 bool	parse_size(char const *element, float *size);
 bool	parse_bool(char const *element, bool *boolean);
 bool	parse_shininess(char const *element, float *shininess);
-bool	parse_reflectivity(char const *element, float *reflectivity);
-bool	parse_ior(char const *element, float *ior);
 bool	parse_long(char const *element, long *num);
 bool	parse_checker_count(char const *element, int *checker_count);
 bool	parse_checker_count_even(char const *element, int *checker_count);

@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/25 20:45:48 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/05 11:05:32 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/05 11:35:44 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,23 +32,13 @@ typedef struct s_checker_color
 	t_color	color2;
 }	t_checker_color;
 
-enum e_normal_type
-{
-	NORMAL_OBJECT,
-};
-
 typedef struct s_material
 {
 	t_material_id		id;
 	enum e_pattern_type	pattern_type;
 	t_color				albedo;
 	t_checker_color		checker;
-	enum e_normal_type	normal_type;
-	float				bump_strength;
-	bool				metalness;
 	float				shininess;
-	float				reflectivity;
-	float				ior;
 }	t_material;
 
 t_material const	*get_material(t_material_id id);

@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/13 22:41:30 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/05 11:07:21 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/05 11:22:37 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,10 +25,7 @@ typedef struct s_material_input
 	t_color				albedo;
 	enum e_pattern_type	pattern_type;
 	t_checker_color		checker;
-	bool				metalness;
 	float				shininess;
-	float				reflectivity;
-	float				ior;
 }	t_material_input;
 
 typedef struct s_sphere_input
