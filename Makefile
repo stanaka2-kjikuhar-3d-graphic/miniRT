@@ -6,7 +6,7 @@
 #    By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/05/14 13:25:37 by kjikuhar          #+#    #+#              #
-#    Updated: 2026/12/03 07:27:48 by stanaka2         ###   ########.fr        #
+#    Updated: 2026/12/05 10:28:29 by stanaka2         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -108,9 +108,9 @@ INCLUDE_DIRS	:=	mandatory/include
 
 else
 
-INCLUDE_DIRS	:=	bonus \
+INCLUDE_DIRS	:=	mandatory \
 					$(addsuffix /include, \
-						$(addprefix bonus/, \
+						$(addprefix mandatory/, \
 							logger \
 							controller/hook \
 							parser \
@@ -155,8 +155,8 @@ ifeq ($(BUILD_TARGET), mandatory)
 SRC_DIRS	:= mandatory/src
 
 else
-SRC_DIRS	:= bonus
-SRC_DIRS	+= $(addprefix bonus/, \
+SRC_DIRS	:= mandatory
+SRC_DIRS	+= $(addprefix mandatory/, \
 					$(addprefix controller/, \
 						hook \
 					) \
@@ -169,7 +169,6 @@ SRC_DIRS	+= $(addprefix bonus/, \
 						) \
 						image $(addprefix image/, \
 							internal \
-							texture \
 							window_buffer \
 						) \
 						light $(addprefix light/, \
@@ -284,13 +283,6 @@ SRCS	+=	calc_image_uv_pixel.c \
 			get_image_pixel_addr.c \
 			get_image_pixel.c \
 			get_image_uv_pixel.c
-# model/image/texture
-SRCS	+=	get_texture_pixel.c \
-			get_texture_size.c \
-			get_texture_uv_pixel.c \
-			texture_id.c \
-			texture.c \
-			create_texture_image.c
 # model/image/window_buffer
 SRCS	+=	get_window_buffer_pixel.c \
 			put_color_window_buffer.c \
@@ -326,7 +318,6 @@ SRCS	+=	parse_ambient_light.c \
 SRCS	+=	bind_field_value.c \
 			bind_material_fields.c \
 			count_split.c \
-			get_normal_type.c \
 			get_pattern_type.c \
 			is_option_id.c \
 			optional_fields.c \
@@ -352,7 +343,6 @@ SRCS	+=	parse_vec3.c \
 			parse_fov.c \
 			parse_half_size.c \
 			parse_angle.c \
-			parse_texture.c \
 			parse_bool.c \
 			parse_shininess.c \
 			parse_reflectivity.c \
@@ -433,11 +423,8 @@ SRCS	+=	phong_lighting_ambient.c \
 			phong_lighting_spot.c \
 			phong_specular_dot.c
 # renderer/surface
-SRCS	+=	calc_bump_mapping.c \
-			calc_normal_mapping.c \
-			calc_object_color.c \
+SRCS	+=	calc_object_color.c \
 			calc_object_normal.c \
-			calc_object_tbn.c \
 			calc_object_uv.c \
 			set_hit_record.c
 # renderer/surface/internal
