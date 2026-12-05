@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/07 22:31:52 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/10/26 22:11:59 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/05 11:14:53 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,19 +22,17 @@
 void	set_plane_aabb_info(t_object_id id, t_plane const *plane)
 {
 	t_aabb_info	aabb_info;
-	t_vec2		half_size;
 	t_mat3		basis;
 	t_vec3		extent;
 
-	half_size = plane->half_size;
 	basis = mat3_build_onb(plane->normal);
 	extent = vec3(\
-		mul_extent(half_size.u, fabsf(basis.row[X_AXIS].u)) \
-			+ mul_extent(half_size.v, fabsf(basis.row[X_AXIS].v)), \
-		mul_extent(half_size.u, fabsf(basis.row[Y_AXIS].u)) \
-			+ mul_extent(half_size.v, fabsf(basis.row[Y_AXIS].v)), \
-		mul_extent(half_size.u, fabsf(basis.row[Z_AXIS].u)) \
-			+ mul_extent(half_size.v, fabsf(basis.row[Z_AXIS].v)) \
+		mul_extent(INFINITY, fabsf(basis.row[X_AXIS].u)) \
+			+ mul_extent(INFINITY, fabsf(basis.row[X_AXIS].v)), \
+		mul_extent(INFINITY, fabsf(basis.row[Y_AXIS].u)) \
+			+ mul_extent(INFINITY, fabsf(basis.row[Y_AXIS].v)), \
+		mul_extent(INFINITY, fabsf(basis.row[Z_AXIS].u)) \
+			+ mul_extent(INFINITY, fabsf(basis.row[Z_AXIS].v)) \
 	);
 	aabb_info.aabb = calc_aabb_from_extent(plane->center, extent);
 	aabb_info.centroid = calc_aabb_centroid(&(aabb_info.aabb));

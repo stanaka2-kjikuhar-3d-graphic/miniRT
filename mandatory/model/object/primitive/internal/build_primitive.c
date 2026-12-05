@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/07 01:12:33 by kjikuhar          #+#    #+#             */
-/*   Updated: 2026/10/26 21:09:21 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/05 11:14:28 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,9 +47,7 @@ bool	build_primitive(t_primitive_frame const *frame, t_primitive *result)
 			&(frame->basis), frame->origin, frame->scale);
 	result->to_local = mat4_world_to_local(\
 			&(frame->basis), frame->origin, frame->scale);
-	if (frame->type == INFINITE_PLANE)
-		result->half_size = frame->half_size;
-	else if (is_quadric_primitive(frame->type))
+	if (is_quadric_primitive(frame->type))
 		result->z_range = frame->z_range;
 	return (true);
 }

@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/16 19:25:41 by kjikuhar          #+#    #+#             */
-/*   Updated: 2026/12/05 10:54:02 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/05 11:08:34 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,7 +28,7 @@ t_vec2	calc_primitive_uv(\
 	t_vec3	local;
 
 	local = mat4_transform_point(&(prim->to_local), point);
-	if (prim->type == INFINITE_PLANE || prim->type == UNIT_PLANE)
+	if (prim->type == INFINITE_PLANE)
 		return (plane_uv(local, uv->pattern.scale));
 	else if (prim->type == UNIT_DISC)
 		return (disc_uv(local, uv->layout.type));

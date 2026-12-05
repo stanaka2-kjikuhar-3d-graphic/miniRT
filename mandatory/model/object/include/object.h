@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/12 00:05:37 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/05 10:44:54 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/05 11:12:09 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,7 +35,6 @@ typedef struct s_plane
 {
 	t_vec3	center;
 	t_vec3	normal;
-	t_vec2	half_size;
 }	t_plane;
 
 typedef struct s_cylinder
@@ -121,8 +120,7 @@ void				set_sphere_uv_layout(t_object_id id, enum e_uv_type type);
 t_uv_checker const	*get_uv_checker(t_object_id id);
 void				set_uv_checker(t_object_id id, t_ivec2 checker_count);
 void				set_disc_uv_pattern(t_object_id id, float pattern_size);
-void				set_plane_uv_pattern(\
-						t_object_id id, float pattern_size, t_vec2 half_size);
+void				set_plane_uv_pattern(t_object_id id, float pattern_size);
 t_aabb_info const	*get_aabb_info(t_object_id id);
 void				set_cylinder_aabb_info(\
 						t_object_id id, t_cylinder const *cylinder);

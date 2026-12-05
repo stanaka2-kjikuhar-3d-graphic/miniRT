@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/24 06:27:29 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/05 10:27:40 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/05 11:10:47 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,17 +44,11 @@ enum e_optional_field
 	OPTIONAL_TEXTURE,
 	OPTIONAL_CHECKER_COLOR1,
 	OPTIONAL_CHECKER_COLOR2,
-	OPTIONAL_BUMP_MAP,
-	OPTIONAL_NORMAL_MAP,
-	OPTIONAL_DIRECTX_NORMAL_MAP,
-	OPTIONAL_BUMP_STRENGTH,
 	OPTIONAL_METALNESS,
 	OPTIONAL_SHININESS,
 	OPTIONAL_REFLECTIVITY,
 	OPTIONAL_IOR,
 	OPTIONAL_PATTERN_SIZE,
-	OPTIONAL_U_SIZE,
-	OPTIONAL_V_SIZE,
 	OPTIONAL_CHECKER_COUNT_U,
 	OPTIONAL_CHECKER_COUNT_V,
 	OPTIONAL_CHECKER_COUNT_U_EVEN,

@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/06 22:02:06 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/10/26 22:12:42 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/05 11:14:12 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,7 +30,6 @@ typedef struct s_primitive_frame
 	union
 	{
 		t_range				z_range;
-		t_vec2				half_size;
 	};
 }	t_primitive_frame;
 

@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/16 20:33:12 by kjikuhar          #+#    #+#             */
-/*   Updated: 2026/12/05 10:48:58 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/05 11:08:51 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,7 +43,7 @@ static t_vec3	calc_local_tangent(\
 {
 	t_vec3	local;
 
-	if (prim->type == INFINITE_PLANE || prim->type == UNIT_PLANE)
+	if (prim->type == INFINITE_PLANE)
 		return (vec3(1.0f, 0.0f, 0.0f));
 	local = mat4_transform_point(&(prim->to_local), point);
 	if (local.x * local.x + local.y * local.y < EPSILON * EPSILON)

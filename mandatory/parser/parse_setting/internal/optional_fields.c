@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/21 07:18:42 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/05 10:56:27 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/05 11:11:15 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,14 +35,6 @@ static const t_optional_field	g_optional_fields[OPTIONAL_FIELD_COUNT] = {\
 		.parser = {.color = parse_color}, \
 		.value = {.color = NULL}, \
 		.default_value = {.color = {.r = 1.0f, .g = 1.0f, .b = 1.0f}}, \
-	}, \
-	[OPTIONAL_BUMP_STRENGTH] = {\
-		.key = "bump_strength", \
-		.format_msg = "bump_strength=x [0.0 < x]", \
-		.field_type = FIELD_FLOAT, \
-		.parser = {.floating_point = parse_size}, \
-		.value = {.floating_point = NULL}, \
-		.default_value = {.floating_point = DEFAULT_BUMP_STRENGTH}, \
 	}, \
 	[OPTIONAL_METALNESS] = {\
 		.key = "metalness", \
@@ -83,22 +75,6 @@ static const t_optional_field	g_optional_fields[OPTIONAL_FIELD_COUNT] = {\
 		.parser = {.floating_point = parse_size}, \
 		.value = {.floating_point = NULL}, \
 		.default_value = {.floating_point = DEFAULT_PATTERN_SIZE}, \
-	}, \
-	[OPTIONAL_U_SIZE] = {\
-		.key = "u_size", \
-		.format_msg = "u_size=x [0.0 < x]", \
-		.field_type = FIELD_FLOAT, \
-		.parser = {.floating_point = parse_half_size}, \
-		.value = {.floating_point = NULL}, \
-		.default_value = {.floating_point = INFINITY}, \
-	}, \
-	[OPTIONAL_V_SIZE] = {\
-		.key = "v_size", \
-		.format_msg = "v_size=x [0.0 < x]", \
-		.field_type = FIELD_FLOAT, \
-		.parser = {.floating_point = parse_half_size}, \
-		.value = {.floating_point = NULL}, \
-		.default_value = {.floating_point = INFINITY}, \
 	}, \
 	[OPTIONAL_CHECKER_COUNT_U] = {\
 		.key = "checker_count_u", \

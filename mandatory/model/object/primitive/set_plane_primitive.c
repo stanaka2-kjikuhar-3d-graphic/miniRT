@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/06 21:30:03 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/10/18 09:59:18 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/05 11:14:38 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,18 +24,8 @@ bool	set_plane_primitive(t_object_id id, t_plane const *plane)
 	t_primitive_frame	frame;
 	t_primitive			prim;
 
-	if (isfinite(plane->half_size.x) \
-		&& isfinite(plane->half_size.y))
-	{
-		frame.type = UNIT_PLANE;
-		frame.scale = vec3(plane->half_size.x, plane->half_size.y, 1.0f);
-	}
-	else
-	{
-		frame.type = INFINITE_PLANE;
-		frame.scale = vec3(1.0f, 1.0f, 1.0f);
-		frame.half_size = plane->half_size;
-	}
+	frame.type = INFINITE_PLANE;
+	frame.scale = vec3(1.0f, 1.0f, 1.0f);
 	frame.basis = mat3_build_onb(plane->normal);
 	frame.origin = plane->center;
 	if (!build_primitive(&frame, &prim))

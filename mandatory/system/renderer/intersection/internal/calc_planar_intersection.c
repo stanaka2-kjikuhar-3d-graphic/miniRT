@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/07 02:12:47 by kjikuhar          #+#    #+#             */
-/*   Updated: 2026/10/26 21:49:47 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/05 11:08:21 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,8 +36,6 @@ float	calc_planar_intersection(t_primitive const *prim, t_ray const *local)
 	{
 		return (NAN);
 	}
-	else if (prim->type == UNIT_PLANE && (1.0f < x || 1.0f < y))
-		return (NAN);
 	else if (prim->type == UNIT_DISC && (1.0f < x * x + y * y))
 		return (NAN);
 	return (t);

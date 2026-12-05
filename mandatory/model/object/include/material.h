@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/25 20:45:48 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/05 10:56:21 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/05 11:05:32 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,6 @@ typedef t_id	t_material_id;
 enum e_pattern_type
 {
 	PATTERN_SOLID,
-	PATTERN_TEXTURE,
 	PATTERN_CHECKER
 };
 

@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/04 20:21:03 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/05 10:48:47 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/05 11:07:39 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,7 +35,6 @@ each shape is a unit form in local space, placed by to_world.
 enum e_primitive_type
 {
 	INFINITE_PLANE,
-	UNIT_PLANE,
 	UNIT_DISC,
 	UNIT_SPHERE,
 	UNIT_CYLINDER

@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/10 20:22:24 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/05 10:27:15 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/05 11:10:57 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -66,8 +66,6 @@ static bool	parse_plane_optional(\
 	init_optional_fields(fields);
 	bind_material_fields(fields, &(input->material));
 	bind_optional_field(fields, OPTIONAL_PATTERN_SIZE, &(input->pattern_size));
-	bind_optional_field(fields, OPTIONAL_U_SIZE, &(input->plane.half_size.u));
-	bind_optional_field(fields, OPTIONAL_V_SIZE, &(input->plane.half_size.v));
 	bind_optional_field(fields, OPTIONAL_CHECKER_COUNT_U_EVEN, \
 							&(input->checker_count.u));
 	bind_optional_field(fields, OPTIONAL_CHECKER_COUNT_V_EVEN, \

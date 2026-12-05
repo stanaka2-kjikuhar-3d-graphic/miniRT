@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/24 15:48:24 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/10/26 22:10:10 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/05 11:11:58 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,7 +35,7 @@ bool	load_plane(t_scene_input const *scene_input)
 		return (false);
 	set_plane_uv_layout(id, UV_DEFAULT);
 	set_uv_checker(id, input->checker_count);
-	set_plane_uv_pattern(id, input->pattern_size, input->plane.half_size);
+	set_plane_uv_pattern(id, input->pattern_size);
 	set_plane_aabb_info(id, &(input->plane));
 	return (true);
 }

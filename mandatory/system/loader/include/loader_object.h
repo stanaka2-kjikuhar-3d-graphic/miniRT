@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/13 22:41:30 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/05 10:38:30 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/05 11:07:21 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,7 +44,6 @@ typedef struct s_plane_input
 	t_material_input	material;
 	float				pattern_size;
 	t_ivec2				checker_count;
-	t_vec2				half_size;
 }	t_plane_input;
 
 typedef struct s_cylinder_input
