@@ -6,7 +6,7 @@
 #    By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/05/14 13:25:37 by kjikuhar          #+#    #+#              #
-#    Updated: 2026/12/05 18:18:06 by stanaka2         ###   ########.fr        #
+#    Updated: 2026/12/06 17:26:59 by stanaka2         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -328,8 +328,7 @@ SRCS	+=	parse_vec3.c \
 			parse_fov.c \
 			parse_half_size.c \
 			parse_shininess.c \
-			parse_size.c \
-			parse_long.c \
+			parse_size.c
 # builder
 SRCS	+=	builder.c
 # builder/accelerator
@@ -359,8 +358,7 @@ SRCS	+=	expand_to_material.c \
 
 # renderer
 SRCS	+=	renderer.c \
-			render_pixel.c \
-			get_buffering_mode.c
+			render_pixel.c
 # renderer/raytracer
 SRCS	+=	raytrace.c \
 			phong_pixel.c \
@@ -395,8 +393,7 @@ SRCS	+=	phong_lighting_ambient.c \
 SRCS	+=	calc_object_normal.c \
 			set_hit_record.c
 # renderer/surface/internal
-SRCS	+=	adjust_uv_range.c \
-			calc_primitive_normal.c
+SRCS	+=	calc_primitive_normal.c
 
 # model/camera
 SRCS	+=	camera.c \
@@ -470,7 +467,6 @@ SRCS	+=	viewport.c \
 			refresh_viewport.c \
 			viewport_fov.c \
 			viewport_resolution.c \
-			set_sample_count.c \
 			switch_viewport_interpolation.c
 
 # logger

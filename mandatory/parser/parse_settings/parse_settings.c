@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/09 22:43:09 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/05 10:36:48 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/06 17:42:31 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,7 +32,8 @@ static const t_setting_parser	g_setting_parsers[SETTING_ID_COUNT] = {\
 		= {"A", ERROR_ID_NO_A, ERROR_ID_DUP_A, parse_ambient_light}, \
 	[SETTING_CAMERA] \
 		= {"C", ERROR_ID_NO_C, ERROR_ID_DUP_C, parse_camera}, \
-	[SETTING_POINT_LIGHT] = {"L", ERROR_ID_NO_L, NULL, parse_point_light}, \
+	[SETTING_POINT_LIGHT] \
+		= {"L", ERROR_ID_NO_L, ERROR_ID_DUP_L, parse_point_light}, \
 	[SETTING_SPHERE] = {"sp", NULL, NULL, parse_sphere}, \
 	[SETTING_PLANE] = {"pl", NULL, NULL, parse_plane}, \
 	[SETTING_CYLINDER] = {"cy", NULL, NULL, parse_cylinder}, \

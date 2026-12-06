@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/10 23:10:00 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/11/03 19:04:50 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/05 18:52:47 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,7 +45,6 @@ bool	init_viewport(float fov)
 		print_log_errno(LOG_ERROR);
 		return (false);
 	}
-	g_viewport.sample_count = 0;
 	if (!init_resolution(&(g_viewport.resolution)))
 		return (false);
 	g_viewport.aspect_ratio = (float)((double)WINDOW_WIDTH / WINDOW_HEIGHT);

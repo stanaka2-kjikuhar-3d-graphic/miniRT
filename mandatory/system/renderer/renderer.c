@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/19 21:38:45 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/11/05 21:10:53 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/05 18:59:19 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,16 +33,12 @@ static bool	get_pixel(size_t i, t_ivec2 *pixel);
 
 bool	renderer(void)
 {
-	if (get_viewport()->sample_count < MAX_SAMPLE_COUNT)
-	{
-		if (!multi_threads_rendering())
-			return (false);
-		set_sample_count(get_buffering_mode());
-		resolve_viewport_to_window_buffer(MAIN_WINDOW_BUFFER);
-		mlx_put_image_to_window(get_mlx_ptr(), get_win_ptr(), \
-					get_window_buffer_ptr(MAIN_WINDOW_BUFFER), 0, 0);
-		increment_resolution_level();
-	}
+	if (!multi_threads_rendering())
+		return (false);
+	resolve_viewport_to_window_buffer(MAIN_WINDOW_BUFFER);
+	mlx_put_image_to_window(get_mlx_ptr(), get_win_ptr(), \
+				get_window_buffer_ptr(MAIN_WINDOW_BUFFER), 0, 0);
+	increment_resolution_level();
 	return (true);
 }
 

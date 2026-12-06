@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/31 21:06:09 by kjikuhar          #+#    #+#             */
-/*   Updated: 2026/11/03 19:23:51 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/05 18:57:51 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,5 +29,5 @@ void	render_pixel(t_ivec2 pixel, uint32_t *seed)
 		color = phong_pixel(pixel, seed);
 	else
 		color = raytrace(pixel, seed);
-	put_color_viewport(get_buffering_mode(), pixel, color);
+	put_color_viewport(pixel, color);
 }

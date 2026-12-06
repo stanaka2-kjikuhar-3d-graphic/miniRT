@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/02 06:31:46 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/11/02 07:06:55 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/05 18:49:50 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,6 +24,6 @@ void	increment_resolution_level(void)
 	t_viewport	*viewport;
 
 	viewport = get_mutable_viewport();
-	if (viewport->resolution.level < RESOLUTION_COUNT)
+	if (viewport->resolution.level < FULL_RESOLUTION)
 		++viewport->resolution.level;
 }

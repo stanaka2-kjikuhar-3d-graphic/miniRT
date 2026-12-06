@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/11 21:32:24 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/05 11:01:32 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/06 17:42:05 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,9 +21,10 @@
 
 /* Identifier / Scene */
 # define ERROR_ID_UNKNOWN "unknown identifier"
-# define ERROR_ID_DUP_A "duplicate ambient lighting (A)"
+# define ERROR_ID_DUP_A "duplicate ambient light (A)"
 # define ERROR_ID_DUP_C "duplicate camera (C)"
-# define ERROR_ID_NO_A "missing ambient lighting (A)"
+# define ERROR_ID_DUP_L "duplicate point light (L)"
+# define ERROR_ID_NO_A "missing ambient light (A)"
 # define ERROR_ID_NO_L "missing light (L)"
 # define ERROR_ID_NO_C "missing camera (C)"
 

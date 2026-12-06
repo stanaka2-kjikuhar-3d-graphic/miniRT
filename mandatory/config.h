@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/20 00:57:00 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/05 11:43:21 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/05 18:58:58 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,13 +46,6 @@
 # define LIGHT_COLOR_CUTOFF 0.000001f // 1e-6
 
 # define DEFAULT_SHININESS 32.0f
-
-# define DEFAULT_PATTERN_SIZE 10.0f
-# define DEFAULT_BUMP_STRENGTH 1.0f
-# define DEFAULT_CHECKER_COUNT 4
-
-# define MAX_RECURSION_DEPTH 10
-# define MAX_SAMPLE_COUNT 4096
 
 # define BVH_BIN 16
 # define BVH_LEAF_MAX 4

@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/01 20:03:03 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/11/07 18:19:20 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/05 18:49:23 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,15 +31,9 @@ t_color	resolve_viewport_color(t_vec2 uv)
 	uint8_t				resolution_scale;
 
 	viewport = get_viewport();
-	if (viewport->resolution.level < RESOLUTION_COUNT)
-	{
-		resolution_scale \
-			= viewport->resolution.scale[viewport->resolution.level];
-	}
-	else
-		resolution_scale = 1;
+	resolution_scale = viewport->resolution.scale[viewport->resolution.level];
 	if (viewport->resolution.interpolation == BILINEAR_INTERPOLATION \
-		&& viewport->resolution.level < RESOLUTION_COUNT)
+		&& viewport->resolution.level < FULL_RESOLUTION)
 	{
 		return (bilinear_interpolation(uv, resolution_scale));
 	}
@@ -99,8 +93,7 @@ static t_color	nearest_interpolation(t_vec2 uv, uint8_t resolution_scale)
 	pixel.x = snap_uv_to_level_grid(uv.u, WINDOW_WIDTH, resolution_scale);
 	pixel.y = snap_uv_to_level_grid(uv.v, WINDOW_HEIGHT, resolution_scale);
 	i = (size_t)pixel.y * WINDOW_WIDTH + pixel.x;
-	return (scale_color(\
-				1.0f / (float)viewport->sample_count, viewport->buffer[i]));
+	return (viewport->buffer[i]);
 }
 
 static int	snap_uv_to_level_grid(float uv, int size, uint8_t resolution_scale)

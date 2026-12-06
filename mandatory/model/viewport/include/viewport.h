@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/24 00:24:54 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/11/07 18:22:44 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/05 18:57:36 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,13 +21,10 @@
 
 enum e_resolution_level
 {
-	// SIXTEENTH_RESOLUTION,
-	// EIGHTH_RESOLUTION,
 	QUARTER_RESOLUTION,
 	HALF_RESOLUTION,
 	FULL_RESOLUTION,
 	RESOLUTION_COUNT,
-	RESOLUTION_OFF
 };
 
 enum e_interpolation_type
@@ -48,17 +45,10 @@ typedef struct s_resolution
 typedef struct s_viewport
 {
 	t_color					*buffer;
-	size_t					sample_count;
 	t_resolution			resolution;
 	float					aspect_ratio;
 	t_vec2					half_size;
 }	t_viewport;
-
-enum e_buffering_mode
-{
-	BUFFERING_OVERWRITE,
-	BUFFERING_ACCUMULATE
-};
 
 t_viewport const	*get_viewport(void);
 bool				init_viewport(float fov);
@@ -68,9 +58,7 @@ void				set_resolution_level(enum e_resolution_level level);
 void				increment_resolution_level(void);
 void				cleanup_viewport(void);
 t_color				resolve_viewport_color(t_vec2 uv);
-void				put_color_viewport(enum e_buffering_mode mode, \
-						t_ivec2 pixel, t_color color);
-void				set_sample_count(enum e_buffering_mode mode);
+void				put_color_viewport(t_ivec2 pixel, t_color color);
 void				switch_viewport_interpolation(void);
 
 #endif
