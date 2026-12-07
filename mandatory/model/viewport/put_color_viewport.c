@@ -10,6 +10,8 @@
 /*                                                                            */
 /* ************************************************************************** */
 
+#include <stddef.h>
+
 #include "color.h"
 #include "viewport.h"
 #include "vector.h"

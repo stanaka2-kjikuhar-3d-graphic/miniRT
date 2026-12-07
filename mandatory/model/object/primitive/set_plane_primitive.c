@@ -11,7 +11,6 @@
 /* ************************************************************************** */
 
 #include <stdbool.h>
-#include <math.h>
 
 #include "vector.h"
 #include "primitive.h"

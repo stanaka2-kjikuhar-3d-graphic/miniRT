@@ -10,17 +10,11 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include <stdint.h>
-
-#include "ft_math.h"
-
 #include "ray.h"
 #include "vector.h"
 #include "camera.h"
 #include "viewport.h"
 #include "config.h"
-
-#include "../renderer_private.h"
 
 static t_vec2	get_ray_target(t_ivec2 pixel);
 

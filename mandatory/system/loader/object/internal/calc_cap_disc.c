@@ -10,11 +10,8 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "object.h"
 #include "material.h"
-#include "vector.h"
 #include "loader_object.h"
-#include "range.h"
 
 t_material_input	calc_cap_disc_material(t_material const *material)
 {

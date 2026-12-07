@@ -10,6 +10,8 @@
 /*                                                                            */
 /* ************************************************************************** */
 
+#include "object.h"
+
 #include "./object_private.h"
 
 void	cleanup_object(void)

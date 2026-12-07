@@ -12,6 +12,7 @@
 
 #include "mlx.h"
 
+#include "color.h"
 #include "window_buffer.h"
 #include "viewport.h"
 #include "vector.h"

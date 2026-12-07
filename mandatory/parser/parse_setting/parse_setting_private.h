@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/24 06:27:29 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/05 18:01:03 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/07 21:32:10 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,8 +41,7 @@ enum e_field_type
 	FIELD_COLOR,
 	FIELD_FLOAT,
 	FIELD_INT,
-	FIELD_LONG,
-	FIELD_TEXTURE_ID
+	FIELD_LONG
 };
 
 typedef union u_field_parser

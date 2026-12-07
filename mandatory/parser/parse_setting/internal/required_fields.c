@@ -43,7 +43,7 @@ static const t_required_field	g_required_fields[REQUIRED_FIELD_COUNT] = {\
 	[REQUIRED_BRIGHTNESS] = {\
 		.field = "brightness", \
 		.field_type = FIELD_FLOAT, \
-		.parser = {.floating_point = parse_brightness}, \
+		.parser = {.floating_point = parse_ratio}, \
 		.value = {.floating_point = NULL} \
 	}, \
 	[REQUIRED_FOV] = {\

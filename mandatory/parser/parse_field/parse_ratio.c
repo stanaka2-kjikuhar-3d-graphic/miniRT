@@ -1,25 +1,30 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   render_mode.c                                      :+:      :+:    :+:   */
+/*   parse_ratio.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/10/31 21:09:57 by kjikuhar          #+#    #+#             */
-/*   Updated: 2026/11/01 18:02:42 by stanaka2         ###   ########.fr       */
+/*   Created: 2026/06/11 23:27:54 by stanaka2          #+#    #+#             */
+/*   Updated: 2026/12/07 21:34:05 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "render_mode.h"
+#include <stdbool.h>
 
-static enum e_render_mode	g_render_mode;
+#include "logger.h"
 
-enum e_render_mode	get_render_mode(void)
+#include "../parser_private.h"
+
+bool	parse_ratio(char const *element, float *ratio)
 {
-	return (g_render_mode);
-}
-
-void	set_render_mode(enum e_render_mode mode)
-{
-	g_render_mode = mode;
+	if (!parse_float(element, ratio))
+		return (false);
+	if (*ratio < 0.0f || 1.0f < *ratio)
+	{
+		print_log_field(LOG_ERROR, ERROR_OUT_OF_RANGE);
+		print_log_hint(LOG_ERROR, HINT_RATIO_RANGE);
+		return (false);
+	}
+	return (true);
 }

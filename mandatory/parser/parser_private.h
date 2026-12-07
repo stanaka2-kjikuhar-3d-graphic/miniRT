@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/12 01:32:55 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/05 18:27:47 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/07 21:34:28 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,13 +35,12 @@ bool	parse_cylinder(char const **elements, t_scene_input *input);
 // parse_field
 bool	parse_color(char const *element, t_color *color);
 bool	parse_coordinate(char const *element, t_vec3 *coordinate);
-bool	parse_brightness(char const *element, float *brightness);
+bool	parse_ratio(char const *element, float *ratio);
 bool	parse_dir(char const *element, t_vec3 *dir);
 bool	parse_fov(char const *element, float *fov);
 bool	parse_half_size(char const *element, float *half_size);
 bool	parse_float(char const *s, float *num);
 bool	parse_vec3(char const *s, t_vec3 *vector);
 bool	parse_size(char const *element, float *size);
-bool	parse_shininess(char const *element, float *shininess);
 
 #endif

@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/19 20:32:03 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/11/02 07:06:15 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/07 21:56:32 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,6 @@
 #include "config.h"
 #include "vector.h"
 #include "camera.h"
-#include "renderer.h"
 #include "viewport.h"
 
 static t_ivec2	g_click;

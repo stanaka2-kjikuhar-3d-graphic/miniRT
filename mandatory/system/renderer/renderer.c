@@ -11,9 +11,7 @@
 /* ************************************************************************** */
 
 #include <stdbool.h>
-#include <pthread.h>
 #include <stddef.h>
-#include <stdint.h>
 
 #include "mlx.h"
 
@@ -21,7 +19,6 @@
 #include "renderer.h"
 #include "viewport.h"
 #include "vector.h"
-#include "logger.h"
 #include "window.h"
 #include "window_buffer.h"
 

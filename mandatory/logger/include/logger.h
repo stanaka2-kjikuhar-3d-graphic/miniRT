@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/11 21:32:24 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/06 17:42:05 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/07 21:45:45 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,24 +41,15 @@
 
 /* Field value */
 # define ERROR_OUT_OF_RANGE "out of range"
-# define ERROR_MUST_BE_BOOL "must be true or false"
 # define ERROR_MUST_BE_NORMALIZED "must be a unit vector"
-# define ERROR_MUST_BE_EVEN "must be an even number"
 # define ERROR_MUST_BE_FINITE "must be a finite number"
 # define ERROR_TOO_SMALL "too small, half of it underflows to 0"
-# define ERROR_HB_RADIUS "must exceed center_diameter"
 # define ERROR_DEGENERATE_SCALE "shape is too small to place in the scene"
-
-/* Material option */
-# define ERROR_OPTION_FORMAT "missing '=' separator"
-# define ERROR_OPTION_UNKNOWN "unknown key"
-# define ERROR_OPTION_DUP "duplicate key"
 
 /* MLX */
 # define ERROR_MLX_CONNECTION "failed to create X-Window connection"
 # define ERROR_MLX_WINDOW "failed to create window"
 # define ERROR_MLX_IMAGE "failed to create image"
-# define ERROR_MLX_XPM_IMAGE "failed to create xpm image"
 # define ERROR_MLX_IMAGE_DATA "failed to get image data"
 
 /* Hint: scene element syntax */
@@ -72,35 +63,20 @@
 /* Hint: field value range */
 # define HINT_POSITIVE "0 < x"
 # define HINT_NON_NEGATIVE "0 <= x"
-# define HINT_BRIGHTNESS_RANGE "0.0 <= x <= 1.0"
 # define HINT_FOV_RANGE "0 < x < 180"
-# define HINT_ANGLE_RANGE "0 <= x <= 180"
 # define HINT_COLOR_RANGE "0 <= x <= 255"
 # define HINT_RATIO_RANGE "0.0 <= x <= 1.0"
-# define HINT_CHECKER_COUNT "2 <= n <= 1024"
-# define HINT_CHECKER_COUNT_EVEN "2 <= n <= 1024, even number"
 # define HINT_FLOAT_FINITE "FLT_MIN <= x <= FLT_MAX"
 
 /* Hint: field syntax */
 # define HINT_VECTOR "x,y,z"
 # define HINT_COLOR "R,G,B (0-255)"
-# define HINT_OPTION_FORMAT "key=value"
 
 enum e_log_level
 {
 	LOG_INFO,
 	LOG_WARN,
 	LOG_ERROR
-};
-
-enum e_log_type
-{
-	LOG_ERRNO,
-	LOG_ARGUMENT,
-	LOG_MSG,
-	LOG_LINE,
-	LOG_FIELD,
-	LOG_FILE
 };
 
 void	set_log_line(size_t line_number, char const *line);

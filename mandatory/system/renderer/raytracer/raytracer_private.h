@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/30 16:39:37 by kjikuhar          #+#    #+#             */
-/*   Updated: 2026/12/06 19:04:44 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/07 21:43:44 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,6 +20,5 @@
 # include "../renderer_private.h"
 
 t_ray		calc_ray(t_ivec2 pixel);
-t_color		trace_ray(t_ray ray);
 
 #endif

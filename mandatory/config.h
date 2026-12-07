@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/20 00:57:00 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/06 18:33:29 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/07 21:13:26 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,7 +36,6 @@
 
 # define PIXEL_PER_ROTATE 16
 
-# define SPOT_LIGHT_FALLOFF 1.0
 # define LIGHT_RANGE 3250.0f
 # define LIGHT_COLOR_CUTOFF 0.000001f // 1e-6
 

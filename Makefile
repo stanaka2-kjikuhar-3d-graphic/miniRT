@@ -6,7 +6,7 @@
 #    By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/05/14 13:25:37 by kjikuhar          #+#    #+#              #
-#    Updated: 2026/12/06 18:26:09 by stanaka2         ###   ########.fr        #
+#    Updated: 2026/12/07 21:47:39 by stanaka2         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -189,7 +189,6 @@ SRC_DIRS	+= $(addprefix mandatory/, \
 						) \
 						viewport \
 						window \
-						render_mode \
 					) \
 					parser $(addprefix parser/, \
 						read_file \
@@ -324,7 +323,7 @@ SRCS	+=	parse_vec3.c \
 			parse_color.c \
 			parse_dir.c \
 			parse_coordinate.c \
-			parse_brightness.c \
+			parse_ratio.c \
 			parse_fov.c \
 			parse_half_size.c \
 			parse_shininess.c \
@@ -452,10 +451,6 @@ SRCS	+=	get_primitive.c \
 			set_disc_primitive.c
 # model/object/primitive/internal
 SRCS	+=	build_primitive.c
-
-# model/render_mode
-SRCS	+=	render_mode.c \
-			phong_mode.c
 
 # view/viewport
 SRCS	+=	viewport.c \
