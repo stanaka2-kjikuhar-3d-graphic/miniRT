@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/23 23:56:42 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/05 18:57:21 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/06 19:05:14 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,9 +40,8 @@ typedef struct s_render_thread
 	uint32_t	seed;
 }	t_render_thread;
 
-void					render_pixel(t_ivec2 pixel, uint32_t *seed);
-t_color					raytrace(t_ivec2 pixel, uint32_t *seed);
-t_color					phong_pixel(t_ivec2 pixel, uint32_t *seed);
+void					render_pixel(t_ivec2 pixel);
+t_color					phong_pixel(t_ivec2 pixel);
 
 // intersection
 t_hit					find_closest_hit(t_ray const *ray);

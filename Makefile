@@ -6,7 +6,7 @@
 #    By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/05/14 13:25:37 by kjikuhar          #+#    #+#              #
-#    Updated: 2026/12/06 17:26:59 by stanaka2         ###   ########.fr        #
+#    Updated: 2026/12/06 18:26:09 by stanaka2         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -360,9 +360,7 @@ SRCS	+=	expand_to_material.c \
 SRCS	+=	renderer.c \
 			render_pixel.c
 # renderer/raytracer
-SRCS	+=	raytrace.c \
-			phong_pixel.c \
-			trace_ray.c \
+SRCS	+=	phong_pixel.c \
 			calc_ray.c
 # renderer/intersection
 SRCS	+=	find_closest_hit.c \

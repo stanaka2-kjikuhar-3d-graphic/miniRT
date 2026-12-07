@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/31 21:06:09 by kjikuhar          #+#    #+#             */
-/*   Updated: 2026/12/05 18:57:51 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/06 18:33:51 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,13 +21,10 @@
 #include "renderer.h"
 #include "./renderer_private.h"
 
-void	render_pixel(t_ivec2 pixel, uint32_t *seed)
+void	render_pixel(t_ivec2 pixel)
 {
 	t_color	color;
 
-	if (get_render_mode() == RENDER_MODE_PHONG)
-		color = phong_pixel(pixel, seed);
-	else
-		color = raytrace(pixel, seed);
+	color = phong_pixel(pixel);
 	put_color_viewport(pixel, color);
 }

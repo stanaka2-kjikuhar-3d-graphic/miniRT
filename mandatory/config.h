@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/20 00:57:00 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/05 18:58:58 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/06 18:33:29 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,11 +22,6 @@
 # endif
 
 # define WINDOW_TITLE "miniRT"
-
-# define THREAD_COUNT 16
-
-# define PIXEL_SAMPLE_JITTER 1
-# define PIXEL_SAMPLE_SEED 1
 
 # define EPSILON 0.000001f // 1e-6
 # define NORMALIZED_EPSILON 0.001f // 1e-3
