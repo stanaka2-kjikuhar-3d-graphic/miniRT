@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/13 22:41:30 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/05 17:58:41 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/09 20:20:01 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,6 @@
 typedef struct s_material_input
 {
 	t_color				albedo;
-	float				shininess;
 }	t_material_input;
 
 typedef struct s_sphere_input

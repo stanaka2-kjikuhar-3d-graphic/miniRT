@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/25 20:45:48 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/05 17:52:16 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/09 20:19:36 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,7 +24,6 @@ typedef struct s_material
 {
 	t_material_id		id;
 	t_color				albedo;
-	float				shininess;
 }	t_material;
 
 t_material const	*get_material(t_material_id id);

@@ -6,7 +6,7 @@
 #    By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/05/14 13:25:37 by kjikuhar          #+#    #+#              #
-#    Updated: 2026/12/07 21:47:39 by stanaka2         ###   ########.fr        #
+#    Updated: 2026/12/09 20:22:52 by stanaka2         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -326,7 +326,6 @@ SRCS	+=	parse_vec3.c \
 			parse_ratio.c \
 			parse_fov.c \
 			parse_half_size.c \
-			parse_shininess.c \
 			parse_size.c
 # builder
 SRCS	+=	builder.c
@@ -384,8 +383,7 @@ SRCS	+=	calc_dist_attenuation.c \
 			check_cutoff.c
 # renderer/lighting/phong
 SRCS	+=	phong_lighting_ambient.c \
-			phong_lighting_point.c \
-			phong_specular_dot.c
+			phong_lighting_point.c
 # renderer/surface
 SRCS	+=	calc_object_normal.c \
 			set_hit_record.c

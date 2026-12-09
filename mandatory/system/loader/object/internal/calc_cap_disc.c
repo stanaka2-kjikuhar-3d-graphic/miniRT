@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/09 22:31:56 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/05 18:13:46 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/09 20:20:05 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,6 +17,5 @@ t_material_input	calc_cap_disc_material(t_material const *material)
 {
 	return ((t_material_input){\
 		.albedo = material->albedo, \
-		.shininess = material->shininess, \
 	});
 }

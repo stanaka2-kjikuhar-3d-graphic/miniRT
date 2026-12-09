@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/23 23:56:42 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/06 19:05:14 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/09 20:22:16 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,6 +51,6 @@ bool					is_in_shadow(t_hit const *hit, \
 void					set_hit_record(t_ray const *ray, t_hit *hit);
 
 // lighting
-t_color					phong_lighting(t_ray const *ray, t_hit const *hit);
+t_color					phong_lighting(t_hit const *hit);
 
 #endif

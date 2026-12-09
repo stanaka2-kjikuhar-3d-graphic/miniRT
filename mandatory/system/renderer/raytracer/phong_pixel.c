@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/31 21:05:45 by kjikuhar          #+#    #+#             */
-/*   Updated: 2026/12/06 18:33:59 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/09 20:23:01 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,6 +31,6 @@ t_color	phong_pixel(t_ivec2 pixel)
 	else
 	{
 		set_hit_record(&ray, &hit);
-		return (phong_lighting(&ray, &hit));
+		return (phong_lighting(&hit));
 	}
 }
