@@ -7,7 +7,7 @@ static void	test_extracts_basis(void)
 	t_mat3	extracted;
 
 	basis = mat3_from_columns(vec3(0, 1, 0), vec3(-1, 0, 0), vec3(0, 0, 1));
-	m = mat4_basis(&basis, vec3(9, 9, 9));
+	m = mat4_build_basis(&basis, vec3(9, 9, 9));
 	extracted = mat3_from_mat4(&m);
 	CHECK(mat3_eq(&extracted, &basis));
 }
