@@ -34,7 +34,7 @@ bool	parse_paraboloid(char const **elements, t_scene_input *input)
 	if (count < REQUIRED_COUNT)
 	{
 		print_log_line(LOG_ERROR, ERROR_FIELDS_COUNT);
-		print_log_hint(LOG_ERROR, HINT_PB);
+		print_log_hint(LOG_ERROR, HINT_PARABOLOID);
 		return (false);
 	}
 	input->type = PARABOLOID_INPUT;

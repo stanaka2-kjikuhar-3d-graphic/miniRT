@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   parse_reflectivity.c                               :+:      :+:    :+:   */
+/*   parse_ratio.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/29 19:14:27 by kjikuhar          #+#    #+#             */
-/*   Updated: 2026/10/20 00:07:47 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/12 08:28:32 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,11 +16,11 @@
 
 #include "../parser_private.h"
 
-bool	parse_reflectivity(char const *element, float *reflectivity)
+bool	parse_ratio(char const *element, float *ratio)
 {
-	if (!parse_float(element, reflectivity))
+	if (!parse_float(element, ratio))
 		return (false);
-	if (*reflectivity < 0.0f || 1.0f < *reflectivity)
+	if (*ratio < 0.0f || 1.0f < *ratio)
 	{
 		print_log_field(LOG_ERROR, ERROR_OUT_OF_RANGE);
 		print_log_hint(LOG_ERROR, HINT_RATIO_RANGE);

@@ -32,7 +32,7 @@ bool	parse_spot_light(char const **elements, t_scene_input *input)
 	if (count != REQUIRED_COUNT)
 	{
 		print_log_line(LOG_ERROR, ERROR_FIELDS_COUNT);
-		print_log_hint(LOG_ERROR, HINT_SL);
+		print_log_hint(LOG_ERROR, HINT_SPOT_LIGHT);
 		return (false);
 	}
 	input->type = SPOT_LIGHT_INPUT;

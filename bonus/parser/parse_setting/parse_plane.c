@@ -34,7 +34,7 @@ bool	parse_plane(char const **elements, t_scene_input *input)
 	if (count < REQUIRED_COUNT)
 	{
 		print_log_line(LOG_ERROR, ERROR_FIELDS_COUNT);
-		print_log_hint(LOG_ERROR, HINT_PL);
+		print_log_hint(LOG_ERROR, HINT_PLANE);
 		return (false);
 	}
 	input->type = PLANE_INPUT;

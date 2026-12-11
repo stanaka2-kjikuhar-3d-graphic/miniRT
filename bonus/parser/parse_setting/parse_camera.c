@@ -31,7 +31,7 @@ bool	parse_camera(char const **elements, t_scene_input *input)
 	if (count != REQUIRED_COUNT)
 	{
 		print_log_line(LOG_ERROR, ERROR_FIELDS_COUNT);
-		print_log_hint(LOG_ERROR, HINT_C);
+		print_log_hint(LOG_ERROR, HINT_CAMERA);
 		return (false);
 	}
 	input->type = CAMERA_INPUT;

@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/11 21:32:24 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/10 00:10:07 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/12 08:27:31 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,11 +21,12 @@
 
 /* Identifier / Scene */
 # define ERROR_ID_UNKNOWN "unknown identifier"
-# define ERROR_ID_DUP_A "duplicate ambient light (A)"
-# define ERROR_ID_DUP_C "duplicate camera (C)"
-# define ERROR_ID_NO_A "missing ambient light (A)"
-# define ERROR_ID_NO_L "missing light (L)"
-# define ERROR_ID_NO_C "missing camera (C)"
+# define ERROR_ID_DUP_AMBIENT "duplicate ambient light (A)"
+# define ERROR_ID_DUP_LIGHT "duplicate light (L)"
+# define ERROR_ID_DUP_CAMERA "duplicate camera (C)"
+# define ERROR_ID_NO_AMBIENT "missing ambient light (A)"
+# define ERROR_ID_NO_LIGHT "missing point light (L)"
+# define ERROR_ID_NO_CAMERA "missing camera (C)"
 
 /* Element count */
 # define ERROR_FIELDS_COUNT "invalid fields count"
@@ -61,22 +62,22 @@
 # define ERROR_MLX_IMAGE_DATA "failed to get image data"
 
 /* Hint: scene element syntax */
-# define HINT_A "A brightness R,G,B"
-# define HINT_L "L x,y,z brightness R,G,B"
-# define HINT_C "C x,y,z nx,ny,nz fov"
-# define HINT_SP "sp x,y,z diameter R,G,B"
-# define HINT_PL "pl x,y,z nx,ny,nz R,G,B"
-# define HINT_CY "cy x,y,z nx,ny,nz diameter height R,G,B"
-# define HINT_CO "co x,y,z nx,ny,nz diameter height R,G,B"
-# define HINT_HB "hb x,y,z nx,ny,nz center_diameter cap_diameter height R,G,B"
-# define HINT_PB "pb x,y,z nx,ny,nz coefficient height R,G,B"
-# define HINT_SL "sl x,y,z brightness R,G,B nx,ny,nz angle"
-# define HINT_DL "dl nx,ny,nz brightness R,G,B"
+# define HINT_AMBIENT "A brightness R,G,B"
+# define HINT_LIGHT "L x,y,z brightness R,G,B"
+# define HINT_CAMERA "C x,y,z nx,ny,nz fov"
+# define HINT_SPHERE "sp x,y,z diameter R,G,B"
+# define HINT_PLANE "pl x,y,z nx,ny,nz R,G,B"
+# define HINT_CYLINDER "cy x,y,z nx,ny,nz diameter height R,G,B"
+# define HINT_CONE "co x,y,z nx,ny,nz diameter height R,G,B"
+# define HINT_HYPERBOLOID "hb x,y,z nx,ny,nz center_diameter cap_diameter height R,G,B"
+# define HINT_PARABOLOID "pb x,y,z nx,ny,nz coefficient height R,G,B"
+# define HINT_POINT_LIGHT "pL x,y,z brightness R,G,B"
+# define HINT_SPOT_LIGHT "sL x,y,z brightness R,G,B nx,ny,nz angle"
+# define HINT_DIRECTIONAL_LIGHT "dL nx,ny,nz brightness R,G,B"
 
 /* Hint: field value range */
 # define HINT_POSITIVE "0 < x"
 # define HINT_NON_NEGATIVE "0 <= x"
-# define HINT_BRIGHTNESS_RANGE "0.0 <= x <= 1.0"
 # define HINT_FOV_RANGE "0 < x < 180"
 # define HINT_ANGLE_RANGE "0 <= x <= 180"
 # define HINT_COLOR_RANGE "0 <= x <= 255"

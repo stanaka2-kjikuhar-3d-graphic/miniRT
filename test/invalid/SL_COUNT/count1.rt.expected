@@ -1,0 +1,4 @@
+Error
+line 4: sL
+invalid fields count
+USAGE: sL x,y,z brightness R,G,B nx,ny,nz angle

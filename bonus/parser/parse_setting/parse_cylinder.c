@@ -34,7 +34,7 @@ bool	parse_cylinder(char const **elements, t_scene_input *input)
 	if (count < REQUIRED_COUNT)
 	{
 		print_log_line(LOG_ERROR, ERROR_FIELDS_COUNT);
-		print_log_hint(LOG_ERROR, HINT_CY);
+		print_log_hint(LOG_ERROR, HINT_CYLINDER);
 		return (false);
 	}
 	input->type = CYLINDER_INPUT;

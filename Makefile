@@ -6,7 +6,7 @@
 #    By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/05/14 13:25:37 by kjikuhar          #+#    #+#              #
-#    Updated: 2026/12/09 20:22:52 by stanaka2         ###   ########.fr        #
+#    Updated: 2026/12/12 08:29:40 by stanaka2         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -775,12 +775,11 @@ SRCS	+=	parse_vec3.c \
 			parse_size.c \
 			parse_angle.c \
 			parse_bool.c \
-			parse_brightness.c \
 			parse_checker_count_even.c \
 			parse_checker_count.c \
 			parse_ior.c \
 			parse_long.c \
-			parse_reflectivity.c \
+			parse_ratio.c \
 			parse_shininess.c \
 			parse_texture.c
 # system/builder

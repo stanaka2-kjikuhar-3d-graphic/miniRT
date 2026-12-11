@@ -1,0 +1,4 @@
+Error
+line 4: dL
+invalid fields count
+USAGE: dL nx,ny,nz brightness R,G,B

@@ -32,7 +32,7 @@ bool	parse_point_light(char const **elements, t_scene_input *input)
 	if (count != REQUIRED_COUNT)
 	{
 		print_log_line(LOG_ERROR, ERROR_FIELDS_COUNT);
-		print_log_hint(LOG_ERROR, HINT_L);
+		print_log_hint(LOG_ERROR, HINT_LIGHT);
 		return (false);
 	}
 	input->type = POINT_LIGHT_INPUT;

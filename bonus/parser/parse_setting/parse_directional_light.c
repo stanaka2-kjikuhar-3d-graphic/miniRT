@@ -32,7 +32,7 @@ bool	parse_directional_light(char const **elements, t_scene_input *input)
 	if (count != REQUIRED_COUNT)
 	{
 		print_log_line(LOG_ERROR, ERROR_FIELDS_COUNT);
-		print_log_hint(LOG_ERROR, HINT_DL);
+		print_log_hint(LOG_ERROR, HINT_DIRECTIONAL_LIGHT);
 		return (false);
 	}
 	input->type = DIRECTIONAL_LIGHT_INPUT;

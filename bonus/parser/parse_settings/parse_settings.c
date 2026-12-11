@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/09 22:43:09 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/11/05 21:11:09 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/12 03:01:22 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,13 +28,15 @@ static bool	parse_setting(\
 static bool	validate_required_setting(bool const *used);
 
 static const t_setting_parser	g_setting_parsers[SETTING_ID_COUNT] = {\
-	[SETTING_AMBIENT_LIGHT] \
-		= {"A", ERROR_ID_NO_A, ERROR_ID_DUP_A, parse_ambient_light}, \
+	[SETTING_AMBIENT] \
+		= {"A", ERROR_ID_NO_AMBIENT, ERROR_ID_DUP_AMBIENT, parse_ambient_light}, \
 	[SETTING_CAMERA] \
-		= {"C", ERROR_ID_NO_C, ERROR_ID_DUP_C, parse_camera}, \
-	[SETTING_POINT_LIGHT] = {"L", ERROR_ID_NO_L, NULL, parse_point_light}, \
-	[SETTING_SPOT_LIGHT] = {"sl", NULL, NULL, parse_spot_light}, \
-	[SETTING_DIRECTIONAL_LIGHT] = {"dl", NULL, NULL, parse_directional_light}, \
+		= {"C", ERROR_ID_NO_CAMERA, ERROR_ID_DUP_CAMERA, parse_camera}, \
+	[SETTING_LIGHT] \
+		= {"L", ERROR_ID_NO_LIGHT, ERROR_ID_DUP_LIGHT, parse_point_light}, \
+	[SETTING_POINT_LIGHT] = {"pL", NULL, NULL, parse_point_light}, \
+	[SETTING_SPOT_LIGHT] = {"sL", NULL, NULL, parse_spot_light}, \
+	[SETTING_DIRECTIONAL_LIGHT] = {"dL", NULL, NULL, parse_directional_light}, \
 	[SETTING_SPHERE] = {"sp", NULL, NULL, parse_sphere}, \
 	[SETTING_PLANE] = {"pl", NULL, NULL, parse_plane}, \
 	[SETTING_CYLINDER] = {"cy", NULL, NULL, parse_cylinder}, \

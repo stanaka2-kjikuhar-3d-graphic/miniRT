@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/21 07:18:42 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/10/26 21:42:09 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/12 08:29:47 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -96,7 +96,7 @@ static const t_optional_field	g_optional_fields[OPTIONAL_FIELD_COUNT] = {\
 		.key = "reflectivity", \
 		.format_msg = "reflectivity=x [0.0 <= x <= 1.0]", \
 		.field_type = FIELD_FLOAT, \
-		.parser = {.floating_point = parse_reflectivity}, \
+		.parser = {.floating_point = parse_ratio}, \
 		.value = {.floating_point = NULL}, \
 		.default_value = {.floating_point = DEFAULT_REFLECTIVITY}, \
 	}, \

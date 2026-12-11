@@ -32,7 +32,7 @@ bool	parse_ambient_light(char const **elements, t_scene_input *input)
 	if (count != REQUIRED_COUNT)
 	{
 		print_log_line(LOG_ERROR, ERROR_FIELDS_COUNT);
-		print_log_hint(LOG_ERROR, HINT_A);
+		print_log_hint(LOG_ERROR, HINT_AMBIENT);
 		return (false);
 	}
 	input->type = AMBIENT_LIGHT_INPUT;
