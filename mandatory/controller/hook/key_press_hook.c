@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/22 16:50:32 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/07 21:56:41 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/11 22:46:47 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,8 +40,6 @@ int	key_press_hook(int keycode, void *param)
 		camera_move_action(CAMERA_ACTION_MOVE_UP);
 	else if (keycode == XK_Down)
 		camera_move_action(CAMERA_ACTION_MOVE_DOWN);
-	else if (keycode == XK_i)
-		switch_viewport_interpolation();
 	return (0);
 }
 
