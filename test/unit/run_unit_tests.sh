@@ -7,16 +7,16 @@ OBJ_DIR="$ROOT/test/unit/.bin"
 mkdir -p "$OBJ_DIR"
 
 CC_FLAGS=(-Wall -Wextra -Werror -Wconversion -Wno-sign-conversion -Wshadow \
-	-I"$ROOT/bonus/include" \
-	-I"$ROOT/bonus/include/scene" \
-	-I"$ROOT/bonus/include/utils" \
+	-I"$ROOT/bonus" \
+	-I"$ROOT/bonus/types/matrix/include" \
+	-I"$ROOT/bonus/types/vector/include" \
 	-I"$ROOT/libft/include" \
 	-I"$ROOT/test/unit")
 
-MATRIX_SRCS=("$ROOT"/bonus/src/utils/matrix/*.c \
-	"$ROOT"/bonus/src/utils/matrix/internal/*.c \
-	"$ROOT"/bonus/src/utils/vector/vec3/*.c \
-	"$ROOT"/bonus/src/utils/vector/vec4/*.c)
+MATRIX_SRCS=("$ROOT"/bonus/types/matrix/*.c \
+	"$ROOT"/bonus/types/matrix/internal/*.c \
+	"$ROOT"/bonus/types/vector/vec3/*.c \
+	"$ROOT"/bonus/types/vector/vec4/*.c)
 
 RED='\033[0;31m'
 GREEN='\033[0;32m'

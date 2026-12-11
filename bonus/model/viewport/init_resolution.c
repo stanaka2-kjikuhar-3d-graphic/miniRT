@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/01 09:29:23 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/11/07 18:32:11 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/09 23:40:06 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -68,7 +68,7 @@ static bool	allocate_render_pixel(t_resolution *resolution)
 		count = ((WINDOW_WIDTH - 1) / resolution->scale[level] + 1) \
 					* ((WINDOW_HEIGHT - 1) / resolution->scale[level] + 1) \
 					- total_count;
-		resolution->render_pixel[level] = malloc(sizeof(size_t) * count);
+		resolution->render_pixel[level] = malloc(sizeof(t_ivec2) * count);
 		if (resolution->render_pixel[level] == NULL)
 		{
 			print_log_errno(LOG_ERROR);

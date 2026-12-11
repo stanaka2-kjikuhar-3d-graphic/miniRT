@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/14 12:36:35 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/10/26 22:10:58 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/09 23:47:57 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,10 +29,12 @@ void	build_binned_bvh(\
 	t_bin_partition	best;
 	t_bvh_node		branch_node;
 
-	++(bvh.depth);
-	best.cost = INFINITY;
-	if (count > BVH_LEAF_MAX && bvh.depth < BVH_MAX_DEPTH)
-		best = calc_best_bin_partition(start, count);
+	if (count <= BVH_LEAF_MAX || BVH_MAX_DEPTH < ++(bvh.depth))
+	{
+		add_leaf_node(bvh.index, start, count, aabb);
+		return ;
+	}
+	best = calc_best_bin_partition(start, count);
 	if (best.cost == INFINITY)
 	{
 		add_leaf_node(bvh.index, start, count, aabb);

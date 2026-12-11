@@ -6,7 +6,7 @@
 #    By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/05/14 13:25:37 by kjikuhar          #+#    #+#              #
-#    Updated: 2026/11/07 17:51:36 by stanaka2         ###   ########.fr        #
+#    Updated: 2026/12/09 20:22:52 by stanaka2         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -104,7 +104,38 @@ override CFLAGS	+= -Wconversion -Wno-sign-conversion -Wshadow
 
 ifeq ($(BUILD_TARGET), mandatory)
 
-INCLUDE_DIRS	:=	mandatory/include
+INCLUDE_DIRS	:=	mandatory \
+					$(addsuffix /include, \
+						$(addprefix mandatory/, \
+							logger \
+							controller/hook \
+							parser \
+							$(addprefix model/, \
+								camera \
+								image \
+								light \
+								object \
+								viewport \
+								window \
+							) \
+							$(addprefix system/, \
+								builder \
+								loader \
+								renderer \
+							) \
+							$(addprefix types/, \
+								aabb \
+								color \
+								dynamic_array \
+								id \
+								matrix \
+								primitive \
+								range \
+								ray \
+								vector \
+							) \
+						) \
+					)
 
 else
 
@@ -152,11 +183,8 @@ override CPPFLAGS	+= $(foreach dir, $(INCLUDE_DIRS), -I$(dir))
 
 ifeq ($(BUILD_TARGET), mandatory)
 
-SRC_DIRS	:= mandatory/src
-
-else
-SRC_DIRS	:= bonus
-SRC_DIRS	+= $(addprefix bonus/, \
+SRC_DIRS	:= mandatory
+SRC_DIRS	+= $(addprefix mandatory/, \
 					$(addprefix controller/, \
 						hook \
 					) \
@@ -169,7 +197,6 @@ SRC_DIRS	+= $(addprefix bonus/, \
 						) \
 						image $(addprefix image/, \
 							internal \
-							texture \
 							window_buffer \
 						) \
 						light $(addprefix light/, \
@@ -187,7 +214,102 @@ SRC_DIRS	+= $(addprefix bonus/, \
 							primitive $(addprefix primitive/, \
 								internal \
 							) \
-							uv_info $(addprefix uv_info/, \
+						) \
+						viewport \
+						window \
+					) \
+					parser $(addprefix parser/, \
+						read_file \
+						parse_setting $(addprefix parse_setting/, \
+							internal \
+						) \
+						parse_settings $(addprefix parse_settings/, \
+							internal \
+						) \
+						parse_field \
+					) \
+					$(addprefix system/, \
+						builder $(addprefix builder/, \
+							accelerator $(addprefix accelerator/, \
+								bvh \
+							) \
+						) \
+						renderer $(addprefix renderer/, \
+							raytracer \
+							intersection $(addprefix intersection/, \
+								bvh \
+								flat_list \
+								internal \
+							) \
+							lighting $(addprefix lighting/, \
+								attenuation \
+								phong \
+							) \
+							surface $(addprefix surface/, \
+								internal \
+							) \
+						) \
+						loader $(addprefix loader/, \
+							camera \
+							light \
+							object $(addprefix object/, \
+								internal \
+							) \
+						) \
+					) \
+					$(addprefix types/, \
+						aabb \
+						color \
+						dynamic_array \
+						matrix $(addprefix matrix/, \
+							internal \
+						) \
+						primitive \
+						ray \
+						$(addprefix vector/, \
+							vec3 \
+							vec4 \
+							vec2 \
+							ivec2 \
+						) \
+					) \
+				)
+
+else
+
+SRC_DIRS	:= bonus
+SRC_DIRS	+= $(addprefix bonus/, \
+					$(addprefix controller/, \
+						hook \
+					) \
+					logger $(addprefix logger/, \
+						internal \
+					) \
+					$(addprefix model/, \
+						camera $(addprefix camera/, \
+							internal \
+						) \
+						image $(addprefix image/, \
+							internal \
+							window_buffer \
+							texture \
+						) \
+						light $(addprefix light/, \
+							type \
+							radiance $(addprefix radiance/, \
+								internal \
+							) \
+						) \
+						object $(addprefix object/, \
+							accelerator \
+							aabb_info $(addprefix aabb_info/, \
+								internal \
+							) \
+							material \
+							primitive $(addprefix primitive/, \
+								internal \
+							) \
+							$(addprefix uv_info/, \
 								uv_checker \
 								uv_layout \
 								uv_pattern \
@@ -209,7 +331,6 @@ SRC_DIRS	+= $(addprefix bonus/, \
 					) \
 					$(addprefix system/, \
 						builder $(addprefix builder/, \
-							rebased_world_converter \
 							accelerator $(addprefix accelerator/, \
 								bvh \
 							) \
@@ -266,6 +387,307 @@ ifeq ($(BUILD_TARGET), mandatory)
 
 SRCS	:=	main.c
 
+# model/window
+SRCS	+=	mlx_ptr.c \
+			win_ptr.c \
+			cleanup_mlx.c \
+			setup_mlx_window.c \
+			setup_mlx_hooks.c
+
+# model/image
+SRCS	+=	cleanup_image.c
+# model/image/internal
+SRCS	+=	calc_image_uv_pixel.c \
+			get_image_pixel_addr.c \
+			get_image_pixel.c \
+			get_image_uv_pixel.c
+# model/image/window_buffer
+SRCS	+=	get_window_buffer_pixel.c \
+			put_color_window_buffer.c \
+			window_buffer.c \
+			create_image.c \
+			resolve_viewport_to_window_buffer.c
+
+# controller/hook
+SRCS	+=	expose_hook.c \
+			loop_hook.c \
+			key_press_hook.c \
+			key_release_hook.c \
+			button_hooks.c
+
+# parser
+SRCS	+=	parser.c
+# parser/read_file
+SRCS	+=	read_next_line.c \
+			read_file_as_line_list.c
+# parser/parse_setting
+SRCS	+=	parse_ambient_light.c \
+			parse_point_light.c \
+			parse_camera.c \
+			parse_plane.c \
+			parse_sphere.c \
+			parse_cylinder.c
+# parser/parse_setting/internal
+SRCS	+=	bind_field_value.c \
+			count_split.c \
+			is_option_id.c \
+			parse_field.c \
+			parse_required_fields.c \
+			required_fields.c
+# parser/parse_settings
+SRCS	+=	parse_settings.c
+# parser/parse_settings/internal
+SRCS	+=	free_split.c \
+			is_blank_line.c \
+			is_comment_line.c \
+			is_setting_id.c
+# parser/parse_field
+SRCS	+=	parse_vec3.c \
+			parse_float.c \
+			parse_color.c \
+			parse_dir.c \
+			parse_coordinate.c \
+			parse_ratio.c \
+			parse_fov.c \
+			parse_half_size.c \
+			parse_size.c
+# system/builder
+SRCS	+=	builder.c
+# system/builder/accelerator
+SRCS	+=	build_accelerator.c
+# system/builder/accelerator/bvh
+SRCS	+=	build_binned_bvh.c \
+			calc_best_bin_partition.c \
+			calc_bin_index.c \
+			calc_sah_cost.c \
+			add_leaf_node.c
+
+# system/loader
+SRCS	+=	loader.c
+# system/loader/camera
+SRCS	+=	load_camera.c
+# system/loader/light
+SRCS	+=	load_ambient_light.c \
+			load_point_light.c
+# system/loader/object
+SRCS	+=	load_sphere.c \
+			load_plane.c \
+			load_cylinder.c \
+			load_disc.c
+# system/loader/object/internal
+SRCS	+=	expand_to_material.c \
+			calc_cap_disc.c
+
+# system/renderer
+SRCS	+=	renderer.c \
+			render_pixel.c
+# system/renderer/raytracer
+SRCS	+=	phong_pixel.c \
+			calc_ray.c
+# system/renderer/intersection
+SRCS	+=	find_closest_hit.c \
+			is_in_shadow.c
+# system/renderer/intersection/bvh
+SRCS	+=	bvh_intersection.c \
+			bvh_shading.c
+# system/renderer/intersection/flat_list
+SRCS	+=	flat_list_intersection.c \
+			flat_list_shading.c
+# system/renderer/intersection/internal
+SRCS	+=	calc_aabb_intersection.c \
+			calc_object_intersection.c \
+			calc_planar_intersection.c \
+			calc_primitive_intersection.c \
+			calc_quadric_intersection.c
+# system/renderer/lighting
+SRCS	+=	phong_lighting.c
+# system/renderer/lighting/attenuation
+SRCS	+=	calc_dist_attenuation.c \
+			calc_point_light_attenuation.c \
+			check_cutoff.c
+# system/renderer/lighting/phong
+SRCS	+=	phong_lighting_ambient.c \
+			phong_lighting_point.c
+# system/renderer/surface
+SRCS	+=	calc_object_normal.c \
+			set_hit_record.c
+# system/renderer/surface/internal
+SRCS	+=	calc_primitive_normal.c
+
+# model/camera
+SRCS	+=	camera.c \
+			set_camera_pos.c \
+			set_camera_dir.c \
+			set_camera_fov.c \
+			change_camera_fov.c \
+			rotate_camera.c
+# model/camera/internal
+SRCS	+=	calc_camera_dir.c \
+			calc_camera_right.c \
+			calc_camera_up.c
+
+# model/light
+SRCS	+=	light.c \
+			light2.c \
+			light_id.c
+# model/light/type
+SRCS	+=	set_ambient_light.c \
+			set_point_light.c
+# model/light/radiance
+SRCS	+=	set_ambient_light_radiance.c \
+			set_point_light_radiance.c
+# model/light/radiance/internal
+SRCS	+=	set_dist_attenuation.c
+
+# model/object
+SRCS	+=	object.c \
+			object2.c \
+			object_id.c \
+			cleanup_object.c
+# model/object/accelerator
+SRCS	+=	bvh_count.c \
+			bvh_leaves.c \
+			bvh_nodes.c \
+			flat_list_count.c \
+			flat_list.c
+# model/object/aabb_info
+SRCS	+=	get_aabb_info.c \
+			set_aabb_info.c \
+			set_sphere_aabb_info.c \
+			set_plane_aabb_info.c \
+			set_cylinder_aabb_info.c \
+			set_disc_aabb_info.c
+# model/object/aabb_info/internal
+SRCS	+=	mul_extent.c
+# model/object/material
+SRCS	+=	material.c \
+			material_id.c \
+			get_object_material.c \
+			set_object_material.c
+# model/object/primitive
+SRCS	+=	get_primitive.c \
+			set_primitive.c \
+			set_sphere_primitive.c \
+			set_plane_primitive.c \
+			set_cylinder_primitive.c \
+			set_disc_primitive.c
+# model/object/primitive/internal
+SRCS	+=	build_primitive.c
+
+# model/viewport
+SRCS	+=	viewport.c \
+			init_resolution.c \
+			resolve_viewport_color.c \
+			put_color_viewport.c \
+			refresh_viewport.c \
+			viewport_fov.c \
+			viewport_resolution.c \
+			switch_viewport_interpolation.c
+
+# logger
+SRCS	+=	log_line.c \
+			log_field.c \
+			print_log_msg.c \
+			print_log_program.c \
+			print_log_file.c \
+			print_log_errno.c \
+			print_log_line.c \
+			print_log_field.c \
+			print_log_hint.c \
+			print_log_hints.c
+# logger/internal
+SRCS	+=	get_logging_fd.c \
+			print_log_level.c \
+			print_log_str.c \
+			print_log_nbr.c
+
+# types/aabb
+SRCS	+=	initial_aabb.c \
+			calc_aabb_from_extent.c \
+			union_aabb.c \
+			transform_aabb.c \
+			calc_aabb_centroid.c \
+			has_bounded_aabb.c
+
+# types/color
+SRCS	+=	add_color.c \
+			mul_color.c \
+			scale_color.c \
+			init_color_lut.c \
+			decode_color.c \
+			encode_color.c \
+			srgb.c \
+			gamma.c \
+			average_rgb.c \
+			convert_uint_to_color.c
+
+# types/vector/vec3
+SRCS	+=	vec3.c \
+			vec3_add.c \
+			vec3_sub.c \
+			vec3_scale.c \
+			vec3_div.c \
+			vec3_dot.c \
+			vec3_cross.c \
+			vec3_length.c \
+			vec3_normalize.c \
+			vec3_rotate.c
+
+# types/vector/vec4
+SRCS	+=	vec4.c \
+			vec4_from_point.c \
+			vec4_from_dir.c \
+			vec4_to_vec3.c \
+			vec4_dot.c
+
+# types/vector/vec2
+SRCS	+=	vec2.c
+
+# types/vector/ivec2
+SRCS	+=	ivec2.c
+
+# types/dynamic_array
+SRCS	+=	access_dynamic_array.c \
+			add_dynamic_array.c \
+			allocate_dynamic_array.c \
+			cleanup_dynamic_array.c \
+			grow_dynamic_array.c
+
+# types/matrix
+SRCS	+=	mat4_identity.c \
+			mat4_diagonal.c \
+			mat4_mul.c \
+			mat4_transpose.c \
+			mat4_mul_vec4.c \
+			mat4_transform_point.c \
+			mat4_transform_dir.c \
+			mat3_from_mat4.c \
+			mat3_mul_transposed.c \
+			mat3_mul_vec3.c \
+			mat3_from_columns.c \
+			mat4_translate.c \
+			mat4_scale.c \
+			mat4_rotate.c \
+			mat4_build_basis.c \
+			mat4_local_to_world.c \
+			mat4_world_to_local.c \
+			mat4_is_valid_scale.c \
+			mat4_inverse.c \
+			mat3_build_onb.c
+
+# types/matrix/internal
+SRCS	+=	mat4_minor.c \
+			mat4_cofactor.c \
+			mat4_det.c
+
+# types/primitive
+SRCS	+=	is_planar_primitive.c \
+			is_quadric_primitive.c \
+			unit_quadric.c
+
+# types/ray
+SRCS	+=	transform_ray.c
+
 else
 
 SRCS	:=	main.c
@@ -284,21 +706,21 @@ SRCS	+=	calc_image_uv_pixel.c \
 			get_image_pixel_addr.c \
 			get_image_pixel.c \
 			get_image_uv_pixel.c
-# model/image/texture
-SRCS	+=	get_texture_pixel.c \
-			get_texture_size.c \
-			get_texture_uv_pixel.c \
-			texture_id.c \
-			texture.c \
-			create_texture_image.c
 # model/image/window_buffer
 SRCS	+=	get_window_buffer_pixel.c \
 			put_color_window_buffer.c \
 			window_buffer.c \
 			create_image.c \
 			resolve_viewport_to_window_buffer.c
+# model/image/texture
+SRCS	+=	create_texture_image.c \
+			get_texture_pixel.c \
+			get_texture_size.c \
+			get_texture_uv_pixel.c \
+			texture_id.c \
+			texture.c
 
-# window/hooks
+# controller/hook
 SRCS	+=	expose_hook.c \
 			loop_hook.c \
 			key_press_hook.c \
@@ -313,27 +735,27 @@ SRCS	+=	read_next_line.c \
 # parser/parse_setting
 SRCS	+=	parse_ambient_light.c \
 			parse_point_light.c \
-			parse_spot_light.c \
-			parse_directional_light.c \
 			parse_camera.c \
 			parse_plane.c \
 			parse_sphere.c \
 			parse_cylinder.c \
 			parse_cone.c \
+			parse_directional_light.c \
 			parse_hyperboloid.c \
-			parse_paraboloid.c
+			parse_paraboloid.c \
+			parse_spot_light.c
 # parser/parse_setting/internal
 SRCS	+=	bind_field_value.c \
-			bind_material_fields.c \
 			count_split.c \
-			get_normal_type.c \
-			get_pattern_type.c \
 			is_option_id.c \
-			optional_fields.c \
 			parse_field.c \
-			parse_optional_fields.c \
 			parse_required_fields.c \
 			required_fields.c \
+			bind_material_fields.c \
+			get_normal_type.c \
+			get_pattern_type.c \
+			optional_fields.c \
+			parse_optional_fields.c \
 			set_default_field_value.c
 # parser/parse_settings
 SRCS	+=	parse_settings.c
@@ -348,41 +770,41 @@ SRCS	+=	parse_vec3.c \
 			parse_color.c \
 			parse_dir.c \
 			parse_coordinate.c \
-			parse_brightness.c \
 			parse_fov.c \
 			parse_half_size.c \
-			parse_angle.c \
-			parse_texture.c \
-			parse_bool.c \
-			parse_shininess.c \
-			parse_reflectivity.c \
-			parse_ior.c \
 			parse_size.c \
-			parse_long.c \
+			parse_angle.c \
+			parse_bool.c \
+			parse_brightness.c \
+			parse_checker_count_even.c \
 			parse_checker_count.c \
-			parse_checker_count_even.c
-# builder
+			parse_ior.c \
+			parse_long.c \
+			parse_reflectivity.c \
+			parse_shininess.c \
+			parse_texture.c
+# system/builder
 SRCS	+=	builder.c
-# builder/accelerator
+# system/builder/accelerator
 SRCS	+=	build_accelerator.c
-# builder/accelerator/bvh
+# system/builder/accelerator/bvh
 SRCS	+=	build_binned_bvh.c \
 			calc_best_bin_partition.c \
 			calc_bin_index.c \
 			calc_sah_cost.c \
 			add_leaf_node.c
 
-# loader
+# system/loader
 SRCS	+=	loader.c
-# loader/camera
+# system/loader/camera
 SRCS	+=	load_camera.c
-# loader/light
+# system/loader/light
 SRCS	+=	load_ambient_light.c \
 			load_point_light.c \
-			load_spot_light.c \
 			load_directional_light.c \
+			load_spot_light.c \
 			load_uniform_infinite_light.c
-# loader/object
+# system/loader/object
 SRCS	+=	load_sphere.c \
 			load_plane.c \
 			load_cylinder.c \
@@ -390,60 +812,60 @@ SRCS	+=	load_sphere.c \
 			load_cone.c \
 			load_hyperboloid.c \
 			load_paraboloid.c
-# loader/object/internal
+# system/loader/object/internal
 SRCS	+=	expand_to_material.c \
 			calc_cap_disc.c
 
-# renderer
+# system/renderer
 SRCS	+=	renderer.c \
 			render_pixel.c \
 			get_buffering_mode.c
-# renderer/raytracer
-SRCS	+=	raytrace.c \
-			phong_pixel.c \
-			trace_ray.c \
+# system/renderer/raytracer
+SRCS	+=	phong_pixel.c \
+			calc_ray.c \
 			calc_weights.c \
+			raytrace.c \
 			spawn_ray.c \
-			calc_ray.c
-# renderer/intersection
+			trace_ray.c
+# system/renderer/intersection
 SRCS	+=	find_closest_hit.c \
 			is_in_shadow.c
-# renderer/intersection/bvh
+# system/renderer/intersection/bvh
 SRCS	+=	bvh_intersection.c \
 			bvh_shading.c
-# renderer/intersection/flat_list
+# system/renderer/intersection/flat_list
 SRCS	+=	flat_list_intersection.c \
 			flat_list_shading.c
-# renderer/intersection/internal
+# system/renderer/intersection/internal
 SRCS	+=	calc_aabb_intersection.c \
 			calc_object_intersection.c \
 			calc_planar_intersection.c \
 			calc_primitive_intersection.c \
 			calc_quadric_intersection.c
-# renderer/lighting
+# system/renderer/lighting
 SRCS	+=	phong_lighting.c
-# renderer/lighting/attenuation
+# system/renderer/lighting/attenuation
 SRCS	+=	calc_dist_attenuation.c \
 			calc_point_light_attenuation.c \
-			calc_spot_light_attenuation.c \
-			check_cutoff.c
-# renderer/lighting/phong
+			check_cutoff.c \
+			calc_spot_light_attenuation.c
+# system/renderer/lighting/phong
 SRCS	+=	phong_lighting_ambient.c \
-			phong_lighting_directional.c \
 			phong_lighting_point.c \
+			phong_lighting_directional.c \
 			phong_lighting_spot.c \
 			phong_specular_dot.c
-# renderer/surface
-SRCS	+=	calc_bump_mapping.c \
+# system/renderer/surface
+SRCS	+=	calc_object_normal.c \
+			set_hit_record.c \
+			calc_bump_mapping.c \
 			calc_normal_mapping.c \
 			calc_object_color.c \
-			calc_object_normal.c \
 			calc_object_tbn.c \
-			calc_object_uv.c \
-			set_hit_record.c
-# renderer/surface/internal
-SRCS	+=	adjust_uv_range.c \
-			calc_primitive_normal.c \
+			calc_object_uv.c
+# system/renderer/surface/internal
+SRCS	+=	calc_primitive_normal.c \
+			adjust_uv_range.c \
 			calc_primitive_tbn.c \
 			calc_primitive_uv.c
 
@@ -465,14 +887,14 @@ SRCS	+=	light.c \
 			light_id.c
 # model/light/type
 SRCS	+=	set_ambient_light.c \
-			set_directional_light.c \
 			set_point_light.c \
+			set_directional_light.c \
 			set_spot_light.c \
 			set_uniform_infinite_light.c
 # model/light/radiance
 SRCS	+=	set_ambient_light_radiance.c \
-			set_directional_light_radiance.c \
 			set_point_light_radiance.c \
+			set_directional_light_radiance.c \
 			set_spot_light_radiance.c \
 			set_uniform_infinite_light_radiance.c
 # model/light/radiance/internal
@@ -523,25 +945,25 @@ SRCS	+=	get_uv_checker.c \
 			set_uv_checker.c
 # model/object/uv_info/uv_layout
 SRCS	+=	get_uv_layout.c \
-			set_uv_layout.c \
-			set_sphere_uv_layout.c \
-			set_plane_uv_layout.c \
+			set_cone_uv_layout.c \
 			set_cylinder_uv_layout.c \
 			set_disc_uv_layout.c \
-			set_cone_uv_layout.c \
 			set_hyperboloid_uv_layout.c \
-			set_paraboloid_uv_layout.c
+			set_paraboloid_uv_layout.c \
+			set_plane_uv_layout.c \
+			set_sphere_uv_layout.c \
+			set_uv_layout.c
 # model/object/uv_info/uv_pattern
 SRCS	+=	get_uv_pattern.c \
-			set_uv_pattern.c \
 			set_disc_uv_pattern.c \
-			set_plane_uv_pattern.c
+			set_plane_uv_pattern.c \
+			set_uv_pattern.c
 
 # model/render_mode
-SRCS	+=	render_mode.c \
-			phong_mode.c
+SRCS	+=	phong_mode.c \
+			render_mode.c
 
-# view/viewport
+# model/viewport
 SRCS	+=	viewport.c \
 			init_resolution.c \
 			resolve_viewport_color.c \
@@ -549,8 +971,8 @@ SRCS	+=	viewport.c \
 			refresh_viewport.c \
 			viewport_fov.c \
 			viewport_resolution.c \
-			set_sample_count.c \
-			switch_viewport_interpolation.c
+			switch_viewport_interpolation.c \
+			set_sample_count.c
 
 # logger
 SRCS	+=	log_line.c \
@@ -567,8 +989,7 @@ SRCS	+=	log_line.c \
 SRCS	+=	get_logging_fd.c \
 			print_log_level.c \
 			print_log_str.c \
-			print_log_nbr.c \
-
+			print_log_nbr.c
 
 # types/aabb
 SRCS	+=	initial_aabb.c \

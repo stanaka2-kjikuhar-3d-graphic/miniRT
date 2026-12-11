@@ -7,7 +7,7 @@ static void	test_identity_is_noop(void)
 	t_mat4	id;
 	t_mat4	result;
 
-	a = mat4_basis(&(t_mat3){.m = { \
+	a = mat4_build_basis(&(t_mat3){.m = { \
 		{1, 2, 3}, {4, 5, 6}, {7, 8, 9}}}, vec3(10, 11, 12));
 	id = mat4_identity();
 	result = mat4_mul(&a, &id);
@@ -65,7 +65,7 @@ static void	test_zero_matrix_annihilates(void)
 	t_mat4	result;
 
 	zero = (t_mat4){0};
-	a = mat4_basis(&(t_mat3){.m = { \
+	a = mat4_build_basis(&(t_mat3){.m = { \
 		{1, 2, 3}, {4, 5, 6}, {7, 8, 9}}}, vec3(10, 11, 12));
 	result = mat4_mul(&zero, &a);
 	CHECK(mat4_eq(&result, &zero));

@@ -8,7 +8,7 @@ static void	test_swaps_rows_and_cols(void)
 	int		row;
 	int		col;
 
-	m = mat4_basis(&(t_mat3){.m = { \
+	m = mat4_build_basis(&(t_mat3){.m = { \
 		{1, 2, 3}, {4, 5, 6}, {7, 8, 9}}}, vec3(10, 11, 12));
 	t = mat4_transpose(&m);
 	row = 0;
@@ -31,7 +31,7 @@ static void	test_involution(void)
 	t_mat4	once;
 	t_mat4	back;
 
-	m = mat4_basis(&(t_mat3){.m = { \
+	m = mat4_build_basis(&(t_mat3){.m = { \
 		{1, 2, 3}, {4, 5, 6}, {7, 8, 9}}}, vec3(10, 11, 12));
 	once = mat4_transpose(&m);
 	back = mat4_transpose(&once);

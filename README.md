@@ -8,10 +8,23 @@
 
 ## Description
 
-### miniRT
+A ray tracing renderer implemented in C. This project renders 3D scenes described in `.rt` files using the Phong reflection model and supports various geometric primitives and lighting types.
 
-- **The main goal**
-- **What the project does**
+### Mandatory Features
+- **Phong Lighting Model**: Ambient, diffuse, and specular reflection
+- **Primitives**: Sphere (`sp`), Plane (`pl`), Cylinder (`cy`)
+- **Lights**: Ambient light (`A`), Point light (`L`)
+- **Camera**: Configurable position, direction, and field of view (`C`)
+- **BVH Acceleration**: Bounding Volume Hierarchy for efficient ray-object intersection
+
+### Bonus Features
+- **Additional Primitives**: Cone (`co`), Hyperboloid (`hb`), Paraboloid (`pb`)
+- **Additional Lights**: Directional light (`dl`), Spotlight (`sl`)
+- **Texture Mapping**: XPM texture support
+- **Checker Pattern**: Procedural checker texture
+- **Reflection**: Reflective surfaces (`reflectivity`)
+- **Refraction**: Transparent materials with index of refraction (`ior`)
+- **Multithreading**: Parallel rendering with pthreads
 
 ---
 
@@ -20,14 +33,94 @@
 ### Build
 
 ``` bash
+# Install minilibx (required for first build)
+make install
+
+# Build mandatory version
+make
+
+# Build bonus version
+make bonus
+
+# Build with debug symbols
+make debug
+
+# Build with AddressSanitizer
+make san
 ```
 
 ### Run
 
 ``` bash
+./miniRT scenes/sphere.rt
 ```
 
-``` bash
+---
+
+## Controls
+
+### Keyboard
+| Key | Action |
+|-----|--------|
+| `ESC` | Exit |
+| `W` / `S` | Move forward / backward |
+| `A` / `D` | Move left / right |
+| `↑` / `↓` | Move up / down |
+| `←` / `→` | Move left / right |
+| `M` | Switch render mode |
+| `B` | Switch Phong mode |
+| `I` | Toggle interpolation |
+
+### Mouse
+| Action | Effect |
+|--------|--------|
+| Left click + drag | Rotate camera (yaw/pitch) |
+| Scroll up/down | Adjust FOV (zoom in/out) |
+
+---
+
+## Scene File Format (.rt)
+
+### Required Elements
+```
+A   <brightness>  <color>                           # Ambient light (exactly one)
+C   <position>    <direction>  <fov>                # Camera (exactly one)
+L   <position>    <brightness> <color>              # Point light (at least one)
+```
+
+### Primitives
+```
+sp  <center>      <diameter>   <color>              # Sphere
+pl  <point>       <normal>     <color>              # Plane
+cy  <center>      <axis>       <diameter> <height> <color>  # Cylinder
+```
+
+### Bonus Elements
+```
+co  <center>      <axis>       <diameter> <height> <color>  # Cone
+hb  <center>      <axis>       <diameter> <height> <color>  # Hyperboloid
+pb  <center>      <axis>       <diameter> <height> <color>  # Paraboloid
+dl  <brightness>  <color>      <direction>                  # Directional light
+sl  <position>    <brightness> <color> <direction> <angle>  # Spotlight
+```
+
+### Optional Parameters (Bonus)
+```
+texture=<path.xpm>                    # Texture mapping
+checker_color1=<r,g,b>                # Checker pattern color 1
+checker_color2=<r,g,b>                # Checker pattern color 2
+reflectivity=<0.0-1.0>                # Reflective surface
+ior=<1.0-3.0>                         # Index of refraction
+```
+
+### Example
+```
+A   0.2                         255,255,255
+C   -50,0,20    0,0,1           70
+L   -40,0,30    0.7             255,255,255
+pl  0,0,0       0,1.0,0         255,0,225
+sp  0,0,20      20              255,0,0
+cy  50.0,0.0,20.6  0,0,1.0      14.2  21.42  10,0,255
 ```
 
 ---
@@ -79,6 +172,5 @@
 - [How Ray Tracing (Modern CGI) Works And How To Do It 600x Faster (Josh's Channel)](https://www.youtube.com/watch?v=gsZiJeaMO48)
 
 ### Texture
-- []()
-- []()
-- []()
+- [Solar System Scope - Textures](https://www.solarsystemscope.com/textures/)
+- [Poly Haven](https://polyhaven.com/)

@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/11 21:32:24 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/10/17 16:34:35 by kjikuhar         ###   ########.fr       */
+/*   Updated: 2026/12/10 00:10:07 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,9 +21,9 @@
 
 /* Identifier / Scene */
 # define ERROR_ID_UNKNOWN "unknown identifier"
-# define ERROR_ID_DUP_A "duplicate ambient lighting (A)"
+# define ERROR_ID_DUP_A "duplicate ambient light (A)"
 # define ERROR_ID_DUP_C "duplicate camera (C)"
-# define ERROR_ID_NO_A "missing ambient lighting (A)"
+# define ERROR_ID_NO_A "missing ambient light (A)"
 # define ERROR_ID_NO_L "missing light (L)"
 # define ERROR_ID_NO_C "missing camera (C)"
 
@@ -95,16 +95,6 @@ enum e_log_level
 	LOG_INFO,
 	LOG_WARN,
 	LOG_ERROR
-};
-
-enum e_log_type
-{
-	LOG_ERRNO,
-	LOG_ARGUMENT,
-	LOG_MSG,
-	LOG_LINE,
-	LOG_FIELD,
-	LOG_FILE
 };
 
 void	set_log_line(size_t line_number, char const *line);
