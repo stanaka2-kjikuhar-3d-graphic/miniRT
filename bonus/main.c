@@ -21,6 +21,7 @@
 #include "parser.h"
 #include "light.h"
 #include "object.h"
+#include "scene_graph.h"
 #include "window.h"
 #include "logger.h"
 #include "builder.h"
@@ -82,6 +83,7 @@ static bool	is_valid_argument(int argc, char const *argv[])
 static void	cleanup(void)
 {
 	cleanup_object();
+	cleanup_scene_graph();
 	cleanup_lights();
 	cleanup_image();
 	cleanup_viewport();

@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/09 16:33:20 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/08/30 16:19:08 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/12 17:12:24 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -107,6 +107,12 @@ typedef struct s_vec4
 			float	z;
 			float	w;
 		};
+		struct
+		{
+			t_vec3	v;
+			float	s;
+		};
+		
 	};
 }	t_vec4;
 
@@ -119,6 +125,9 @@ static_assert(offsetof(t_vec4, z) == 2 * sizeof(float), \
 				VEC4_ASSERTION " z != e[2]");
 static_assert(offsetof(t_vec4, w) == 3 * sizeof(float), \
 				VEC4_ASSERTION " w != e[3]");
+static_assert(offsetof(t_vec4, v) == 0, VEC4_ASSERTION " v != e[0..2]");
+static_assert(offsetof(t_vec4, s) == 3 * sizeof(float), \
+				VEC4_ASSERTION " s != e[3]");
 
 t_ivec2	ivec2(int x, int y);
 

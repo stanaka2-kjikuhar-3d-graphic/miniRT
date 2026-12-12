@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/23 19:47:07 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/10/26 22:08:45 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/12 14:39:41 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,6 +35,7 @@ bool	load_hyperboloid(t_scene_input const *scene_input)
 		return (false);
 	input = &(scene_input->hyperboloid);
 	material = expand_to_material(&(input->material));
+	set_hyperboloid_shape(id, &(input->hyperboloid));
 	if (!set_hyperboloid_primitive(id, &(input->hyperboloid)))
 		return (false);
 	if (!set_object_material(id, &material))

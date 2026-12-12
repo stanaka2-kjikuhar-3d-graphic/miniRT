@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/24 15:48:21 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/10/26 22:08:53 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/12 14:52:34 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,6 +29,7 @@ bool	load_sphere(t_scene_input const *scene_input)
 		return (false);
 	input = &(scene_input->sphere);
 	material = expand_to_material(&(input->material));
+	set_sphere_shape(id, &(input->sphere));
 	if (!set_sphere_primitive(id, &(input->sphere)))
 		return (false);
 	if (!set_object_material(id, &material))

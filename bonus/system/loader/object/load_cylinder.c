@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/24 15:48:27 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/10/26 22:09:29 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/12 14:39:10 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,6 +35,7 @@ bool	load_cylinder(t_scene_input const *scene_input)
 		return (false);
 	input = &(scene_input->cylinder);
 	material = expand_to_material(&(input->material));
+	set_cylinder_shape(id, &(input->cylinder));
 	if (!set_cylinder_primitive(id, &(input->cylinder)))
 		return (false);
 	if (!set_object_material(id, &material))

@@ -87,6 +87,17 @@ bool				set_paraboloid_primitive(\
 bool				set_plane_primitive(t_object_id id, t_plane const *plane);
 bool				set_sphere_primitive(\
 						t_object_id id, t_sphere const *sphere);
+t_shape const		*get_shape(t_object_id id);
+void				set_cone_shape(t_object_id id, t_cone const *cone);
+void				set_cylinder_shape(\
+						t_object_id id, t_cylinder const *cylinder);
+void				set_disc_shape(t_object_id id, t_disc const *disc);
+void				set_hyperboloid_shape(\
+						t_object_id id, t_hyperboloid const *hyperboloid);
+void				set_paraboloid_shape(\
+						t_object_id id, t_paraboloid const *paraboloid);
+void				set_plane_shape(t_object_id id, t_plane const *plane);
+void				set_sphere_shape(t_object_id id, t_sphere const *sphere);
 t_material const	*get_object_material(t_object_id id);
 bool				set_object_material(\
 						t_object_id id, t_material const *material);

@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/24 15:48:27 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/10/26 22:08:39 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/12 14:38:49 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,6 +33,7 @@ bool	load_cone(t_scene_input const *scene_input)
 		return (false);
 	input = &(scene_input->cone);
 	material = expand_to_material(&(input->material));
+	set_cone_shape(id, &(input->cone));
 	if (!set_cone_primitive(id, &(input->cone)))
 		return (false);
 	if (!set_object_material(id, &material))
