@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/13 21:10:11 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/10/26 22:10:33 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/12 13:22:12 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -60,7 +60,7 @@ static void	count_each_object(void)
 	while (i < object_count)
 	{
 		object = get_object_by_index(i);
-		if (object->aabb_info.has_bounded_aabb)
+		if (object->aabb_info.in_bvh)
 			++bvh_count;
 		else
 			++flat_list_count;
@@ -86,7 +86,7 @@ static void	partition_objects(void)
 	while (i < object_count)
 	{
 		object = get_object_by_index(i);
-		if (object->aabb_info.has_bounded_aabb)
+		if (object->aabb_info.in_bvh)
 			register_bvh_leaf(bvh_count++, object->id);
 		else
 			register_flat_list(flat_list_count++, object->id);

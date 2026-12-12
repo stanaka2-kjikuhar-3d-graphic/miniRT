@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/14 12:42:37 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/09/06 20:27:55 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/12 13:16:14 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,7 +30,7 @@ typedef struct s_aabb_info
 {
 	t_aabb	aabb;
 	t_vec3	centroid;
-	bool	has_bounded_aabb;
+	bool	in_bvh;
 }	t_aabb_info;
 
 t_aabb	initial_aabb(void);

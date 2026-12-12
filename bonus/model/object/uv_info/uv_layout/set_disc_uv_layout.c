@@ -12,9 +12,9 @@
 
 #include "object.h"
 
-#include "./uv_layout_private.h"
+#include "../../object_private.h"
 
 void	set_disc_uv_layout(t_object_id id, t_uv_layout const *layout)
 {
-	set_uv_layout(id, layout);
+	get_mutable_object(id)->uv_info.layout = *layout;
 }

@@ -17,7 +17,7 @@
 #include "object.h"
 #include "range.h"
 
-#include "./uv_layout_private.h"
+#include "../../object_private.h"
 
 void	set_hyperboloid_uv_layout(\
 	t_object_id id, enum e_uv_type type, t_hyperboloid const *hyperboloid)
@@ -32,5 +32,5 @@ void	set_hyperboloid_uv_layout(\
 				/ (2.0f * (hyperboloid->cap_radius + hyperboloid->half_height));
 	layout.u_range = (t_range){.min = 0.0f, .max = 1.0f};
 	layout.v_range = (t_range){.min = cap_ratio, .max = 1.0f - cap_ratio};
-	set_uv_layout(id, &layout);
+	get_mutable_object(id)->uv_info.layout = layout;
 }

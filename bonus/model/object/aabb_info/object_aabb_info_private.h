@@ -16,7 +16,6 @@
 # include "aabb.h"
 # include "object.h"
 
-void	set_aabb_info(t_object_id id, t_aabb_info const *aabb_info);
 float	mul_extent(float a, float b);
 
 #endif

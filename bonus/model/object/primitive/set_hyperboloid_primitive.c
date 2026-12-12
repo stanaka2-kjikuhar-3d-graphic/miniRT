@@ -17,6 +17,7 @@
 #include "primitive.h"
 #include "object.h"
 
+#include "../object_private.h"
 #include "./object_primitive_private.h"
 
 /*
@@ -45,6 +46,6 @@ bool	set_hyperboloid_primitive(\
 	frame.z_range.min = -frame.z_range.max;
 	if (!build_primitive(&frame, &prim))
 		return (false);
-	set_primitive(id, &prim);
+	get_mutable_object(id)->primitive = prim;
 	return (true);
 }

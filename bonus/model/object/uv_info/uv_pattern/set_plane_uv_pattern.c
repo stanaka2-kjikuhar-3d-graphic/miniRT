@@ -15,7 +15,7 @@
 #include "vector.h"
 #include "object.h"
 
-#include "./uv_pattern_private.h"
+#include "../../object_private.h"
 
 void	set_plane_uv_pattern(\
 	t_object_id id, float pattern_size, t_vec2 half_size)
@@ -36,5 +36,5 @@ void	set_plane_uv_pattern(\
 		pattern.scale.u = 1.0f / pattern_size;
 		pattern.scale.v = 1.0f / pattern_size;
 	}
-	set_uv_pattern(id, &pattern);
+	get_mutable_object(id)->uv_info.pattern = pattern;
 }

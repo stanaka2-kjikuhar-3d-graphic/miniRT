@@ -12,12 +12,12 @@
 
 #include "object.h"
 
-#include "./uv_pattern_private.h"
+#include "../../object_private.h"
 
 void	set_disc_uv_pattern(t_object_id id, float pattern_size)
 {
 	t_uv_pattern	pattern;
 
 	pattern.size = pattern_size;
-	set_uv_pattern(id, &pattern);
+	get_mutable_object(id)->uv_info.pattern = pattern;
 }

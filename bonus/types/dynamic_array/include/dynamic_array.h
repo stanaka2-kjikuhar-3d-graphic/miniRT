@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/25 23:07:15 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/08/16 01:45:47 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/12 11:40:17 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,10 +18,10 @@
 
 typedef struct s_dynamic_array
 {
-	void			*data;
-	size_t			capacity;
-	size_t			used;
-	size_t const	type_size;
+	void	*data;
+	size_t	capacity;
+	size_t	used;
+	size_t	type_size;
 }	t_dynamic_array;
 
 bool	allocate_dynamic_array(t_dynamic_array *dynamic_array, size_t new_size);

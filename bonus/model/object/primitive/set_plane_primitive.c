@@ -17,6 +17,7 @@
 #include "primitive.h"
 #include "object.h"
 
+#include "../object_private.h"
 #include "./object_primitive_private.h"
 
 bool	set_plane_primitive(t_object_id id, t_plane const *plane)
@@ -40,6 +41,6 @@ bool	set_plane_primitive(t_object_id id, t_plane const *plane)
 	frame.origin = plane->center;
 	if (!build_primitive(&frame, &prim))
 		return (false);
-	set_primitive(id, &prim);
+	get_mutable_object(id)->primitive = prim;
 	return (true);
 }

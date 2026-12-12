@@ -17,6 +17,7 @@
 #include "object.h"
 #include "range.h"
 
+#include "../object_private.h"
 #include "./object_primitive_private.h"
 
 /*
@@ -38,6 +39,6 @@ bool	set_cone_primitive(t_object_id id, t_cone const *cone)
 	frame.z_range = (t_range){.min = 0.0f, .max = 1.0f};
 	if (!build_primitive(&frame, &prim))
 		return (false);
-	set_primitive(id, &prim);
+	get_mutable_object(id)->primitive = prim;
 	return (true);
 }

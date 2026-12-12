@@ -36,6 +36,5 @@ typedef struct s_primitive_frame
 
 bool	build_primitive(t_primitive_frame const *frame, t_primitive *out);
 t_mat3	mat3_build_onb(t_vec3 n);
-void	set_primitive(t_object_id id, t_primitive const *primitive);
 
 #endif

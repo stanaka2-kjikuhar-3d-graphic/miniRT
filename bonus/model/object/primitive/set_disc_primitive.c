@@ -16,6 +16,7 @@
 #include "primitive.h"
 #include "object.h"
 
+#include "../object_private.h"
 #include "./object_primitive_private.h"
 
 bool	set_disc_primitive(t_object_id id, t_disc const *disc)
@@ -29,6 +30,6 @@ bool	set_disc_primitive(t_object_id id, t_disc const *disc)
 	frame.scale = vec3(disc->radius, disc->radius, 1.0f);
 	if (!build_primitive(&frame, &prim))
 		return (false);
-	set_primitive(id, &prim);
+	get_mutable_object(id)->primitive = prim;
 	return (true);
 }
