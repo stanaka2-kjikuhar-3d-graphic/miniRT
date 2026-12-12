@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/10 20:17:38 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/10/24 06:44:13 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/12 12:01:39 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,7 +34,7 @@ bool	parse_sphere(char const **elements, t_scene_input *input)
 	if (count < REQUIRED_COUNT)
 	{
 		print_log_line(LOG_ERROR, ERROR_FIELDS_COUNT);
-		print_log_hint(LOG_ERROR, HINT_SPHERE);
+		print_log_hint(LOG_ERROR, HINT_SP);
 		return (false);
 	}
 	input->type = SPHERE_INPUT;

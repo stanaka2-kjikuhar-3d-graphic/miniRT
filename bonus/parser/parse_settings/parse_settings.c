@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/09 22:43:09 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/12 03:01:22 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/12 11:58:05 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,12 +28,12 @@ static bool	parse_setting(\
 static bool	validate_required_setting(bool const *used);
 
 static const t_setting_parser	g_setting_parsers[SETTING_ID_COUNT] = {\
-	[SETTING_AMBIENT] \
-		= {"A", ERROR_ID_NO_AMBIENT, ERROR_ID_DUP_AMBIENT, parse_ambient_light}, \
-	[SETTING_CAMERA] \
-		= {"C", ERROR_ID_NO_CAMERA, ERROR_ID_DUP_CAMERA, parse_camera}, \
-	[SETTING_LIGHT] \
-		= {"L", ERROR_ID_NO_LIGHT, ERROR_ID_DUP_LIGHT, parse_point_light}, \
+	[SETTING_AMBIENT] = {"A", \
+		ERROR_ID_NO_AMBIENT, ERROR_ID_DUP_AMBIENT, parse_ambient_light}, \
+	[SETTING_CAMERA] = {"C", \
+		ERROR_ID_NO_CAMERA, ERROR_ID_DUP_CAMERA, parse_camera}, \
+	[SETTING_LIGHT] = {"L", \
+		ERROR_ID_NO_LIGHT, ERROR_ID_DUP_LIGHT, parse_point_light}, \
 	[SETTING_POINT_LIGHT] = {"pL", NULL, NULL, parse_point_light}, \
 	[SETTING_SPOT_LIGHT] = {"sL", NULL, NULL, parse_spot_light}, \
 	[SETTING_DIRECTIONAL_LIGHT] = {"dL", NULL, NULL, parse_directional_light}, \

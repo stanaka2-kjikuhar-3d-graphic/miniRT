@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/22 20:37:35 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/10/24 06:43:37 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/12 12:01:10 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,7 +34,7 @@ bool	parse_cone(char const **elements, t_scene_input *input)
 	if (count < REQUIRED_COUNT)
 	{
 		print_log_line(LOG_ERROR, ERROR_FIELDS_COUNT);
-		print_log_hint(LOG_ERROR, HINT_CONE);
+		print_log_hint(LOG_ERROR, HINT_CO);
 		return (false);
 	}
 	input->type = CONE_INPUT;
