@@ -14,6 +14,7 @@
 
 #include "vector.h"
 #include "object.h"
+#include "shape.h"
 #include "material.h"
 #include "loader.h"
 #include "loader_object.h"

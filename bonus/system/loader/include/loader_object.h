@@ -17,6 +17,7 @@
 
 # include "color.h"
 # include "vector.h"
+# include "shape.h"
 # include "object.h"
 # include "texture.h"
 # include "material.h"

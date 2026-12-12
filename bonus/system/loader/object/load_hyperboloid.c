@@ -13,6 +13,7 @@
 #include <stdbool.h>
 
 #include "object.h"
+#include "shape.h"
 #include "material.h"
 #include "vector.h"
 #include "loader.h"
