@@ -6,11 +6,13 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/07 07:08:07 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/10/18 10:20:48 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/12 09:16:25 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <math.h>
+
+#include <ft_math.h>
 
 #include "object.h"
 #include "range.h"

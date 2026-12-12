@@ -6,11 +6,13 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/16 19:25:41 by kjikuhar          #+#    #+#             */
-/*   Updated: 2026/10/25 17:09:44 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/12 09:16:47 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <math.h>
+
+#include <ft_math.h>
 
 #include "matrix.h"
 #include "object.h"
