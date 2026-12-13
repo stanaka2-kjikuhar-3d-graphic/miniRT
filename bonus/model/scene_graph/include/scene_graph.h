@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 11:34:59 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/13 14:11:29 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/13 16:51:29 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,7 +44,6 @@ typedef struct s_scene_node
 	};
 	t_scene_node_id		parent;
 	t_dynamic_array		children;
-	t_mat4				transform;
 }	t_scene_node;
 
 bool				init_scene_graph(void);

@@ -11,7 +11,6 @@
 /* ************************************************************************** */
 
 #include "object.h"
-#include "shape.h"
 
 #include "../object_private.h"
 

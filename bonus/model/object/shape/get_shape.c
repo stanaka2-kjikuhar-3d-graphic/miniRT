@@ -11,7 +11,6 @@
 /* ************************************************************************** */
 
 #include "object.h"
-#include "shape.h"
 
 t_shape const	*get_shape(t_object_id id)
 {

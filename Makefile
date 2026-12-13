@@ -169,7 +169,6 @@ INCLUDE_DIRS	:=	bonus \
 								primitive \
 								range \
 								ray \
-								shape \
 								vector \
 							) \
 						) \
