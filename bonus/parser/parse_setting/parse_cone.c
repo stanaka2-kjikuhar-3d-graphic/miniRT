@@ -51,10 +51,10 @@ static bool	parse_cone_required(char const **elements, t_cone_input *input)
 	t_required_field	fields[REQUIRED_COUNT];
 
 	fields[0] = bind_required_field(REQUIRED_COORDINATE, \
-					&(input->cone.center));
-	fields[1] = bind_required_field(REQUIRED_DIR, &(input->cone.dir));
-	fields[2] = bind_required_field(REQUIRED_DIAMETER, &(input->cone.radius));
-	fields[3] = bind_required_field(REQUIRED_HEIGHT, &(input->cone.height));
+					&(input->shape.pos));
+	fields[1] = bind_required_field(REQUIRED_DIR, &(input->shape.dir));
+	fields[2] = bind_required_field(REQUIRED_DIAMETER, &(input->shape.cone.radius));
+	fields[3] = bind_required_field(REQUIRED_HEIGHT, &(input->shape.cone.height));
 	fields[4] = bind_required_field(REQUIRED_COLOR, &(input->material.albedo));
 	return (parse_required_fields(elements, fields, REQUIRED_COUNT));
 }

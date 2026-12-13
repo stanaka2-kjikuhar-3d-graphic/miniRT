@@ -53,19 +53,19 @@ static bool	parse_hyperboloid_required(\
 	t_required_field	fields[REQUIRED_COUNT];
 
 	fields[0] = bind_required_field(REQUIRED_COORDINATE, \
-					&(input->hyperboloid.center));
-	fields[1] = bind_required_field(REQUIRED_DIR, &(input->hyperboloid.dir));
+					&(input->shape.pos));
+	fields[1] = bind_required_field(REQUIRED_DIR, &(input->shape.dir));
 	fields[2] = bind_required_field(REQUIRED_CENTER_DIAMETER, \
-					&(input->hyperboloid.center_radius));
+					&(input->shape.hyperboloid.center_radius));
 	fields[3] = bind_required_field(REQUIRED_CAP_DIAMETER, \
-					&(input->hyperboloid.cap_radius));
+					&(input->shape.hyperboloid.cap_radius));
 	fields[4] = bind_required_field(REQUIRED_HALF_HEIGHT, \
-					&(input->hyperboloid.half_height));
+					&(input->shape.hyperboloid.half_height));
 	fields[5] = bind_required_field(REQUIRED_COLOR, &(input->material.albedo));
 	if (!parse_required_fields(elements, fields, REQUIRED_COUNT))
 		return (false);
 	set_log_field("cap_diameter", elements[3]);
-	if (input->hyperboloid.center_radius >= input->hyperboloid.cap_radius)
+	if (input->shape.hyperboloid.center_radius >= input->shape.hyperboloid.cap_radius)
 	{
 		print_log_field(LOG_ERROR, ERROR_HB_RADIUS);
 		return (false);

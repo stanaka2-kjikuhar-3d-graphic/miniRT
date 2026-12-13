@@ -52,9 +52,9 @@ static bool	parse_sphere_required(\
 	t_required_field	fields[REQUIRED_COUNT];
 
 	fields[0] \
-		= bind_required_field(REQUIRED_COORDINATE, &(input->sphere.center));
+		= bind_required_field(REQUIRED_COORDINATE, &(input->shape.pos));
 	fields[1] \
-		= bind_required_field(REQUIRED_DIAMETER, &(input->sphere.radius));
+		= bind_required_field(REQUIRED_DIAMETER, &(input->shape.sphere.radius));
 	fields[2] = bind_required_field(REQUIRED_COLOR, &(input->material.albedo));
 	return (parse_required_fields(elements, fields, REQUIRED_COUNT));
 }

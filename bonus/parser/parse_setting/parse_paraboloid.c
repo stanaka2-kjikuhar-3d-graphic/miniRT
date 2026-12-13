@@ -53,13 +53,13 @@ static bool	parse_paraboloid_required(\
 	t_required_field	fields[REQUIRED_COUNT];
 
 	fields[0] = bind_required_field(REQUIRED_COORDINATE, \
-					&(input->paraboloid.center));
+					&(input->shape.pos));
 	fields[1] = bind_required_field(REQUIRED_DIR, \
-					&(input->paraboloid.dir));
+					&(input->shape.dir));
 	fields[2] = bind_required_field(REQUIRED_COEFFICIENT, \
-					&(input->paraboloid.quadratic_coefficient));
+					&(input->shape.paraboloid.quadratic_coefficient));
 	fields[3] = bind_required_field(REQUIRED_HEIGHT, \
-					&(input->paraboloid.height));
+					&(input->shape.paraboloid.height));
 	fields[4] = bind_required_field(REQUIRED_COLOR, \
 					&(input->material.albedo));
 	return (parse_required_fields(elements, fields, REQUIRED_COUNT));

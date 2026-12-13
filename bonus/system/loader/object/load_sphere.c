@@ -37,13 +37,13 @@ bool	load_sphere(t_scene_input const *scene_input, t_scene_node_id parent)
 		return (false);
 	input = &(scene_input->sphere);
 	material = expand_to_material(&(input->material));
-	set_sphere_shape(object_id, &(input->sphere));
-	if (!set_sphere_primitive(object_id, &(input->sphere)))
+	set_shape(object_id, &(input->shape));
+	if (!set_sphere_primitive(object_id, &(input->shape)))
 		return (false);
 	if (!set_object_material(object_id, &material))
 		return (false);
 	set_sphere_uv_layout(object_id, UV_DEFAULT);
 	set_uv_checker(object_id, input->checker_count);
-	set_sphere_aabb_info(object_id, &(input->sphere));
+	set_sphere_aabb_info(object_id, &(input->shape));
 	return (true);
 }

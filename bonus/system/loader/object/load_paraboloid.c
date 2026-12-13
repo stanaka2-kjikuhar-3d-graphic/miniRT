@@ -38,12 +38,12 @@ bool	load_paraboloid(\
 		return (false);
 	input = &(scene_input->paraboloid);
 	material = expand_to_material(&(input->material));
-	set_paraboloid_shape(object_id, &(input->paraboloid));
-	if (!set_paraboloid_primitive(object_id, &(input->paraboloid)))
+	set_shape(object_id, &(input->shape));
+	if (!set_paraboloid_primitive(object_id, &(input->shape)))
 		return (false);
 	if (!set_object_material(object_id, &material))
 		return (false);
-	set_paraboloid_uv_layout(object_id, UV_DEFAULT, &(input->paraboloid));
+	set_paraboloid_uv_layout(object_id, UV_DEFAULT, &(input->shape));
 	set_uv_checker(object_id, input->checker_count);
 	set_paraboloid_aabb_info(object_id, get_primitive(object_id));
 	return (true);

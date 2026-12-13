@@ -53,13 +53,13 @@ static bool	parse_cylinder_required(\
 	t_required_field	fields[REQUIRED_COUNT];
 
 	fields[0] = bind_required_field(REQUIRED_COORDINATE, \
-					&(input->cylinder.center));
+					&(input->shape.pos));
 	fields[1] = bind_required_field(REQUIRED_DIR, \
-					&(input->cylinder.dir));
+					&(input->shape.dir));
 	fields[2] = bind_required_field(REQUIRED_DIAMETER, \
-					&(input->cylinder.radius));
+					&(input->shape.cylinder.radius));
 	fields[3] = bind_required_field(REQUIRED_HALF_HEIGHT, \
-					&(input->cylinder.half_height));
+					&(input->shape.cylinder.half_height));
 	fields[4] = bind_required_field(REQUIRED_COLOR, &(input->material.albedo));
 	return (parse_required_fields(elements, fields, REQUIRED_COUNT));
 }

@@ -52,8 +52,8 @@ static bool	parse_plane_required(\
 	t_required_field	fields[REQUIRED_COUNT];
 
 	fields[0] \
-		= bind_required_field(REQUIRED_COORDINATE, &(input->plane.center));
-	fields[1] = bind_required_field(REQUIRED_NORMAL, &(input->plane.normal));
+		= bind_required_field(REQUIRED_COORDINATE, &(input->shape.pos));
+	fields[1] = bind_required_field(REQUIRED_NORMAL, &(input->shape.normal));
 	fields[2] = bind_required_field(REQUIRED_COLOR, &(input->material.albedo));
 	return (parse_required_fields(elements, fields, REQUIRED_COUNT));
 }
@@ -66,8 +66,8 @@ static bool	parse_plane_optional(\
 	init_optional_fields(fields);
 	bind_material_fields(fields, &(input->material));
 	bind_optional_field(fields, OPTIONAL_PATTERN_SIZE, &(input->pattern_size));
-	bind_optional_field(fields, OPTIONAL_U_SIZE, &(input->plane.half_size.u));
-	bind_optional_field(fields, OPTIONAL_V_SIZE, &(input->plane.half_size.v));
+	bind_optional_field(fields, OPTIONAL_U_SIZE, &(input->shape.plane.half_size.u));
+	bind_optional_field(fields, OPTIONAL_V_SIZE, &(input->shape.plane.half_size.v));
 	bind_optional_field(fields, OPTIONAL_CHECKER_COUNT_U_EVEN, \
 							&(input->checker_count.u));
 	bind_optional_field(fields, OPTIONAL_CHECKER_COUNT_V_EVEN, \

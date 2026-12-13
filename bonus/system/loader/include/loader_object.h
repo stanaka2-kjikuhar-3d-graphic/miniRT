@@ -41,30 +41,29 @@ typedef struct s_material_input
 
 typedef struct s_sphere_input
 {
-	t_sphere			sphere;
+	t_shape				shape;
 	t_material_input	material;
 	t_ivec2				checker_count;
 }	t_sphere_input;
 
 typedef struct s_plane_input
 {
-	t_plane				plane;
+	t_shape				shape;
 	t_material_input	material;
 	float				pattern_size;
 	t_ivec2				checker_count;
-	t_vec2				half_size;
 }	t_plane_input;
 
 typedef struct s_cylinder_input
 {
-	t_cylinder			cylinder;
+	t_shape				shape;
 	t_material_input	material;
 	t_ivec2				checker_count;
 }	t_cylinder_input;
 
 typedef struct s_disc_input
 {
-	t_disc				disc;
+	t_shape				shape;
 	t_material_id		material_id;
 	t_uv_layout			uv_layout;
 	t_ivec2				checker_count;
@@ -73,21 +72,21 @@ typedef struct s_disc_input
 
 typedef struct s_cone_input
 {
-	t_cone				cone;
+	t_shape				shape;
 	t_material_input	material;
 	t_ivec2				checker_count;
 }	t_cone_input;
 
 typedef struct s_hyperboloid_input
 {
-	t_hyperboloid		hyperboloid;
+	t_shape				shape;
 	t_material_input	material;
 	t_ivec2				checker_count;
 }	t_hyperboloid_input;
 
 typedef struct s_paraboloid_input
 {
-	t_paraboloid		paraboloid;
+	t_shape				shape;
 	t_material_input	material;
 	t_ivec2				checker_count;
 }	t_paraboloid_input;

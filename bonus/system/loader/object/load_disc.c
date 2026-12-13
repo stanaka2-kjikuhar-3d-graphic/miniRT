@@ -35,13 +35,13 @@ bool	load_disc(t_scene_input const *scene_input, t_scene_node_id parent)
 	set_scene_node_type(scene_node_id, NODE_PART_OBJECT);
 	if (!set_scene_node_relation(parent, scene_node_id))
 		return (false);
-	set_disc_shape(object_id, &(input->disc));
-	if (!set_disc_primitive(object_id, &(input->disc)))
+	set_shape(object_id, &(input->shape));
+	if (!set_disc_primitive(object_id, &(input->shape)))
 		return (false);
 	set_object_material_id(object_id, input->material_id);
 	set_disc_uv_layout(object_id, &(input->uv_layout));
 	set_uv_checker(object_id, input->checker_count);
 	set_disc_uv_pattern(object_id, input->pattern_size);
-	set_disc_aabb_info(object_id, &(input->disc));
+	set_disc_aabb_info(object_id, &(input->shape));
 	return (true);
 }

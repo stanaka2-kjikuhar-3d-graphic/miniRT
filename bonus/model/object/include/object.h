@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/12 00:05:37 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/13 17:12:27 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/13 19:28:03 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,73 +36,97 @@ enum e_shape
 	SHAPE_PARABOLOID
 };
 
-typedef struct s_sphere
-{
-	t_vec3	center;
-	float	radius;
-}	t_sphere;
-
-typedef struct s_plane
-{
-	t_vec3	center;
-	t_vec3	normal;
-	t_vec2	half_size;
-}	t_plane;
-
-typedef struct s_cylinder
-{
-	t_vec3	center;
-	t_vec3	dir;
-	float	radius;
-	float	half_height;
-}	t_cylinder;
-
-typedef struct s_disc
-{
-	t_vec3	center;
-	t_vec3	normal;
-	float	radius;
-}	t_disc;
-
-typedef struct s_cone
-{
-	t_vec3	center;
-	t_vec3	dir;
-	float	radius;
-	float	height;
-}	t_cone;
-
-typedef struct s_hyperboloid
-{
-	t_vec3	center;
-	t_vec3	dir;
-	float	center_radius;
-	float	cap_radius;
-	float	half_height;
-}	t_hyperboloid;
-
-typedef struct s_paraboloid
-{
-	t_vec3	center;
-	t_vec3	dir;
-	float	quadratic_coefficient;
-	float	height;
-}	t_paraboloid;
-
 typedef struct s_shape
 {
 	enum e_shape	type;
+	int				size_count;
+	t_vec3			pos;
 	union
 	{
-		t_sphere		sphere;
-		t_plane			plane;
-		t_cylinder		cylinder;
-		t_disc			disc;
-		t_cone			cone;
-		t_hyperboloid	hyperboloid;
-		t_paraboloid	paraboloid;
+		t_vec3		dir;
+		t_vec3		normal;
+	};
+	union
+	{
+		float	size[4];
+		struct	s_sphere_size
+		{
+			float	radius;
+		}	sphere;
+		struct	s_plane_size
+		{
+			t_vec2	half_size;
+		}	plane;
+		struct	s_cylinder_size
+		{
+			float	radius;
+			float	half_height;
+		}	cylinder;
+		struct	s_disc_size
+		{
+			float	radius;
+		}	disc;
+		struct	s_cone_size
+		{
+			float	radius;
+			float	height;
+		}	cone;
+		struct	s_hyperboloid_size
+		{
+			float	center_radius;
+			float	cap_radius;
+			float	half_height;
+		}	hyperboloid;
+		struct	s_paraboloid_size
+		{
+			float	quadratic_coefficient;
+			float	height;
+		}	paraboloid;
 	};
 }	t_shape;
+
+// sphere
+static_assert(offsetof(t_shape, size[0]) == offsetof(t_shape, sphere.radius), \
+	"size[0] != sphere.radius");
+// plane
+static_assert(offsetof(t_shape, size[0]) == offsetof(t_shape, plane.half_size), \
+	"size[0] != plane.half_size");
+// cylinder
+static_assert(offsetof(t_shape, size[0]) == offsetof(t_shape, cylinder.radius), \
+	"size[0] != cylinder.radius");
+static_assert(\
+	offsetof(t_shape, size[1]) == offsetof(t_shape, cylinder.half_height), \
+	"size[1] != cylinder.half_height");
+// disc
+static_assert(offsetof(t_shape, size[0]) == offsetof(t_shape, disc.radius), \
+	"size[0] != disc.radius");
+// cone
+static_assert(offsetof(t_shape, size[0]) == offsetof(t_shape, cone.radius), \
+	"size[0] != cone.radius");
+static_assert(offsetof(t_shape, size[1]) == offsetof(t_shape, cone.height), \
+	"size[1] != cone.height");
+// hyperboloid
+static_assert(\
+	offsetof(t_shape, size[0]) == offsetof(t_shape, hyperboloid.center_radius), \
+	"size[0] != hyperboloid.center_radius");
+static_assert(\
+	offsetof(t_shape, size[1]) == offsetof(t_shape, hyperboloid.cap_radius), \
+	"size[1] != hyperboloid.cap_radius");
+static_assert(\
+	offsetof(t_shape, size[2]) == offsetof(t_shape, hyperboloid.half_height), \
+	"size[2] != hyperboloid.half_height");
+// paraboloid
+static_assert(\
+	offsetof(t_shape, size[0]) \
+		== offsetof(t_shape, paraboloid.quadratic_coefficient), \
+	"size[0] != paraboloid.quadratic_coefficient");
+static_assert(\
+	offsetof(t_shape, size[1]) == offsetof(t_shape, paraboloid.height), \
+	"size[1] != paraboloid.height");
+// dir/normal
+static_assert(\
+	offsetof(t_shape, dir) == offsetof(t_shape, normal), \
+	"dir != normal");
 
 enum e_uv_type
 {
@@ -154,44 +178,34 @@ t_object const		*get_object(t_object_id id);
 t_object const		*get_object_by_index(size_t i);
 size_t				get_object_count(void);
 t_primitive const	*get_primitive(t_object_id id);
-bool				set_cone_primitive(t_object_id id, t_cone const *cone);
+bool				set_cone_primitive(t_object_id id, t_shape const *shape);
 bool				set_cylinder_primitive(\
-						t_object_id id, t_cylinder const *cylinder);
-bool				set_disc_primitive(t_object_id id, t_disc const *disc);
+						t_object_id id, t_shape const *shape);
+bool				set_disc_primitive(t_object_id id, t_shape const *shape);
 bool				set_hyperboloid_primitive(\
-						t_object_id id, t_hyperboloid const *hyperboloid);
+						t_object_id id, t_shape const *shape);
 bool				set_paraboloid_primitive(\
-						t_object_id id, t_paraboloid const *paraboloid);
-bool				set_plane_primitive(t_object_id id, t_plane const *plane);
-bool				set_sphere_primitive(\
-						t_object_id id, t_sphere const *sphere);
+						t_object_id id, t_shape const *shape);
+bool				set_plane_primitive(t_object_id id, t_shape const *shape);
+bool				set_sphere_primitive(t_object_id id, t_shape const *shape);
 t_shape const		*get_shape(t_object_id id);
-void				set_cone_shape(t_object_id id, t_cone const *cone);
-void				set_cylinder_shape(\
-						t_object_id id, t_cylinder const *cylinder);
-void				set_disc_shape(t_object_id id, t_disc const *disc);
-void				set_hyperboloid_shape(\
-						t_object_id id, t_hyperboloid const *hyperboloid);
-void				set_paraboloid_shape(\
-						t_object_id id, t_paraboloid const *paraboloid);
-void				set_plane_shape(t_object_id id, t_plane const *plane);
-void				set_sphere_shape(t_object_id id, t_sphere const *sphere);
+void				set_shape(t_object_id id, t_shape const *shape);
 t_material const	*get_object_material(t_object_id id);
 bool				set_object_material(\
 						t_object_id id, t_material const *material);
 void				set_object_material_id(\
 						t_object_id id, t_material_id material_id);
 t_uv_layout const	*get_uv_layout(t_object_id id);
-void				set_cone_uv_layout(t_object_id id, \
-						enum e_uv_type type, t_cone const *cone);
-void				set_cylinder_uv_layout(t_object_id id, \
-						enum e_uv_type type, t_cylinder const *cylinder);
+void				set_cone_uv_layout(\
+						t_object_id id, enum e_uv_type type, t_shape const *s);
+void				set_cylinder_uv_layout(\
+						t_object_id id, enum e_uv_type type, t_shape const *s);
 void				set_disc_uv_layout(\
 						t_object_id id, t_uv_layout const *layout);
-void				set_hyperboloid_uv_layout(t_object_id id, \
-						enum e_uv_type type, t_hyperboloid const *hyperboloid);
-void				set_paraboloid_uv_layout(t_object_id id, \
-						enum e_uv_type type, t_paraboloid const *paraboloid);
+void				set_hyperboloid_uv_layout(\
+						t_object_id id, enum e_uv_type type, t_shape const *s);
+void				set_paraboloid_uv_layout(\
+						t_object_id id, enum e_uv_type type, t_shape const *s);
 void				set_plane_uv_layout(t_object_id id, enum e_uv_type type);
 void				set_sphere_uv_layout(t_object_id id, enum e_uv_type type);
 t_uv_checker const	*get_uv_checker(t_object_id id);
@@ -200,16 +214,16 @@ void				set_disc_uv_pattern(t_object_id id, float pattern_size);
 void				set_plane_uv_pattern(\
 						t_object_id id, float pattern_size, t_vec2 half_size);
 t_aabb_info const	*get_aabb_info(t_object_id id);
-void				set_cone_aabb_info(t_object_id id, t_cone const *cone);
+void				set_cone_aabb_info(t_object_id id, t_shape const *shape);
 void				set_cylinder_aabb_info(\
-						t_object_id id, t_cylinder const *cylinder);
-void				set_disc_aabb_info(t_object_id id, t_disc const *disc);
+						t_object_id id, t_shape const *shape);
+void				set_disc_aabb_info(\
+						t_object_id id, t_shape const *shape);
 void				set_hyperboloid_aabb_info(\
-						t_object_id id, t_hyperboloid const *hyperboloid);
+						t_object_id id, t_shape const *shape);
 void				set_paraboloid_aabb_info(\
 						t_object_id id, t_primitive const *primitive);
-void				set_plane_aabb_info(t_object_id id, t_plane const *plane);
-void				set_sphere_aabb_info(\
-						t_object_id id, t_sphere const *sphere);
+void				set_plane_aabb_info(t_object_id id, t_shape const *shape);
+void				set_sphere_aabb_info(t_object_id id, t_shape const *shape);
 
 #endif

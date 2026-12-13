@@ -38,15 +38,15 @@ bool	load_plane(\
 		return (false);
 	input = &(scene_input->plane);
 	material = expand_to_material(&(input->material));
-	set_plane_shape(object_id, &(input->plane));
-	if (!set_plane_primitive(object_id, &(input->plane)))
+	set_shape(object_id, &(input->shape));
+	if (!set_plane_primitive(object_id, &(input->shape)))
 		return (false);
 	if (!set_object_material(object_id, &material))
 		return (false);
 	set_plane_uv_layout(object_id, UV_DEFAULT);
 	set_uv_checker(object_id, input->checker_count);
 	set_plane_uv_pattern(\
-		object_id, input->pattern_size, input->plane.half_size);
-	set_plane_aabb_info(object_id, &(input->plane));
+		object_id, input->pattern_size, input->shape.plane.half_size);
+	set_plane_aabb_info(object_id, &(input->shape));
 	return (true);
 }
