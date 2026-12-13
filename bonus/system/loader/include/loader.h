@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/14 21:34:36 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/10/26 22:08:17 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/13 11:19:27 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,6 +16,7 @@
 # include <stdbool.h>
 
 # include "ft_lst.h"
+# include "scene_graph.h"
 
 # include "loader_camera.h"
 # include "loader_light.h"
@@ -27,7 +28,6 @@ enum e_scene_input
 	CAMERA_INPUT,
 	// light
 	AMBIENT_LIGHT_INPUT,
-	UNIFORM_INFINITE_LIGHT_INPUT,
 	POINT_LIGHT_INPUT,
 	SPOT_LIGHT_INPUT,
 	DIRECTIONAL_LIGHT_INPUT,
@@ -52,7 +52,6 @@ typedef struct s_scene_input
 		t_camera_input					camera;
 		// light
 		t_ambient_light_input			ambient_light;
-		t_uniform_infinite_light_input	uniform_infinite_light;
 		t_point_light_input				point_light;
 		t_spot_light_input				spot_light;
 		t_directional_light_input		directional_light;
@@ -67,6 +66,6 @@ typedef struct s_scene_input
 	};
 }	t_scene_input;
 
-bool	loader(t_list **scene_input);
+bool	loader(t_list **scene_input, t_scene_node_id parent);
 
 #endif

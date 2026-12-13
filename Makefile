@@ -6,7 +6,7 @@
 #    By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/05/14 13:25:37 by kjikuhar          #+#    #+#              #
-#    Updated: 2026/12/12 08:29:40 by stanaka2         ###   ########.fr        #
+#    Updated: 2026/12/13 11:18:11 by stanaka2         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -153,6 +153,7 @@ INCLUDE_DIRS	:=	bonus \
 								viewport \
 								window \
 								render_mode \
+								scene_graph \
 							) \
 							$(addprefix system/, \
 								builder \
@@ -310,6 +311,7 @@ SRC_DIRS	+= $(addprefix bonus/, \
 							primitive $(addprefix primitive/, \
 								internal \
 							) \
+							shape \
 							$(addprefix uv_info/, \
 								uv_checker \
 								uv_layout \
@@ -319,6 +321,7 @@ SRC_DIRS	+= $(addprefix bonus/, \
 						viewport \
 						window \
 						render_mode \
+						scene_graph \
 					) \
 					parser $(addprefix parser/, \
 						read_file \
@@ -553,7 +556,6 @@ SRCS	+=	bvh_count.c \
 			flat_list.c
 # model/object/aabb_info
 SRCS	+=	get_aabb_info.c \
-			set_aabb_info.c \
 			set_sphere_aabb_info.c \
 			set_plane_aabb_info.c \
 			set_cylinder_aabb_info.c \
@@ -567,7 +569,6 @@ SRCS	+=	material.c \
 			set_object_material.c
 # model/object/primitive
 SRCS	+=	get_primitive.c \
-			set_primitive.c \
 			set_sphere_primitive.c \
 			set_plane_primitive.c \
 			set_cylinder_primitive.c \
@@ -802,8 +803,7 @@ SRCS	+=	load_camera.c
 SRCS	+=	load_ambient_light.c \
 			load_point_light.c \
 			load_directional_light.c \
-			load_spot_light.c \
-			load_uniform_infinite_light.c
+			load_spot_light.c
 # system/loader/object
 SRCS	+=	load_sphere.c \
 			load_plane.c \
@@ -889,14 +889,12 @@ SRCS	+=	light.c \
 SRCS	+=	set_ambient_light.c \
 			set_point_light.c \
 			set_directional_light.c \
-			set_spot_light.c \
-			set_uniform_infinite_light.c
+			set_spot_light.c
 # model/light/radiance
 SRCS	+=	set_ambient_light_radiance.c \
 			set_point_light_radiance.c \
 			set_directional_light_radiance.c \
-			set_spot_light_radiance.c \
-			set_uniform_infinite_light_radiance.c
+			set_spot_light_radiance.c
 # model/light/radiance/internal
 SRCS	+=	set_dist_attenuation.c
 
@@ -913,7 +911,6 @@ SRCS	+=	bvh_count.c \
 			flat_list.c
 # model/object/aabb_info
 SRCS	+=	get_aabb_info.c \
-			set_aabb_info.c \
 			set_sphere_aabb_info.c \
 			set_plane_aabb_info.c \
 			set_cylinder_aabb_info.c \
@@ -927,10 +924,10 @@ SRCS	+=	mul_extent.c
 SRCS	+=	material.c \
 			material_id.c \
 			get_object_material.c \
-			set_object_material.c
+			set_object_material.c \
+			set_object_material_id.c
 # model/object/primitive
 SRCS	+=	get_primitive.c \
-			set_primitive.c \
 			set_sphere_primitive.c \
 			set_plane_primitive.c \
 			set_cylinder_primitive.c \
@@ -940,6 +937,15 @@ SRCS	+=	get_primitive.c \
 			set_paraboloid_primitive.c
 # model/object/primitive/internal
 SRCS	+=	build_primitive.c
+# model/object/shape
+SRCS	+=	get_shape.c \
+			set_sphere_shape.c \
+			set_plane_shape.c \
+			set_cylinder_shape.c \
+			set_disc_shape.c \
+			set_cone_shape.c \
+			set_hyperboloid_shape.c \
+			set_paraboloid_shape.c
 # model/object/uv_info/uv_checker
 SRCS	+=	get_uv_checker.c \
 			set_uv_checker.c
@@ -951,17 +957,27 @@ SRCS	+=	get_uv_layout.c \
 			set_hyperboloid_uv_layout.c \
 			set_paraboloid_uv_layout.c \
 			set_plane_uv_layout.c \
-			set_sphere_uv_layout.c \
-			set_uv_layout.c
+			set_sphere_uv_layout.c
 # model/object/uv_info/uv_pattern
 SRCS	+=	get_uv_pattern.c \
 			set_disc_uv_pattern.c \
-			set_plane_uv_pattern.c \
-			set_uv_pattern.c
+			set_plane_uv_pattern.c
 
 # model/render_mode
 SRCS	+=	phong_mode.c \
 			render_mode.c
+
+# model/scene_graph
+SRCS	+=	scene_graph.c \
+			scene_graph2.c \
+			scene_node_id.c \
+			init_scene_graph.c \
+			child.c \
+			set_scene_node_relation.c \
+			set_scene_node_object.c \
+			set_scene_node_light.c \
+			set_scene_node_type.c \
+			cleanup_scene_graph.c
 
 # model/viewport
 SRCS	+=	viewport.c \

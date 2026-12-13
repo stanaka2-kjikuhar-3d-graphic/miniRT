@@ -1,27 +1,25 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   set_uniform_infinite_light_radiance.c              :+:      :+:    :+:   */
+/*   set_sphere_shape.c                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/10/12 13:26:54 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/10/18 11:10:23 by stanaka2         ###   ########.fr       */
+/*   Created: 2026/12/12 14:30:00 by stanaka2          #+#    #+#             */
+/*   Updated: 2026/12/12 14:30:00 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "light.h"
-#include "color.h"
+#include "object.h"
+#include "shape.h"
 
-#include "../light_private.h"
+#include "../object_private.h"
 
-void	set_uniform_infinite_light_radiance(\
-	t_light_id id, t_color color, float brightness)
+void	set_sphere_shape(t_object_id id, t_sphere const *sphere)
 {
-	t_light	*light;
+	t_shape	*shape;
 
-	light = get_mutable_light(id);
-	light->uniform_infinite.color = color;
-	light->uniform_infinite.brightness = brightness;
-	light->uniform_infinite.radiance = scale_color(brightness, color);
+	shape = &(get_mutable_object(id)->shape);
+	shape->type = SHAPE_SPHERE;
+	shape->sphere = *sphere;
 }

@@ -1,23 +1,25 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   set_uniform_infinite_light.c                       :+:      :+:    :+:   */
+/*   set_cone_shape.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/10/12 13:27:03 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/10/26 21:10:17 by stanaka2         ###   ########.fr       */
+/*   Created: 2026/12/12 14:30:00 by stanaka2          #+#    #+#             */
+/*   Updated: 2026/12/12 14:30:00 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "light.h"
+#include "object.h"
+#include "shape.h"
 
-#include "../light_private.h"
+#include "../object_private.h"
 
-void	set_uniform_infinite_light(t_light_id id)
+void	set_cone_shape(t_object_id id, t_cone const *cone)
 {
-	t_light	*light;
+	t_shape	*shape;
 
-	light = get_mutable_light(id);
-	light->type = UNIFORM_INFINITE_LIGHT;
+	shape = &(get_mutable_object(id)->shape);
+	shape->type = SHAPE_CONE;
+	shape->cone = *cone;
 }

@@ -1,30 +1,32 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   load_uniform_infinite_light.c                      :+:      :+:    :+:   */
+/*   init_scene_graph.c                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/06/23 20:27:48 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/10/18 10:21:27 by stanaka2         ###   ########.fr       */
+/*   Created: 2026/12/13 12:00:00 by stanaka2          #+#    #+#             */
+/*   Updated: 2026/12/13 12:00:00 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <stdbool.h>
 
-#include "light.h"
-#include "loader.h"
-#include "loader_light.h"
+#include "scene_graph.h"
 
-bool	load_uniform_infinite_light(t_scene_input const *scene_input)
+#include "./scene_graph_private.h"
+
+static t_scene_node_id	g_root_node;
+
+bool	init_scene_graph(void)
 {
-	t_light_id								id;
-	t_uniform_infinite_light_input const	*input;
-
-	if (!create_light(&id))
+	if (!create_scene_node(&g_root_node))
 		return (false);
-	input = &(scene_input->uniform_infinite_light);
-	set_uniform_infinite_light(id);
-	set_uniform_infinite_light_radiance(id, input->color, input->brightness);
+	set_scene_node_type(g_root_node, NODE_ROOT);
 	return (true);
+}
+
+t_scene_node_id	get_root_scene_node(void)
+{
+	return (g_root_node);
 }

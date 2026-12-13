@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 10:40:03 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/12 10:57:45 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/12 22:51:15 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,7 @@ enum e_shape
 	SHAPE_DISC,
 	SHAPE_CONE,
 	SHAPE_HYPERBOLOID,
-	SHAPE_PARABOLOID,
+	SHAPE_PARABOLOID
 };
 
 typedef struct s_sphere

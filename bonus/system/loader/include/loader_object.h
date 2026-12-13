@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/13 22:41:30 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/10/26 22:07:45 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/13 10:02:13 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,6 +21,7 @@
 # include "object.h"
 # include "texture.h"
 # include "material.h"
+# include "scene_graph.h"
 
 typedef struct s_material_input
 {
@@ -65,7 +66,7 @@ typedef struct s_cylinder_input
 typedef struct s_disc_input
 {
 	t_disc				disc;
-	t_material_input	material;
+	t_material_id		material_id;
 	t_uv_layout			uv_layout;
 	t_ivec2				checker_count;
 	float				pattern_size;

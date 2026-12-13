@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/09 21:08:44 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/11/01 15:56:59 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/13 10:57:40 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,6 +21,7 @@
 #include "parser.h"
 #include "light.h"
 #include "object.h"
+#include "scene_graph.h"
 #include "window.h"
 #include "logger.h"
 #include "builder.h"
@@ -46,7 +47,8 @@ int	main(int argc, char const *argv[])
 	if (!create_mlx_connection())
 		return (EXIT_FAILURE);
 	if (!parser(argv[1], &scene_input) \
-		|| !loader(&scene_input) \
+		|| !init_scene_graph() \
+		|| !loader(&scene_input, get_root_scene_node()) \
 		|| !builder() \
 		|| !setup_mlx_window() \
 		|| !init_viewport(get_camera()->fov))
@@ -82,6 +84,7 @@ static bool	is_valid_argument(int argc, char const *argv[])
 static void	cleanup(void)
 {
 	cleanup_object();
+	cleanup_scene_graph();
 	cleanup_lights();
 	cleanup_image();
 	cleanup_viewport();

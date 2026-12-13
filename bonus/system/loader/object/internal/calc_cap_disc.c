@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/09 22:31:56 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/10/26 22:09:18 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/13 07:34:17 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,24 +16,24 @@
 #include "loader_object.h"
 #include "range.h"
 
-t_material_input	calc_cap_disc_material(t_material const *material)
-{
-	return ((t_material_input){\
-		.albedo = material->albedo, \
-		.pattern_type = material->pattern_type, \
-		.texture_id = material->texture_id, \
-		.checker = material->checker, \
-		.normal_type = material->normal_type, \
-		.bump_map_id = material->bump_map_id, \
-		.normal_map_id = material->normal_map_id, \
-		.directx_normal_map = material->directx_normal_map, \
-		.bump_strength = material->bump_strength, \
-		.metalness = material->metalness, \
-		.shininess = material->shininess, \
-		.reflectivity = material->reflectivity, \
-		.ior = material->ior \
-	});
-}
+// t_material_input	calc_cap_disc_material(t_material const *material)
+// {
+// 	return ((t_material_input){\
+// 		.albedo = material->albedo, \
+// 		.pattern_type = material->pattern_type, \
+// 		.texture_id = material->texture_id, \
+// 		.checker = material->checker, \
+// 		.normal_type = material->normal_type, \
+// 		.bump_map_id = material->bump_map_id, \
+// 		.normal_map_id = material->normal_map_id, \
+// 		.directx_normal_map = material->directx_normal_map, \
+// 		.bump_strength = material->bump_strength, \
+// 		.metalness = material->metalness, \
+// 		.shininess = material->shininess, \
+// 		.reflectivity = material->reflectivity, \
+// 		.ior = material->ior \
+// 	});
+// }
 
 t_vec3	calc_cap_disc_normal(enum e_uv_type type, t_vec3 dir)
 {

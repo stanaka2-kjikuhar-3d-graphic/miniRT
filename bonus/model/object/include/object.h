@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/12 00:05:37 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/12 11:13:21 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/12 22:18:09 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -87,9 +87,22 @@ bool				set_paraboloid_primitive(\
 bool				set_plane_primitive(t_object_id id, t_plane const *plane);
 bool				set_sphere_primitive(\
 						t_object_id id, t_sphere const *sphere);
+t_shape const		*get_shape(t_object_id id);
+void				set_cone_shape(t_object_id id, t_cone const *cone);
+void				set_cylinder_shape(\
+						t_object_id id, t_cylinder const *cylinder);
+void				set_disc_shape(t_object_id id, t_disc const *disc);
+void				set_hyperboloid_shape(\
+						t_object_id id, t_hyperboloid const *hyperboloid);
+void				set_paraboloid_shape(\
+						t_object_id id, t_paraboloid const *paraboloid);
+void				set_plane_shape(t_object_id id, t_plane const *plane);
+void				set_sphere_shape(t_object_id id, t_sphere const *sphere);
 t_material const	*get_object_material(t_object_id id);
 bool				set_object_material(\
 						t_object_id id, t_material const *material);
+void				set_object_material_id(\
+						t_object_id id, t_material_id material_id);
 t_uv_layout const	*get_uv_layout(t_object_id id);
 void				set_cone_uv_layout(t_object_id id, \
 						enum e_uv_type type, t_cone const *cone);

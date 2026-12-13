@@ -16,10 +16,11 @@
 #include "loader.h"
 #include "loader_camera.h"
 
-bool	load_camera(t_scene_input const *scene_input)
+bool	load_camera(t_scene_input const *scene_input, t_scene_node_id parent)
 {
 	t_camera_input const	*input;
 
+	(void)parent;
 	input = &(scene_input->camera);
 	set_camera_pos(input->pos);
 	set_camera_dir(input->dir);
