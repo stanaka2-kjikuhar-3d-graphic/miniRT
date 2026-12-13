@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   set_hyperboloid_shape.c                            :+:      :+:    :+:   */
+/*   set_shape.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/12 14:30:00 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/12 14:30:00 by stanaka2         ###   ########.fr       */
+/*   Created: 2026/12/13 21:00:00 by stanaka2          #+#    #+#             */
+/*   Updated: 2026/12/13 21:00:00 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,11 +14,7 @@
 
 #include "../object_private.h"
 
-void	set_hyperboloid_shape(t_object_id id, t_hyperboloid const *hyperboloid)
+void	set_shape(t_object_id id, t_shape const *shape)
 {
-	t_shape	*shape;
-
-	shape = &(get_mutable_object(id)->shape);
-	shape->type = SHAPE_HYPERBOLOID;
-	shape->hyperboloid = *hyperboloid;
+	get_mutable_object(id)->shape = *shape;
 }

@@ -19,15 +19,15 @@
 #include "../object_private.h"
 #include "./object_primitive_private.h"
 
-bool	set_disc_primitive(t_object_id id, t_disc const *disc)
+bool	set_disc_primitive(t_object_id id, t_shape const *shape)
 {
 	t_primitive_frame	frame;
 	t_primitive			prim;
 
 	frame.type = UNIT_DISC;
-	frame.basis = mat3_build_onb(disc->normal);
-	frame.origin = disc->center;
-	frame.scale = vec3(disc->radius, disc->radius, 1.0f);
+	frame.basis = mat3_build_onb(shape->normal);
+	frame.origin = shape->pos;
+	frame.scale = vec3(shape->disc.radius, shape->disc.radius, 1.0f);
 	if (!build_primitive(&frame, &prim))
 		return (false);
 	get_mutable_object(id)->primitive = prim;

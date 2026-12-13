@@ -19,14 +19,7 @@
 # include "scene_graph.h"
 
 bool	load_camera(t_scene_input const *scene_input, t_scene_node_id parent);
-bool	load_ambient_light(\
-			t_scene_input const *scene_input, t_scene_node_id parent);
-bool	load_point_light(\
-			t_scene_input const *scene_input, t_scene_node_id parent);
-bool	load_spot_light(\
-			t_scene_input const *scene_input, t_scene_node_id parent);
-bool	load_directional_light(\
-			t_scene_input const *scene_input, t_scene_node_id parent);
+bool	load_light(t_scene_input const *scene_input, t_scene_node_id parent);
 bool	load_sphere(t_scene_input const *scene_input, t_scene_node_id parent);
 bool	load_plane(t_scene_input const *scene_input, t_scene_node_id parent);
 bool	load_cylinder(t_scene_input const *scene_input, t_scene_node_id parent);

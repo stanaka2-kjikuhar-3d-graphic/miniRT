@@ -20,16 +20,16 @@
 #include "../../object_private.h"
 
 void	set_cylinder_uv_layout(\
-	t_object_id id, enum e_uv_type type, t_cylinder const *cylinder)
+	t_object_id id, enum e_uv_type type, t_shape const *shape)
 {
 	t_uv_layout	layout;
 	float		cap_ratio;
 
 	layout.type = type;
-	layout.aspect = (float)(2.0f * M_PI * cylinder->radius) \
-						/ (2.0f * (cylinder->radius + cylinder->half_height));
-	cap_ratio = cylinder->radius \
-					/ (2.0f * (cylinder->radius + cylinder->half_height));
+	layout.aspect = (float)(2.0f * M_PI * shape->cylinder.radius) \
+		/ (2.0f * (shape->cylinder.radius + shape->cylinder.half_height));
+	cap_ratio = shape->cylinder.radius \
+		/ (2.0f * (shape->cylinder.radius + shape->cylinder.half_height));
 	layout.u_range = (t_range){.min = 0.0f, .max = 1.0f};
 	layout.v_range = (t_range){.min = cap_ratio, .max = 1.0f - cap_ratio};
 	get_mutable_object(id)->uv_info.layout = layout;

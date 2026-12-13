@@ -24,18 +24,20 @@
   the unit cone has its apex at z = 0 and opens toward +z,
   so the frame sits at the apex and its w axis looks back along -dir.
 */
-bool	set_cone_primitive(t_object_id id, t_cone const *cone)
+bool	set_cone_primitive(t_object_id id, t_shape const *shape)
 {
 	t_primitive_frame	frame;
 	t_primitive			prim;
 
 	frame.type = UNIT_CONE;
-	frame.basis = mat3_build_onb(cone->dir);
+	frame.basis = mat3_build_onb(shape->dir);
 	frame.basis.row[X_AXIS].w *= -1;
 	frame.basis.row[Y_AXIS].w *= -1;
 	frame.basis.row[Z_AXIS].w *= -1;
-	frame.origin = vec3_add(cone->center, vec3_scale(cone->height, cone->dir));
-	frame.scale = vec3(cone->radius, cone->radius, cone->height);
+	frame.origin = vec3_add(shape->pos, \
+		vec3_scale(shape->cone.height, shape->dir));
+	frame.scale = vec3(\
+		shape->cone.radius, shape->cone.radius, shape->cone.height);
 	frame.z_range = (t_range){.min = 0.0f, .max = 1.0f};
 	if (!build_primitive(&frame, &prim))
 		return (false);

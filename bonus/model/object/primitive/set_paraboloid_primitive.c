@@ -25,17 +25,18 @@
   x^2 + y^2 = a * z  ->  X^2 + Y^2 = Z  needs s^2 = a * sz.
   taking sz = height gives s = sqrt(a * height) and Z in [0, 1].
 */
-bool	set_paraboloid_primitive(t_object_id id, t_paraboloid const *paraboloid)
+bool	set_paraboloid_primitive(t_object_id id, t_shape const *shape)
 {
 	t_primitive_frame	frame;
 	t_primitive			prim;
 	float				radius;
 
 	frame.type = UNIT_PARABOLOID;
-	frame.basis = mat3_build_onb(paraboloid->dir);
-	frame.origin = paraboloid->center;
-	radius = sqrtf(paraboloid->quadratic_coefficient * paraboloid->height);
-	frame.scale = vec3(radius, radius, paraboloid->height);
+	frame.basis = mat3_build_onb(shape->dir);
+	frame.origin = shape->pos;
+	radius = sqrtf(shape->paraboloid.quadratic_coefficient \
+		* shape->paraboloid.height);
+	frame.scale = vec3(radius, radius, shape->paraboloid.height);
 	frame.z_range = (t_range){.min = 0.0f, .max = 1.0f};
 	if (!build_primitive(&frame, &prim))
 		return (false);

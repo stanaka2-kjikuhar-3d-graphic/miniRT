@@ -1,41 +1,34 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   calc_spot_light_attenuation.c                      :+:      :+:    :+:   */
+/*   calc_angle_falloff.c                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/09/13 17:25:18 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/10/04 21:27:29 by stanaka2         ###   ########.fr       */
+/*   Created: 2026/12/13 23:00:00 by stanaka2          #+#    #+#             */
+/*   Updated: 2026/12/13 23:00:00 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <math.h>
 
+#include "vector.h"
 #include "light.h"
 #include "config.h"
 
-#include "../lighting_private.h"
-
-float	calc_spot_light_attenuation(\
-	t_spot_light const *light, float dist, float dot)
+float	calc_angle_falloff(t_light const *light, t_vec3 light_dir)
 {
-	float	attenuation;
+	float	dot;
 	float	angle_ratio;
 
+	dot = vec3_dot(light->dir, light_dir);
 	if (dot <= light->angle.cos_half_outer)
 		return (0.0f);
-	attenuation = calc_dist_attenuation(&(light->attenuation), dist);
 	if (dot > light->angle.cos_half_inner)
-		angle_ratio = 1.0f;
-	else
-	{
-		angle_ratio = ((dot - light->angle.cos_half_outer) \
-				/ (light->angle.cos_half_inner - light->angle.cos_half_outer));
-	}
+		return (1.0f);
+	angle_ratio = (dot - light->angle.cos_half_outer) \
+		/ (light->angle.cos_half_inner - light->angle.cos_half_outer);
 	if (SPOT_LIGHT_FALLOFF == 1.0)
-		attenuation *= angle_ratio;
-	else
-		attenuation *= powf(angle_ratio, (float)SPOT_LIGHT_FALLOFF);
-	return (attenuation);
+		return (angle_ratio);
+	return (powf(angle_ratio, (float)SPOT_LIGHT_FALLOFF));
 }

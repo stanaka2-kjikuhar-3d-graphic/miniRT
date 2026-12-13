@@ -20,4 +20,5 @@ void	set_ambient_light(t_light_id id)
 
 	light = get_mutable_light(id);
 	light->type = AMBIENT_LIGHT;
+	light->attr = 0;
 }

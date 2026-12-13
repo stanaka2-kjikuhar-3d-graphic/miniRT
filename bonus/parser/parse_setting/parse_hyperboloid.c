@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/22 20:37:31 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/12 12:02:14 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/13 21:21:45 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,7 +65,8 @@ static bool	parse_hyperboloid_required(\
 	if (!parse_required_fields(elements, fields, REQUIRED_COUNT))
 		return (false);
 	set_log_field("cap_diameter", elements[3]);
-	if (input->shape.hyperboloid.center_radius >= input->shape.hyperboloid.cap_radius)
+	if (input->shape.hyperboloid.center_radius \
+			>= input->shape.hyperboloid.cap_radius)
 	{
 		print_log_field(LOG_ERROR, ERROR_HB_RADIUS);
 		return (false);

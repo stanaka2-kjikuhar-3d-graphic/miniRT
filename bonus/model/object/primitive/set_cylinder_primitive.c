@@ -20,16 +20,16 @@
 #include "../object_private.h"
 #include "./object_primitive_private.h"
 
-bool	set_cylinder_primitive(t_object_id id, t_cylinder const *cylinder)
+bool	set_cylinder_primitive(t_object_id id, t_shape const *shape)
 {
 	t_primitive_frame	frame;
 	t_primitive			prim;
 
 	frame.type = UNIT_CYLINDER;
-	frame.basis = mat3_build_onb(cylinder->dir);
-	frame.origin = cylinder->center;
-	frame.scale \
-		= vec3(cylinder->radius, cylinder->radius, cylinder->half_height);
+	frame.basis = mat3_build_onb(shape->dir);
+	frame.origin = shape->pos;
+	frame.scale = vec3(shape->cylinder.radius, \
+		shape->cylinder.radius, shape->cylinder.half_height);
 	frame.z_range = (t_range){.min = -1.0f, .max = 1.0f};
 	if (!build_primitive(&frame, &prim))
 		return (false);

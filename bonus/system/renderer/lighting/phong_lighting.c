@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/24 02:56:58 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/10/26 22:23:10 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/13 23:32:51 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,13 +33,9 @@ t_color	phong_lighting(t_ray const *ray, t_hit const *hit)
 	{
 		light = get_light_by_index(i);
 		if (light->type == AMBIENT_LIGHT)
-			phong_lighting_ambient(&color, hit, &(light->ambient));
-		else if (light->type == POINT_LIGHT)
-			phong_lighting_point(&color, ray, hit, &(light->point));
-		else if (light->type == SPOT_LIGHT)
-			phong_lighting_spot(&color, ray, hit, &(light->spot));
-		else if (light->type == DIRECTIONAL_LIGHT)
-			phong_lighting_directional(&color, ray, hit, &(light->directional));
+			color = add_color(color, phong_lighting_ambient(hit, light));
+		else
+			color = add_color(color, phong_lighting_direct(ray, hit, light));
 		++i;
 	}
 	return (color);

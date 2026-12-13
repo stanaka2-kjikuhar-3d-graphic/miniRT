@@ -19,8 +19,7 @@
 #include "../object_private.h"
 #include "./object_aabb_info_private.h"
 
-void	set_hyperboloid_aabb_info(\
-	t_object_id id, t_hyperboloid const *hyperboloid)
+void	set_hyperboloid_aabb_info(t_object_id id, t_shape const *shape)
 {
 	t_aabb_info	aabb_info;
 	t_vec3		disc_extent;
@@ -28,17 +27,17 @@ void	set_hyperboloid_aabb_info(\
 	t_vec3		bottom;
 
 	disc_extent = vec3(\
-		hyperboloid->cap_radius \
-			* sqrtf(1.0f - hyperboloid->dir.x * hyperboloid->dir.x), \
-		hyperboloid->cap_radius \
-			* sqrtf(1.0f - hyperboloid->dir.y * hyperboloid->dir.y), \
-		hyperboloid->cap_radius \
-			* sqrtf(1.0f - hyperboloid->dir.z * hyperboloid->dir.z) \
+		shape->hyperboloid.cap_radius \
+			* sqrtf(1.0f - shape->dir.x * shape->dir.x), \
+		shape->hyperboloid.cap_radius \
+			* sqrtf(1.0f - shape->dir.y * shape->dir.y), \
+		shape->hyperboloid.cap_radius \
+			* sqrtf(1.0f - shape->dir.z * shape->dir.z) \
 	);
-	top = vec3_add(hyperboloid->center, \
-			vec3_scale(hyperboloid->half_height, hyperboloid->dir));
-	bottom = vec3_sub(hyperboloid->center, \
-			vec3_scale(hyperboloid->half_height, hyperboloid->dir));
+	top = vec3_add(shape->pos, \
+			vec3_scale(shape->hyperboloid.half_height, shape->dir));
+	bottom = vec3_sub(shape->pos, \
+			vec3_scale(shape->hyperboloid.half_height, shape->dir));
 	aabb_info.aabb = union_aabb(\
 						calc_aabb_from_extent(top, disc_extent), \
 						calc_aabb_from_extent(bottom, disc_extent) \

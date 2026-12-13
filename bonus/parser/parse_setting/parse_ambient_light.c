@@ -22,7 +22,7 @@
 #define REQUIRED_COUNT 2
 
 static bool	parse_ambient_light_required(\
-				char const **elements, t_ambient_light_input *input);
+				char const **elements, t_light_input *input);
 
 bool	parse_ambient_light(char const **elements, t_scene_input *input)
 {
@@ -36,13 +36,13 @@ bool	parse_ambient_light(char const **elements, t_scene_input *input)
 		return (false);
 	}
 	input->type = AMBIENT_LIGHT_INPUT;
-	if (!parse_ambient_light_required(elements, &(input->ambient_light)))
+	if (!parse_ambient_light_required(elements, &(input->light)))
 		return (false);
 	return (true);
 }
 
 static bool	parse_ambient_light_required(\
-	char const **elements, t_ambient_light_input *input)
+	char const **elements, t_light_input *input)
 {
 	t_required_field	fields[REQUIRED_COUNT];
 

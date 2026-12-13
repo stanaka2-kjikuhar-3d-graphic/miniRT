@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/24 15:48:27 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/13 09:53:00 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/13 21:23:37 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,7 +63,7 @@ static bool	add_cap_disc(enum e_uv_type type, t_object_id object_id, \
 	shape = get_shape(object_id);
 	input.shape.normal = calc_cap_disc_normal(type, shape->dir);
 	input.shape.pos = vec3_add(shape->pos, \
-						vec3_scale(shape->cylinder.half_height, input.shape.normal));
+		vec3_scale(shape->cylinder.half_height, input.shape.normal));
 	input.shape.disc.radius = shape->cylinder.radius;
 	input.material_id = get_object(object_id)->material_id;
 	input.uv_layout = calc_cap_disc_uv_layout(type, \

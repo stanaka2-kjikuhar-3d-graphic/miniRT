@@ -16,20 +16,7 @@
 #include "../lighting_private.h"
 #include "../../renderer_private.h"
 
-static t_color	calc_ambient_color(\
-	t_hit const *hit, t_ambient_light const *light);
-
-void	phong_lighting_ambient(t_color *color, \
-	t_hit const *hit, t_ambient_light const *light)
+t_color	phong_lighting_ambient(t_hit const *hit, t_light const *light)
 {
-	*color = add_color(*color, calc_ambient_color(hit, light));
-}
-
-static t_color	calc_ambient_color(\
-	t_hit const *hit, t_ambient_light const *light)
-{
-	t_color	ambient;
-
-	ambient = light->radiance;
-	return (mul_color(hit->color, ambient));
+	return (mul_color(hit->color, light->radiance));
 }

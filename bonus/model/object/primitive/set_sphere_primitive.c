@@ -20,15 +20,16 @@
 #include "../object_private.h"
 #include "./object_primitive_private.h"
 
-bool	set_sphere_primitive(t_object_id id, t_sphere const *sphere)
+bool	set_sphere_primitive(t_object_id id, t_shape const *shape)
 {
 	t_primitive_frame	frame;
 	t_primitive			prim;
 
 	frame.type = UNIT_SPHERE;
 	frame.basis = mat3_build_onb(vec3(0.0f, 0.0f, 1.0f));
-	frame.origin = sphere->center;
-	frame.scale = vec3(sphere->radius, sphere->radius, sphere->radius);
+	frame.origin = shape->pos;
+	frame.scale = vec3(shape->sphere.radius, \
+		shape->sphere.radius, shape->sphere.radius);
 	frame.z_range = (t_range){.min = -1.0f, .max = 1.0f};
 	if (!build_primitive(&frame, &prim))
 		return (false);

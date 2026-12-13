@@ -19,7 +19,7 @@
 #include "../object_private.h"
 #include "./object_aabb_info_private.h"
 
-void	set_cylinder_aabb_info(t_object_id id, t_cylinder const *cylinder)
+void	set_cylinder_aabb_info(t_object_id id, t_shape const *shape)
 {
 	t_aabb_info	aabb_info;
 	t_vec3		disc_extent;
@@ -27,14 +27,14 @@ void	set_cylinder_aabb_info(t_object_id id, t_cylinder const *cylinder)
 	t_vec3		bottom;
 
 	disc_extent = vec3(\
-		cylinder->radius * sqrtf(1.0f - cylinder->dir.x * cylinder->dir.x), \
-		cylinder->radius * sqrtf(1.0f - cylinder->dir.y * cylinder->dir.y), \
-		cylinder->radius * sqrtf(1.0f - cylinder->dir.z * cylinder->dir.z) \
+		shape->cylinder.radius * sqrtf(1.0f - shape->dir.x * shape->dir.x), \
+		shape->cylinder.radius * sqrtf(1.0f - shape->dir.y * shape->dir.y), \
+		shape->cylinder.radius * sqrtf(1.0f - shape->dir.z * shape->dir.z) \
 	);
-	top = vec3_add(cylinder->center, \
-			vec3_scale(cylinder->half_height, cylinder->dir));
-	bottom = vec3_sub(cylinder->center, \
-			vec3_scale(cylinder->half_height, cylinder->dir));
+	top = vec3_add(shape->pos, \
+			vec3_scale(shape->cylinder.half_height, shape->dir));
+	bottom = vec3_sub(shape->pos, \
+			vec3_scale(shape->cylinder.half_height, shape->dir));
 	aabb_info.aabb = union_aabb(\
 						calc_aabb_from_extent(top, disc_extent), \
 						calc_aabb_from_extent(bottom, disc_extent) \

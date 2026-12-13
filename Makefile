@@ -470,8 +470,7 @@ SRCS	+=	loader.c
 # system/loader/camera
 SRCS	+=	load_camera.c
 # system/loader/light
-SRCS	+=	load_ambient_light.c \
-			load_point_light.c
+SRCS	+=	load_light.c
 # system/loader/object
 SRCS	+=	load_sphere.c \
 			load_plane.c \
@@ -506,11 +505,14 @@ SRCS	+=	calc_aabb_intersection.c \
 SRCS	+=	phong_lighting.c
 # system/renderer/lighting/attenuation
 SRCS	+=	calc_dist_attenuation.c \
-			calc_point_light_attenuation.c \
+			calc_angle_falloff.c \
 			check_cutoff.c
 # system/renderer/lighting/phong
 SRCS	+=	phong_lighting_ambient.c \
-			phong_lighting_point.c
+			phong_lighting_direct.c \
+			phong_specular_dot.c \
+			calc_diffuse_color.c \
+			calc_specular_color.c
 # system/renderer/surface
 SRCS	+=	calc_object_normal.c \
 			set_hit_record.c
@@ -537,8 +539,7 @@ SRCS	+=	light.c \
 SRCS	+=	set_ambient_light.c \
 			set_point_light.c
 # model/light/radiance
-SRCS	+=	set_ambient_light_radiance.c \
-			set_point_light_radiance.c
+SRCS	+=	set_light_radiance.c
 # model/light/radiance/internal
 SRCS	+=	set_dist_attenuation.c
 
@@ -799,10 +800,7 @@ SRCS	+=	loader.c
 # system/loader/camera
 SRCS	+=	load_camera.c
 # system/loader/light
-SRCS	+=	load_ambient_light.c \
-			load_point_light.c \
-			load_directional_light.c \
-			load_spot_light.c
+SRCS	+=	load_light.c
 # system/loader/object
 SRCS	+=	load_sphere.c \
 			load_plane.c \
@@ -845,15 +843,14 @@ SRCS	+=	calc_aabb_intersection.c \
 SRCS	+=	phong_lighting.c
 # system/renderer/lighting/attenuation
 SRCS	+=	calc_dist_attenuation.c \
-			calc_point_light_attenuation.c \
-			check_cutoff.c \
-			calc_spot_light_attenuation.c
+			calc_angle_falloff.c \
+			check_cutoff.c
 # system/renderer/lighting/phong
 SRCS	+=	phong_lighting_ambient.c \
-			phong_lighting_point.c \
-			phong_lighting_directional.c \
-			phong_lighting_spot.c \
-			phong_specular_dot.c
+			phong_lighting_direct.c \
+			phong_specular_dot.c \
+			calc_diffuse_color.c \
+			calc_specular_color.c
 # system/renderer/surface
 SRCS	+=	calc_object_normal.c \
 			set_hit_record.c \
@@ -890,10 +887,7 @@ SRCS	+=	set_ambient_light.c \
 			set_directional_light.c \
 			set_spot_light.c
 # model/light/radiance
-SRCS	+=	set_ambient_light_radiance.c \
-			set_point_light_radiance.c \
-			set_directional_light_radiance.c \
-			set_spot_light_radiance.c
+SRCS	+=	set_light_radiance.c
 # model/light/radiance/internal
 SRCS	+=	set_dist_attenuation.c
 
@@ -938,13 +932,7 @@ SRCS	+=	get_primitive.c \
 SRCS	+=	build_primitive.c
 # model/object/shape
 SRCS	+=	get_shape.c \
-			set_sphere_shape.c \
-			set_plane_shape.c \
-			set_cylinder_shape.c \
-			set_disc_shape.c \
-			set_cone_shape.c \
-			set_hyperboloid_shape.c \
-			set_paraboloid_shape.c
+			set_shape.c
 # model/object/uv_info/uv_checker
 SRCS	+=	get_uv_checker.c \
 			set_uv_checker.c

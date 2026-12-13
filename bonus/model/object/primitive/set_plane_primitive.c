@@ -20,25 +20,26 @@
 #include "../object_private.h"
 #include "./object_primitive_private.h"
 
-bool	set_plane_primitive(t_object_id id, t_plane const *plane)
+bool	set_plane_primitive(t_object_id id, t_shape const *shape)
 {
 	t_primitive_frame	frame;
 	t_primitive			prim;
 
-	if (isfinite(plane->half_size.x) \
-		&& isfinite(plane->half_size.y))
+	if (isfinite(shape->plane.half_size.x) \
+		&& isfinite(shape->plane.half_size.y))
 	{
 		frame.type = UNIT_PLANE;
-		frame.scale = vec3(plane->half_size.x, plane->half_size.y, 1.0f);
+		frame.scale = vec3(\
+			shape->plane.half_size.x, shape->plane.half_size.y, 1.0f);
 	}
 	else
 	{
 		frame.type = INFINITE_PLANE;
 		frame.scale = vec3(1.0f, 1.0f, 1.0f);
-		frame.half_size = plane->half_size;
+		frame.half_size = shape->plane.half_size;
 	}
-	frame.basis = mat3_build_onb(plane->normal);
-	frame.origin = plane->center;
+	frame.basis = mat3_build_onb(shape->normal);
+	frame.origin = shape->pos;
 	if (!build_primitive(&frame, &prim))
 		return (false);
 	get_mutable_object(id)->primitive = prim;

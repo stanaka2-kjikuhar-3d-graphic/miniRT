@@ -17,12 +17,12 @@
 #include "../object_private.h"
 #include "./object_aabb_info_private.h"
 
-void	set_sphere_aabb_info(t_object_id id, t_sphere const *sphere)
+void	set_sphere_aabb_info(t_object_id id, t_shape const *shape)
 {
 	t_aabb_info	aabb_info;
 
-	aabb_info.aabb = calc_aabb_from_extent(sphere->center, \
-						vec3(sphere->radius, sphere->radius, sphere->radius));
+	aabb_info.aabb = calc_aabb_from_extent(shape->pos, \
+		vec3(shape->sphere.radius, shape->sphere.radius, shape->sphere.radius));
 	aabb_info.centroid = calc_aabb_centroid(&(aabb_info.aabb));
 	aabb_info.in_bvh = has_bounded_aabb(&(aabb_info.aabb));
 	get_mutable_object(id)->aabb_info = aabb_info;

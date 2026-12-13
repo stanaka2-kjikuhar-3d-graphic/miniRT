@@ -51,10 +51,7 @@ typedef struct s_scene_input
 		// camera
 		t_camera_input					camera;
 		// light
-		t_ambient_light_input			ambient_light;
-		t_point_light_input				point_light;
-		t_spot_light_input				spot_light;
-		t_directional_light_input		directional_light;
+		t_light_input					light;
 		// object
 		t_sphere_input					sphere;
 		t_plane_input					plane;

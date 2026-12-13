@@ -21,5 +21,6 @@ void	set_directional_light(t_light_id id, t_vec3 dir)
 
 	light = get_mutable_light(id);
 	light->type = DIRECTIONAL_LIGHT;
-	light->directional.dir = dir;
+	light->attr = LIGHT_HAS_DIRECTION;
+	light->dir = dir;
 }

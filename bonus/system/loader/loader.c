@@ -22,10 +22,10 @@
 
 static const t_loader	g_loader[SCENE_INPUT_COUNT] = {\
 	[CAMERA_INPUT] = {load_camera}, \
-	[AMBIENT_LIGHT_INPUT] = {load_ambient_light}, \
-	[POINT_LIGHT_INPUT] = {load_point_light}, \
-	[SPOT_LIGHT_INPUT] = {load_spot_light}, \
-	[DIRECTIONAL_LIGHT_INPUT] = {load_directional_light}, \
+	[AMBIENT_LIGHT_INPUT] = {load_light}, \
+	[POINT_LIGHT_INPUT] = {load_light}, \
+	[SPOT_LIGHT_INPUT] = {load_light}, \
+	[DIRECTIONAL_LIGHT_INPUT] = {load_light}, \
 	[SPHERE_INPUT] = {load_sphere}, \
 	[PLANE_INPUT] = {load_plane}, \
 	[CYLINDER_INPUT] = {load_cylinder}, \

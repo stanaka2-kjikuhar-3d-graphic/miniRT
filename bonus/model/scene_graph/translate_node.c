@@ -59,9 +59,6 @@ static void	translate_light(t_light_id id, t_vec3 delta)
 	t_light	*light;
 
 	light = get_mutable_light(id);
-	if (light->type == POINT_LIGHT)
-		light->point.pos = vec3_add(light->point.pos, delta);
-	else if (light->type == SPOT_LIGHT)
-		light->spot.pos = vec3_add(light->spot.pos, delta);
-	// AMBIENT_LIGHT, DIRECTIONAL_LIGHT は位置がない
+	if (light->attr & LIGHT_HAS_POSITION)
+		light->pos = vec3_add(light->pos, delta);
 }

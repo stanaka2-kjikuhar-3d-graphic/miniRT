@@ -20,16 +20,18 @@
 #include "../../object_private.h"
 
 void	set_hyperboloid_uv_layout(\
-	t_object_id id, enum e_uv_type type, t_hyperboloid const *hyperboloid)
+	t_object_id id, enum e_uv_type type, t_shape const *shape)
 {
 	t_uv_layout	layout;
 	float		cap_ratio;
 
 	layout.type = type;
-	layout.aspect = (float)(2.0f * M_PI * hyperboloid->cap_radius) \
-				/ (2.0f * (hyperboloid->cap_radius + hyperboloid->half_height));
-	cap_ratio = hyperboloid->cap_radius \
-				/ (2.0f * (hyperboloid->cap_radius + hyperboloid->half_height));
+	layout.aspect = (float)(2.0f * M_PI * shape->hyperboloid.cap_radius) \
+		/ (2.0f * (shape->hyperboloid.cap_radius \
+			+ shape->hyperboloid.half_height));
+	cap_ratio = shape->hyperboloid.cap_radius \
+		/ (2.0f * (shape->hyperboloid.cap_radius \
+			+ shape->hyperboloid.half_height));
 	layout.u_range = (t_range){.min = 0.0f, .max = 1.0f};
 	layout.v_range = (t_range){.min = cap_ratio, .max = 1.0f - cap_ratio};
 	get_mutable_object(id)->uv_info.layout = layout;

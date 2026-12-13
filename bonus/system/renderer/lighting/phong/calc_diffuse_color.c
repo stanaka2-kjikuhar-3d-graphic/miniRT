@@ -1,29 +1,28 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   set_spot_light_radiance.c                          :+:      :+:    :+:   */
+/*   calc_diffuse_color.c                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/10/12 13:26:52 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/10/18 09:37:46 by stanaka2         ###   ########.fr       */
+/*   Created: 2026/12/13 22:00:00 by stanaka2          #+#    #+#             */
+/*   Updated: 2026/12/13 22:00:00 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "config.h"
-#include "light.h"
 #include "color.h"
+#include "light.h"
+#include "vector.h"
+#include "config.h"
 
-#include "../light_private.h"
-#include "./light_radiance_private.h"
+#include "../../renderer_private.h"
 
-void	set_spot_light_radiance(t_light_id id, t_color color, float brightness)
+t_color	calc_diffuse_color(t_hit const *hit, t_light const *light,
+	t_vec3 light_dir)
 {
-	t_light	*light;
+	t_color	diffuse;
 
-	light = get_mutable_light(id);
-	light->spot.color = color;
-	light->spot.brightness = brightness;
-	light->spot.radiance = scale_color(brightness, color);
-	set_dist_attenuation(&(light->spot.attenuation), LIGHT_RANGE);
+	diffuse = scale_color(\
+		vec3_dot(hit->shading_normal, light_dir), light->radiance);
+	return (mul_color(hit->color, diffuse));
 }

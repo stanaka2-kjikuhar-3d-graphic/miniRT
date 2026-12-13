@@ -21,5 +21,6 @@ void	set_point_light(t_light_id id, t_vec3 pos)
 
 	light = get_mutable_light(id);
 	light->type = POINT_LIGHT;
-	light->point.pos = pos;
+	light->attr = LIGHT_HAS_POSITION | LIGHT_HAS_ATTENUATION;
+	light->pos = pos;
 }

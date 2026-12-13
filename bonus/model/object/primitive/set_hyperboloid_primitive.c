@@ -25,8 +25,7 @@
     z_scale = half_height * center_radius / sqrt(cap^2 - center^2)
     z_max  = half_height / c = sqrt((cap / center)^2 - 1)
 */
-bool	set_hyperboloid_primitive(\
-	t_object_id id, t_hyperboloid const *hyperboloid)
+bool	set_hyperboloid_primitive(t_object_id id, t_shape const *shape)
 {
 	t_primitive_frame	frame;
 	t_primitive			prim;
@@ -34,15 +33,15 @@ bool	set_hyperboloid_primitive(\
 	float				z_scale;
 
 	frame.type = UNIT_HYPERBOLOID;
-	frame.basis = mat3_build_onb(hyperboloid->dir);
-	frame.origin = hyperboloid->center;
-	radius_diff = hyperboloid->cap_radius * hyperboloid->cap_radius \
-					- hyperboloid->center_radius * hyperboloid->center_radius;
-	z_scale = hyperboloid->half_height * hyperboloid->center_radius \
-				/ sqrtf(radius_diff);
-	frame.scale = vec3(\
-			hyperboloid->center_radius, hyperboloid->center_radius, z_scale);
-	frame.z_range.max = hyperboloid->half_height / z_scale;
+	frame.basis = mat3_build_onb(shape->dir);
+	frame.origin = shape->pos;
+	radius_diff = shape->hyperboloid.cap_radius * shape->hyperboloid.cap_radius \
+		- shape->hyperboloid.center_radius * shape->hyperboloid.center_radius;
+	z_scale = shape->hyperboloid.half_height \
+		* shape->hyperboloid.center_radius / sqrtf(radius_diff);
+	frame.scale = vec3(shape->hyperboloid.center_radius, \
+		shape->hyperboloid.center_radius, z_scale);
+	frame.z_range.max = shape->hyperboloid.half_height / z_scale;
 	frame.z_range.min = -frame.z_range.max;
 	if (!build_primitive(&frame, &prim))
 		return (false);

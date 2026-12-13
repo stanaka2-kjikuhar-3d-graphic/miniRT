@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/22 20:37:35 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/12 12:01:10 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/13 21:20:58 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,8 +53,10 @@ static bool	parse_cone_required(char const **elements, t_cone_input *input)
 	fields[0] = bind_required_field(REQUIRED_COORDINATE, \
 					&(input->shape.pos));
 	fields[1] = bind_required_field(REQUIRED_DIR, &(input->shape.dir));
-	fields[2] = bind_required_field(REQUIRED_DIAMETER, &(input->shape.cone.radius));
-	fields[3] = bind_required_field(REQUIRED_HEIGHT, &(input->shape.cone.height));
+	fields[2] \
+		= bind_required_field(REQUIRED_DIAMETER, &(input->shape.cone.radius));
+	fields[3] \
+		= bind_required_field(REQUIRED_HEIGHT, &(input->shape.cone.height));
 	fields[4] = bind_required_field(REQUIRED_COLOR, &(input->material.albedo));
 	return (parse_required_fields(elements, fields, REQUIRED_COUNT));
 }

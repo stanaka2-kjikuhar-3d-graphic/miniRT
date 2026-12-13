@@ -1,20 +1,34 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   calc_point_light_attenuation.c                     :+:      :+:    :+:   */
+/*   calc_specular_color.c                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/09/13 17:26:53 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/10/04 21:27:20 by stanaka2         ###   ########.fr       */
+/*   Created: 2026/12/13 22:00:00 by stanaka2          #+#    #+#             */
+/*   Updated: 2026/12/13 22:00:00 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
+#include <math.h>
+
+#include "color.h"
+#include "ray.h"
 #include "light.h"
+#include "vector.h"
+#include "config.h"
 
 #include "../lighting_private.h"
+#include "../../renderer_private.h"
 
-float	calc_point_light_attenuation(t_point_light const *light, float dist)
+t_color	calc_specular_color(t_ray const *ray, t_hit const *hit,
+	t_light const *light, t_vec3 light_dir)
 {
-	return (calc_dist_attenuation(&(light->attenuation), dist));
+	float	dot;
+	t_color	specular;
+
+	dot = calc_specular_dot(ray, hit, light_dir);
+	specular = scale_color(\
+		powf(dot, hit->material->shininess), light->radiance);
+	return (specular);
 }
