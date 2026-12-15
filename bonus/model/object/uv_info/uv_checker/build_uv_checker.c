@@ -1,23 +1,29 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   set_disc_uv_pattern.c                              :+:      :+:    :+:   */
+/*   build_uv_checker.c                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/10/07 21:09:35 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/10/18 10:01:08 by stanaka2         ###   ########.fr       */
+/*   Created: 2026/08/02 03:10:00 by stanaka2          #+#    #+#             */
+/*   Updated: 2026/12/15 21:50:57 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "object.h"
+#include "vector.h"
 
 #include "../../object_private.h"
 
-void	set_disc_uv_pattern(t_object_id id, float pattern_size)
+void	build_uv_checker(t_object_id id)
 {
-	t_uv_pattern	pattern;
+	t_uv_checker	*checker;
+	t_ivec2			count;
 
-	pattern.size = pattern_size;
-	get_mutable_object(id)->uv_info.pattern = pattern;
+	checker = &(get_mutable_object(id)->uv_info.checker);
+	count = get_property(id)->checker_count;
+	checker->count = count;
+	checker->size = (t_vec2){\
+		.u = (float)(1.0f / (double)count.u), \
+		.v = (float)(1.0f / (double)count.v)};
 }

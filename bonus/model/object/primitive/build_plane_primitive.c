@@ -1,7 +1,7 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   set_plane_primitive.c                              :+:      :+:    :+:   */
+/*   build_plane_primitive.c                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
@@ -20,28 +20,30 @@
 #include "../object_private.h"
 #include "./object_primitive_private.h"
 
-bool	set_plane_primitive(t_object_id id, t_shape const *shape)
+bool	build_plane_primitive(t_object_id id)
 {
-	t_primitive_frame	frame;
-	t_primitive			prim;
+	t_primitive				*primitive;
+	t_object_property const	*property;
+	t_primitive_frame		frame;
 
-	if (isfinite(shape->plane.half_size.x) \
-		&& isfinite(shape->plane.half_size.y))
+	primitive = &(get_mutable_object(id)->primitive);
+	property = get_property(id);
+	if (isfinite(property->plane.half_size.x) \
+		&& isfinite(property->plane.half_size.y))
 	{
 		frame.type = UNIT_PLANE;
 		frame.scale = vec3(\
-			shape->plane.half_size.x, shape->plane.half_size.y, 1.0f);
+			property->plane.half_size.x, property->plane.half_size.y, 1.0f);
 	}
 	else
 	{
 		frame.type = INFINITE_PLANE;
 		frame.scale = vec3(1.0f, 1.0f, 1.0f);
-		frame.half_size = shape->plane.half_size;
+		frame.half_size = property->plane.half_size;
 	}
-	frame.basis = mat3_build_onb(shape->normal);
-	frame.origin = shape->pos;
-	if (!build_primitive(&frame, &prim))
+	frame.basis = mat3_build_onb(property->normal);
+	frame.origin = property->coordinate;
+	if (!build_primitive_frame(&frame, primitive))
 		return (false);
-	get_mutable_object(id)->primitive = prim;
 	return (true);
 }

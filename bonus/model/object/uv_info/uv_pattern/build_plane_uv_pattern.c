@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   set_plane_uv_pattern.c                             :+:      :+:    :+:   */
+/*   build_plane_uv_pattern.c                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/07 21:10:23 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/10/26 22:13:02 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/15 21:49:33 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,24 +17,25 @@
 
 #include "../../object_private.h"
 
-void	set_plane_uv_pattern(\
-	t_object_id id, float pattern_size, t_vec2 half_size)
+void	build_plane_uv_pattern(t_object_id id)
 {
-	t_uv_pattern	pattern;
+	t_uv_pattern			*pattern;
+	t_object_property const	*property;
 
-	pattern.size = pattern_size;
-	if (isfinite(half_size.x) \
-		&& isfinite(half_size.y))
+	pattern = &(get_mutable_object(id)->uv_info.pattern);
+	property = get_property(id);
+	pattern->size = property->plane.pattern_size;
+	if (isfinite(property->plane.half_size.x) \
+		&& isfinite(property->plane.half_size.y))
 	{
-		pattern.scale.u \
-			= half_size.x / pattern_size;
-		pattern.scale.v \
-			= half_size.y / pattern_size;
+		pattern->scale.u = property->plane.half_size.x \
+							/ property->plane.pattern_size;
+		pattern->scale.v = property->plane.half_size.y \
+							/ property->plane.pattern_size;
 	}
 	else
 	{
-		pattern.scale.u = 1.0f / pattern_size;
-		pattern.scale.v = 1.0f / pattern_size;
+		pattern->scale.u = 1.0f / property->plane.pattern_size;
+		pattern->scale.v = 1.0f / property->plane.pattern_size;
 	}
-	get_mutable_object(id)->uv_info.pattern = pattern;
 }

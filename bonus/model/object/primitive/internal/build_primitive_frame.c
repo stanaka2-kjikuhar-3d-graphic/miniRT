@@ -1,7 +1,7 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   build_primitive.c                                  :+:      :+:    :+:   */
+/*   build_primitive_frame.c                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
@@ -35,7 +35,8 @@
 
   false when a scale component is too small to invert.
 */
-bool	build_primitive(t_primitive_frame const *frame, t_primitive *result)
+bool	build_primitive_frame(\
+	t_primitive_frame const *frame, t_primitive *result)
 {
 	if (!mat4_is_valid_scale(frame->scale))
 	{

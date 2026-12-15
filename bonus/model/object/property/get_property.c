@@ -1,7 +1,7 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   get_shape.c                                        :+:      :+:    :+:   */
+/*   get_property.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
@@ -12,10 +12,10 @@
 
 #include "object.h"
 
-t_shape const	*get_shape(t_object_id id)
+t_object_property const	*get_property(t_object_id id)
 {
 	t_object const	*object;
 
 	object = get_object(id);
-	return (&(object->shape));
+	return (&(object->property));
 }

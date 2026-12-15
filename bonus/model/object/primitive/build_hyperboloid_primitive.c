@@ -1,7 +1,7 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   set_hyperboloid_primitive.c                        :+:      :+:    :+:   */
+/*   build_hyperboloid_primitive.c                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
@@ -25,26 +25,30 @@
     z_scale = half_height * center_radius / sqrt(cap^2 - center^2)
     z_max  = half_height / c = sqrt((cap / center)^2 - 1)
 */
-bool	set_hyperboloid_primitive(t_object_id id, t_shape const *shape)
+bool	build_hyperboloid_primitive(t_object_id id)
 {
-	t_primitive_frame	frame;
-	t_primitive			prim;
-	float				radius_diff;
-	float				z_scale;
+	t_primitive				*primitive;
+	t_object_property const	*property;
+	t_primitive_frame		frame;
+	float					radius_diff;
+	float					z_scale;
 
+	primitive = &(get_mutable_object(id)->primitive);
+	property = get_property(id);
 	frame.type = UNIT_HYPERBOLOID;
-	frame.basis = mat3_build_onb(shape->dir);
-	frame.origin = shape->pos;
-	radius_diff = shape->hyperboloid.cap_radius * shape->hyperboloid.cap_radius \
-		- shape->hyperboloid.center_radius * shape->hyperboloid.center_radius;
-	z_scale = shape->hyperboloid.half_height \
-		* shape->hyperboloid.center_radius / sqrtf(radius_diff);
-	frame.scale = vec3(shape->hyperboloid.center_radius, \
-		shape->hyperboloid.center_radius, z_scale);
-	frame.z_range.max = shape->hyperboloid.half_height / z_scale;
+	frame.basis = mat3_build_onb(property->dir);
+	frame.origin = property->coordinate;
+	radius_diff = property->hyperboloid.cap_radius \
+					* property->hyperboloid.cap_radius \
+				- property->hyperboloid.center_radius \
+					* property->hyperboloid.center_radius;
+	z_scale = property->hyperboloid.half_height \
+		* property->hyperboloid.center_radius / sqrtf(radius_diff);
+	frame.scale = vec3(property->hyperboloid.center_radius, \
+		property->hyperboloid.center_radius, z_scale);
+	frame.z_range.max = property->hyperboloid.half_height / z_scale;
 	frame.z_range.min = -frame.z_range.max;
-	if (!build_primitive(&frame, &prim))
+	if (!build_primitive_frame(&frame, primitive))
 		return (false);
-	get_mutable_object(id)->primitive = prim;
 	return (true);
 }

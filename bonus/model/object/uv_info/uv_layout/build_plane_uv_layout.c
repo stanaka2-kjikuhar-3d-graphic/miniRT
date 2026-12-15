@@ -1,20 +1,29 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   set_shape.c                                        :+:      :+:    :+:   */
+/*   build_plane_uv_layout.c                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/13 21:00:00 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/13 21:00:00 by stanaka2         ###   ########.fr       */
+/*   Created: 2026/12/16 00:37:08 by stanaka2          #+#    #+#             */
+/*   Updated: 2026/12/16 01:15:21 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
+#include <stdbool.h>
+
 #include "object.h"
+#include "range.h"
 
-#include "../object_private.h"
+#include "../../object_private.h"
 
-void	set_shape(t_object_id id, t_shape const *shape)
+void	build_plane_uv_layout(t_object_id id)
 {
-	get_mutable_object(id)->shape = *shape;
+	t_uv_layout	*layout;
+
+	layout = &(get_mutable_object(id)->uv_info.layout);
+	layout->aspect = 1.0f;
+	layout->u_range = (t_range){.min = 0.0f, .max = 1.0f};
+	layout->v_range = (t_range){.min = 0.0f, .max = 1.0f};
+	layout->is_flip = false;
 }
