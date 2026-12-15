@@ -15,12 +15,11 @@
 
 #include "../light_private.h"
 
-void	set_directional_light(t_light_id id, t_vec3 dir)
+void	set_directional_light(t_light_id id, t_light_property const *property)
 {
 	t_light	*light;
 
 	light = get_mutable_light(id);
-	light->type = DIRECTIONAL_LIGHT;
-	light->attr = LIGHT_HAS_DIRECTION;
-	light->dir = dir;
+	light->property = *property;
+	light->property.type = DIRECTIONAL_LIGHT;
 }

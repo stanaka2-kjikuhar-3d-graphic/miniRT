@@ -15,12 +15,11 @@
 
 #include "../light_private.h"
 
-void	set_point_light(t_light_id id, t_vec3 pos)
+void	set_point_light(t_light_id id, t_light_property const *property)
 {
 	t_light	*light;
 
 	light = get_mutable_light(id);
-	light->type = POINT_LIGHT;
-	light->attr = LIGHT_HAS_POSITION | LIGHT_HAS_ATTENUATION;
-	light->pos = pos;
+	light->property = *property;
+	light->property.type = POINT_LIGHT;
 }
