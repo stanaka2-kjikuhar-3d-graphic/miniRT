@@ -6,7 +6,7 @@
 #    By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/05/14 13:25:37 by kjikuhar          #+#    #+#              #
-#    Updated: 2026/12/13 11:18:11 by stanaka2         ###   ########.fr        #
+#    Updated: 2026/12/16 07:00:12 by stanaka2         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -243,8 +243,7 @@ SRC_DIRS	+= $(addprefix mandatory/, \
 								internal \
 							) \
 							lighting $(addprefix lighting/, \
-								attenuation \
-								phong \
+								internal \
 							) \
 							surface $(addprefix surface/, \
 								internal \
@@ -297,6 +296,7 @@ SRC_DIRS	+= $(addprefix bonus/, \
 						) \
 						light $(addprefix light/, \
 							type \
+							model \
 							radiance $(addprefix radiance/, \
 								internal \
 							) \
@@ -310,7 +310,7 @@ SRC_DIRS	+= $(addprefix bonus/, \
 							primitive $(addprefix primitive/, \
 								internal \
 							) \
-							shape \
+							property \
 							$(addprefix uv_info/, \
 								uv_checker \
 								uv_layout \
@@ -337,6 +337,8 @@ SRC_DIRS	+= $(addprefix bonus/, \
 							accelerator $(addprefix accelerator/, \
 								bvh \
 							) \
+							object \
+							light \
 						) \
 						renderer $(addprefix renderer/, \
 							raytracer \
@@ -346,8 +348,7 @@ SRC_DIRS	+= $(addprefix bonus/, \
 								internal \
 							) \
 							lighting $(addprefix lighting/, \
-								attenuation \
-								phong \
+								internal \
 							) \
 							surface $(addprefix surface/, \
 								internal \
@@ -503,16 +504,13 @@ SRCS	+=	calc_aabb_intersection.c \
 			calc_quadric_intersection.c
 # system/renderer/lighting
 SRCS	+=	phong_lighting.c
-# system/renderer/lighting/attenuation
-SRCS	+=	calc_dist_attenuation.c \
+# system/renderer/lighting/internal
+SRCS	+=	calc_ambient_color.c \
+			calc_diffuse_color.c \
+			calc_specular_color.c \
+			calc_dist_attenuation.c \
 			calc_angle_falloff.c \
 			check_cutoff.c
-# system/renderer/lighting/phong
-SRCS	+=	phong_lighting_ambient.c \
-			phong_lighting_direct.c \
-			phong_specular_dot.c \
-			calc_diffuse_color.c \
-			calc_specular_color.c
 # system/renderer/surface
 SRCS	+=	calc_object_normal.c \
 			set_hit_record.c
@@ -794,6 +792,10 @@ SRCS	+=	build_binned_bvh.c \
 			calc_bin_index.c \
 			calc_sah_cost.c \
 			add_leaf_node.c
+# system/builder/object
+SRCS	+=	build_objects.c
+# system/builder/light
+SRCS	+=	build_lights.c
 
 # system/loader
 SRCS	+=	loader.c
@@ -805,13 +807,13 @@ SRCS	+=	load_light.c
 SRCS	+=	load_sphere.c \
 			load_plane.c \
 			load_cylinder.c \
-			load_disc.c \
+			load_cap_disc.c \
 			load_cone.c \
 			load_hyperboloid.c \
 			load_paraboloid.c
 # system/loader/object/internal
 SRCS	+=	expand_to_material.c \
-			calc_cap_disc.c
+			add_cap_disc.c
 
 # system/renderer
 SRCS	+=	renderer.c \
@@ -841,16 +843,13 @@ SRCS	+=	calc_aabb_intersection.c \
 			calc_quadric_intersection.c
 # system/renderer/lighting
 SRCS	+=	phong_lighting.c
-# system/renderer/lighting/attenuation
-SRCS	+=	calc_dist_attenuation.c \
+# system/renderer/lighting/internal
+SRCS	+=	calc_ambient_color.c \
+			calc_diffuse_color.c \
+			calc_specular_color.c \
+			calc_dist_attenuation.c \
 			calc_angle_falloff.c \
 			check_cutoff.c
-# system/renderer/lighting/phong
-SRCS	+=	phong_lighting_ambient.c \
-			phong_lighting_direct.c \
-			phong_specular_dot.c \
-			calc_diffuse_color.c \
-			calc_specular_color.c
 # system/renderer/surface
 SRCS	+=	calc_object_normal.c \
 			set_hit_record.c \
@@ -886,6 +885,12 @@ SRCS	+=	set_ambient_light.c \
 			set_point_light.c \
 			set_directional_light.c \
 			set_spot_light.c
+# model/light/model
+SRCS	+=	build_light_model.c \
+			build_ambient_model.c \
+			build_point_model.c \
+			build_directional_model.c \
+			build_spot_model.c
 # model/light/radiance
 SRCS	+=	set_light_radiance.c
 # model/light/radiance/internal
@@ -904,13 +909,14 @@ SRCS	+=	bvh_count.c \
 			flat_list.c
 # model/object/aabb_info
 SRCS	+=	get_aabb_info.c \
-			set_sphere_aabb_info.c \
-			set_plane_aabb_info.c \
-			set_cylinder_aabb_info.c \
-			set_disc_aabb_info.c \
-			set_cone_aabb_info.c \
-			set_hyperboloid_aabb_info.c \
-			set_paraboloid_aabb_info.c
+			build_sphere_aabb_info.c \
+			build_plane_aabb_info.c \
+			build_cylinder_aabb_info.c \
+			build_disc_aabb_info.c \
+			build_cone_aabb_info.c \
+			build_hyperboloid_aabb_info.c \
+			build_paraboloid_aabb_info.c \
+			build_aabb_info.c
 # model/object/aabb_info/internal
 SRCS	+=	mul_extent.c
 # model/object/material
@@ -921,34 +927,37 @@ SRCS	+=	material.c \
 			set_object_material_id.c
 # model/object/primitive
 SRCS	+=	get_primitive.c \
-			set_sphere_primitive.c \
-			set_plane_primitive.c \
-			set_cylinder_primitive.c \
-			set_disc_primitive.c \
-			set_cone_primitive.c \
-			set_hyperboloid_primitive.c \
-			set_paraboloid_primitive.c
+			build_sphere_primitive.c \
+			build_plane_primitive.c \
+			build_cylinder_primitive.c \
+			build_cone_primitive.c \
+			build_hyperboloid_primitive.c \
+			build_paraboloid_primitive.c \
+			build_primitive.c \
+			build_cap_disc_primitive.c
 # model/object/primitive/internal
-SRCS	+=	build_primitive.c
-# model/object/shape
-SRCS	+=	get_shape.c \
-			set_shape.c
+SRCS	+=	build_primitive_frame.c
+# model/object/property
+SRCS	+=	get_property.c \
+			set_property.c
 # model/object/uv_info/uv_checker
 SRCS	+=	get_uv_checker.c \
-			set_uv_checker.c
+			build_uv_checker.c
 # model/object/uv_info/uv_layout
 SRCS	+=	get_uv_layout.c \
-			set_cone_uv_layout.c \
-			set_cylinder_uv_layout.c \
-			set_disc_uv_layout.c \
-			set_hyperboloid_uv_layout.c \
-			set_paraboloid_uv_layout.c \
-			set_plane_uv_layout.c \
-			set_sphere_uv_layout.c
+			build_cone_uv_layout.c \
+			build_cylinder_uv_layout.c \
+			build_hyperboloid_uv_layout.c \
+			build_paraboloid_uv_layout.c \
+			build_plane_uv_layout.c \
+			build_sphere_uv_layout.c \
+			build_uv_layout.c \
+			build_cylinder_cap_uv_layout.c \
+			build_cone_cap_uv_layout.c \
+			build_hyperboloid_cap_uv_layout.c
 # model/object/uv_info/uv_pattern
 SRCS	+=	get_uv_pattern.c \
-			set_disc_uv_pattern.c \
-			set_plane_uv_pattern.c
+			build_plane_uv_pattern.c
 
 # model/render_mode
 SRCS	+=	phong_mode.c \
@@ -959,7 +968,7 @@ SRCS	+=	scene_graph.c \
 			scene_graph2.c \
 			scene_node_id.c \
 			init_scene_graph.c \
-			child.c \
+			child_node.c \
 			set_scene_node_relation.c \
 			set_scene_node_object.c \
 			set_scene_node_light.c \

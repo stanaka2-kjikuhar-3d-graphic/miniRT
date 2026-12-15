@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/24 15:48:21 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/13 12:11:36 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/16 01:03:25 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,13 +37,8 @@ bool	load_sphere(t_scene_input const *scene_input, t_scene_node_id parent)
 		return (false);
 	input = &(scene_input->sphere);
 	material = expand_to_material(&(input->material));
-	set_shape(object_id, &(input->shape));
-	if (!set_sphere_primitive(object_id, &(input->shape)))
-		return (false);
+	set_property(object_id, PROPERTY_SPHERE, &(input->shape));
 	if (!set_object_material(object_id, &material))
 		return (false);
-	set_sphere_uv_layout(object_id, UV_DEFAULT);
-	set_uv_checker(object_id, input->checker_count);
-	set_sphere_aabb_info(object_id, &(input->shape));
 	return (true);
 }

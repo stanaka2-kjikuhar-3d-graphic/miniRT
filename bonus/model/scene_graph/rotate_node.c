@@ -35,27 +35,27 @@ static void	rotate_children_nodes(t_scene_node_id id, t_mat4 const *rot)
 	size_t	count;
 	size_t	i;
 
-	count = get_node_children_count(id);
+	count = get_children_nodes_count(id);
 	i = 0;
 	while (i < count)
 	{
-		rotate_node(get_node_child(id, i), rot);
+		rotate_node(get_child_node(id, i), rot);
 		i++;
 	}
 }
 
-static void	rotate_shape(t_shape *shape, t_mat4 const *rot)
+static void	rotate_property(t_object_property *p, t_mat4 const *rot)
 {
-	if (shape->type != SHAPE_SPHERE)
-		shape->dir = mat4_mul_dir(rot, shape->dir);
+	if (p->type != PROPERTY_SPHERE)
+		p->dir = mat4_mul_dir(rot, p->dir);
 }
 
 static void	rotate_object(t_object_id id, t_mat4 const *rot)
 {
-	t_shape	*shape;
+	t_object_property	*property;
 
-	shape = &get_mutable_object(id)->shape;
-	rotate_shape(shape, rot);
+	property = &get_mutable_object(id)->property;
+	rotate_property(property, rot);
 	// TODO: primitive再構築
 	// TODO: AABB再構築
 	// TODO: BVH対応
@@ -66,6 +66,6 @@ static void	rotate_light(t_light_id id, t_mat4 const *rot)
 	t_light	*light;
 
 	light = get_mutable_light(id);
-	if (light->attr & LIGHT_HAS_DIRECTION)
-		light->dir = mat4_mul_dir(rot, light->dir);
+	if (light->model.attr & LIGHT_HAS_DIRECTION)
+		light->property.dir = mat4_mul_dir(rot, light->property.dir);
 }

@@ -53,7 +53,7 @@ static bool	parse_cylinder_required(\
 	t_required_field	fields[REQUIRED_COUNT];
 
 	fields[0] = bind_required_field(REQUIRED_COORDINATE, \
-					&(input->shape.pos));
+					&(input->shape.coordinate));
 	fields[1] = bind_required_field(REQUIRED_DIR, \
 					&(input->shape.dir));
 	fields[2] = bind_required_field(REQUIRED_DIAMETER, \

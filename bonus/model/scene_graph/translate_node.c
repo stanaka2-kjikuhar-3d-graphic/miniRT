@@ -34,21 +34,21 @@ static void	translate_children_nodes(t_scene_node_id id, t_vec3 delta)
 	size_t	count;
 	size_t	i;
 
-	count = get_node_children_count(id);
+	count = get_children_nodes_count(id);
 	i = 0;
 	while (i < count)
 	{
-		translate_node(get_node_child(id, i), delta);
+		translate_node(get_child_node(id, i), delta);
 		i++;
 	}
 }
 
 static void	translate_object(t_object_id id, t_vec3 delta)
 {
-	t_shape	*shape;
+	t_object_property	*property;
 
-	shape = &(get_mutable_object(id)->shape);
-	shape->pos = vec3_add(shape->pos, delta);
+	property = &(get_mutable_object(id)->property);
+	property->coordinate = vec3_add(property->coordinate, delta);
 	// TODO: primitive再構築
 	// TODO: AABB再構築
 	// TODO: BVH対応（flat_listへ移動）
@@ -59,6 +59,6 @@ static void	translate_light(t_light_id id, t_vec3 delta)
 	t_light	*light;
 
 	light = get_mutable_light(id);
-	if (light->attr & LIGHT_HAS_POSITION)
-		light->pos = vec3_add(light->pos, delta);
+	if (light->model.attr & LIGHT_HAS_POSITION)
+		light->property.coordinate = vec3_add(light->property.coordinate, delta);
 }

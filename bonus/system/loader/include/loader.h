@@ -35,7 +35,7 @@ enum e_scene_input
 	SPHERE_INPUT,
 	PLANE_INPUT,
 	CYLINDER_INPUT,
-	DISC_INPUT,
+	CAP_DISC_INPUT,
 	CONE_INPUT,
 	HYPERBOLOID_INPUT,
 	PARABOLOID_INPUT,
@@ -56,7 +56,7 @@ typedef struct s_scene_input
 		t_sphere_input					sphere;
 		t_plane_input					plane;
 		t_cylinder_input				cylinder;
-		t_disc_input					disc;
+		t_cap_disc_input				cap_disc;
 		t_cone_input					cone;
 		t_hyperboloid_input				hyperboloid;
 		t_paraboloid_input				paraboloid;

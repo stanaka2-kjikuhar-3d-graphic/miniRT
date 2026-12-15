@@ -1,29 +1,22 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   child.c                                            :+:      :+:    :+:   */
+/*   calc_ambient_color.c                               :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/12 12:00:00 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/13 17:17:06 by stanaka2         ###   ########.fr       */
+/*   Created: 2026/06/24 03:39:13 by stanaka2          #+#    #+#             */
+/*   Updated: 2026/12/14 19:06:41 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include <stddef.h>
+#include "color.h"
+#include "light.h"
 
-#include "scene_graph.h"
-#include "dynamic_array.h"
+#include "../lighting_private.h"
+#include "../../renderer_private.h"
 
-#include "./scene_graph_private.h"
-
-size_t	get_node_children_count(t_scene_node_id id)
+t_color	calc_ambient_color(t_hit const *hit, t_light const *light)
 {
-	return (get_scene_node(id)->children.used);
-}
-
-t_scene_node_id	get_node_child(t_scene_node_id id, size_t i)
-{
-	return (*(t_scene_node_id *)access_dynamic_array(\
-				&(get_scene_node(id)->children), i));
+	return (mul_color(hit->color, light->model.radiance));
 }

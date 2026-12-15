@@ -12,13 +12,15 @@
 
 #include <stdbool.h>
 
+#include "./include/builder.h"
 #include "./builder_private.h"
 
 bool	builder(void)
 {
-	if (!build_accelerator())
-	{
+	if (!build_objects())
 		return (false);
-	}
+	build_lights();
+	if (!build_accelerator())
+		return (false);
 	return (true);
 }

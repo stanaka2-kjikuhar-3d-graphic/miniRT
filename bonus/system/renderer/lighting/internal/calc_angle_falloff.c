@@ -21,13 +21,14 @@ float	calc_angle_falloff(t_light const *light, t_vec3 light_dir)
 	float	dot;
 	float	angle_ratio;
 
-	dot = vec3_dot(light->dir, light_dir);
-	if (dot <= light->angle.cos_half_outer)
+	dot = vec3_dot(light->model.dir, light_dir);
+	if (dot <= light->model.angle.cos_half_outer)
 		return (0.0f);
-	if (dot > light->angle.cos_half_inner)
+	if (dot > light->model.angle.cos_half_inner)
 		return (1.0f);
-	angle_ratio = (dot - light->angle.cos_half_outer) \
-		/ (light->angle.cos_half_inner - light->angle.cos_half_outer);
+	angle_ratio = (dot - light->model.angle.cos_half_outer) \
+		/ (light->model.angle.cos_half_inner \
+				- light->model.angle.cos_half_outer);
 	if (SPOT_LIGHT_FALLOFF == 1.0)
 		return (angle_ratio);
 	return (powf(angle_ratio, (float)SPOT_LIGHT_FALLOFF));

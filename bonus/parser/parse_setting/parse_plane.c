@@ -52,7 +52,7 @@ static bool	parse_plane_required(\
 	t_required_field	fields[REQUIRED_COUNT];
 
 	fields[0] \
-		= bind_required_field(REQUIRED_COORDINATE, &(input->shape.pos));
+		= bind_required_field(REQUIRED_COORDINATE, &(input->shape.coordinate));
 	fields[1] = bind_required_field(REQUIRED_NORMAL, &(input->shape.normal));
 	fields[2] = bind_required_field(REQUIRED_COLOR, &(input->material.albedo));
 	return (parse_required_fields(elements, fields, REQUIRED_COUNT));

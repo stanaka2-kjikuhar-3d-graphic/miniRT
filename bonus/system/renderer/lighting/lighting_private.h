@@ -22,15 +22,13 @@
 
 # include "../renderer_private.h"
 
-t_color	phong_lighting_ambient(t_hit const *hit, t_light const *light);
-t_color	phong_lighting_direct(\
-			t_ray const *ray, t_hit const *hit, t_light const *light);
-float	calc_specular_dot(\
-			t_ray const *ray, t_hit const *hit, t_vec3 to_light);
+t_color	calc_ambient_color(t_hit const *hit, t_light const *light);
 t_color	calc_diffuse_color(\
 			t_hit const *hit, t_light const *light, t_vec3 light_dir);
 t_color	calc_specular_color(t_ray const *ray, t_hit const *hit, \
 			t_light const *light, t_vec3 light_dir);
+float	calc_specular_dot(\
+			t_ray const *ray, t_hit const *hit, t_vec3 to_light);
 
 float	calc_angle_falloff(t_light const *light, t_vec3 light_dir);
 bool	check_cutoff(t_color radiance, float attenuation);

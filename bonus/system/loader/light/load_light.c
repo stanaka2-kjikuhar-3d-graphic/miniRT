@@ -40,16 +40,27 @@ bool	load_light(t_scene_input const *scene_input, t_scene_node_id parent)
 static void	set_light(\
 	enum e_scene_input type, t_light_id light_id, t_light_input const *input)
 {
+	t_light_property	property;
+
+	property.color = input->color;
+	property.brightness = input->brightness;
 	if (type == AMBIENT_LIGHT_INPUT)
-		set_ambient_light(light_id);
+		set_ambient_light(light_id, &property);
 	else if (type == POINT_LIGHT_INPUT)
-		set_point_light(light_id, input->point_light.pos);
+	{
+		property.coordinate = input->point_light.pos;
+		set_point_light(light_id, &property);
+	}
 	else if (type == SPOT_LIGHT_INPUT)
 	{
-		set_spot_light(light_id, input->spot_light.pos, \
-			input->spot_light.dir, input->spot_light.outer_angle);
+		property.coordinate = input->spot_light.pos;
+		property.dir = input->spot_light.dir;
+		property.outer_angle = input->spot_light.outer_angle;
+		set_spot_light(light_id, &property);
 	}
 	else if (type == DIRECTIONAL_LIGHT_INPUT)
-		set_directional_light(light_id, input->directional_light.dir);
-	set_light_radiance(light_id, input->color, input->brightness);
+	{
+		property.dir = input->directional_light.dir;
+		set_directional_light(light_id, &property);
+	}
 }

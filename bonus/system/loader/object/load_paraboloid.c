@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/23 19:05:58 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/13 11:10:42 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/16 01:03:11 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,13 +38,8 @@ bool	load_paraboloid(\
 		return (false);
 	input = &(scene_input->paraboloid);
 	material = expand_to_material(&(input->material));
-	set_shape(object_id, &(input->shape));
-	if (!set_paraboloid_primitive(object_id, &(input->shape)))
-		return (false);
+	set_property(object_id, PROPERTY_PARABOLOID, &(input->shape));
 	if (!set_object_material(object_id, &material))
 		return (false);
-	set_paraboloid_uv_layout(object_id, UV_DEFAULT, &(input->shape));
-	set_uv_checker(object_id, input->checker_count);
-	set_paraboloid_aabb_info(object_id, get_primitive(object_id));
 	return (true);
 }

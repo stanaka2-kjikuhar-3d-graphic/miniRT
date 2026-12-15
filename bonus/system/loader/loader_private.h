@@ -23,7 +23,7 @@ bool	load_light(t_scene_input const *scene_input, t_scene_node_id parent);
 bool	load_sphere(t_scene_input const *scene_input, t_scene_node_id parent);
 bool	load_plane(t_scene_input const *scene_input, t_scene_node_id parent);
 bool	load_cylinder(t_scene_input const *scene_input, t_scene_node_id parent);
-bool	load_disc(t_scene_input const *scene_input, t_scene_node_id parent);
+bool	load_cap_disc(t_scene_input const *scene_input, t_scene_node_id parent);
 bool	load_cone(t_scene_input const *scene_input, t_scene_node_id parent);
 bool	load_hyperboloid(\
 			t_scene_input const *scene_input, t_scene_node_id parent);

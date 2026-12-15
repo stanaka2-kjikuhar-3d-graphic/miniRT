@@ -15,6 +15,15 @@
 
 # include <stdbool.h>
 
+# include "object.h"
+# include "light.h"
+
 bool	builder(void);
+
+// object builder
+bool	build_objects(void);
+
+// light builder
+void	build_lights(void);
 
 #endif
