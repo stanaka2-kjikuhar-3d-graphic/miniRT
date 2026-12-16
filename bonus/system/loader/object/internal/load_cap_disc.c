@@ -1,45 +1,37 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   load_paraboloid.c                                  :+:      :+:    :+:   */
+/*   load_cap_disc.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/06/23 19:05:58 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/16 01:03:11 by stanaka2         ###   ########.fr       */
+/*   Created: 2026/12/14 12:00:00 by stanaka2          #+#    #+#             */
+/*   Updated: 2026/12/15 12:00:00 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <stdbool.h>
 
 #include "object.h"
-#include "material.h"
 #include "scene_graph.h"
 #include "loader.h"
-#include "loader_object.h"
 
-#include "./loader_object_private.h"
-
-bool	load_paraboloid(\
-	t_scene_input const *scene_input, t_scene_node_id parent)
+bool	load_cap_disc(enum e_object_property type, \
+	t_object_id parent_object_id, t_scene_node_id parent_node_id)
 {
-	t_object_id					object_id;
-	t_scene_node_id				scene_node_id;
-	t_paraboloid_input const	*input;
-	t_material					material;
+	t_object_id		object_id;
+	t_scene_node_id	scene_node_id;
 
 	if (!create_object(&object_id))
 		return (false);
 	if (!create_scene_node(&scene_node_id))
 		return (false);
 	set_scene_node_object(scene_node_id, object_id);
-	set_scene_node_type(scene_node_id, NODE_OBJECT);
-	if (!set_scene_node_relation(parent, scene_node_id))
+	set_scene_node_type(scene_node_id, NODE_PART_OBJECT);
+	if (!set_scene_node_relation(parent_node_id, scene_node_id))
 		return (false);
-	input = &(scene_input->paraboloid);
-	material = expand_to_material(&(input->material));
-	set_property(object_id, PROPERTY_PARABOLOID, &(input->shape));
-	if (!set_object_material(object_id, &material))
-		return (false);
+	set_property(object_id, type, get_property(parent_object_id));
+	set_object_material_id(\
+		object_id, get_object(parent_object_id)->material_id);
 	return (true);
 }

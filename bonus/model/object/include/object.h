@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/12 00:05:37 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/16 01:02:45 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/16 20:25:05 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,7 +38,7 @@ enum e_object_property
 	PROPERTY_HYPERBOLOID,
 	PROPERTY_HYPERBOLOID_LOWER_CAP,
 	PROPERTY_HYPERBOLOID_UPPER_CAP,
-	PROPERTY_PARABOLOID,
+	PROPERTY_PARABOLOID
 };
 
 typedef struct s_object_property

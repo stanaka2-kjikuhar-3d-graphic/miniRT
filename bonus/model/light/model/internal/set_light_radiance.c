@@ -1,21 +1,26 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   set_camera_pos.c                                   :+:      :+:    :+:   */
+/*   set_light_radiance.c                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/06/21 15:48:16 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/09/04 21:38:30 by stanaka2         ###   ########.fr       */
+/*   Created: 2026/12/13 20:00:00 by stanaka2          #+#    #+#             */
+/*   Updated: 2026/12/13 20:00:00 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "vector.h"
-#include "camera.h"
+#include "config.h"
+#include "light.h"
+#include "color.h"
 
-#include "./camera_private.h"
+#include "../../light_private.h"
 
-void	set_camera_pos(t_vec3 pos)
+void	set_light_radiance(t_light_id id)
 {
-	get_mutable_camera()->pos = pos;
+	t_light	*light;
+
+	light = get_mutable_light(id);
+	light->model.radiance \
+		= scale_color(light->property.brightness, light->property.color);
 }

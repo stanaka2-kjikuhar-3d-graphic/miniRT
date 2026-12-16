@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/29 04:26:53 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/13 21:20:44 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/16 22:46:53 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,6 @@
 
 #include "logger.h"
 #include "loader.h"
-#include "loader_light.h"
 
 #include "./parse_setting_private.h"
 
@@ -46,12 +45,13 @@ static bool	parse_spot_light_required(\
 {
 	t_required_field	fields[REQUIRED_COUNT];
 
-	fields[0] \
-		= bind_required_field(REQUIRED_COORDINATE, &(input->spot_light.pos));
-	fields[1] = bind_required_field(REQUIRED_BRIGHTNESS, &(input->brightness));
-	fields[2] = bind_required_field(REQUIRED_COLOR, &(input->color));
-	fields[3] = bind_required_field(REQUIRED_DIR, &(input->spot_light.dir));
-	fields[4] \
-		= bind_required_field(REQUIRED_ANGLE, &(input->spot_light.outer_angle));
+	fields[0] = bind_required_field(REQUIRED_COORDINATE, \
+					&(input->property.coordinate));
+	fields[1] = bind_required_field(REQUIRED_BRIGHTNESS, \
+					&(input->property.brightness));
+	fields[2] = bind_required_field(REQUIRED_COLOR, &(input->property.color));
+	fields[3] = bind_required_field(REQUIRED_DIR, &(input->property.dir));
+	fields[4] = bind_required_field(REQUIRED_ANGLE, \
+					&(input->property.spot_angle));
 	return (parse_required_fields(elements, fields, REQUIRED_COUNT));
 }

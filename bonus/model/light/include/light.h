@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/19 20:51:44 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/16 00:38:06 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/16 23:02:49 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,7 +45,7 @@ typedef struct s_light_property
 	float				brightness;
 	t_vec3				coordinate;
 	t_vec3				dir;
-	float				outer_angle;
+	float				spot_angle;
 }	t_light_property;
 
 typedef struct s_dist_attenuation
@@ -95,8 +95,6 @@ void			set_point_light(\
 					t_light_id id, t_light_property const *property);
 void			set_spot_light(\
 					t_light_id id, t_light_property const *property);
-void			set_light_radiance(\
-					t_light_id id, t_color color, float brightness);
 void			build_light_model(t_light_id id);
 
 #endif

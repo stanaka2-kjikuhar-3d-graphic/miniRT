@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/21 14:06:28 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/10/24 06:43:19 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/16 22:47:19 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,6 @@
 
 #include "logger.h"
 #include "loader.h"
-#include "loader_light.h"
 
 #include "./parse_setting_private.h"
 
@@ -46,7 +45,8 @@ static bool	parse_ambient_light_required(\
 {
 	t_required_field	fields[REQUIRED_COUNT];
 
-	fields[0] = bind_required_field(REQUIRED_BRIGHTNESS, &(input->brightness));
-	fields[1] = bind_required_field(REQUIRED_COLOR, &(input->color));
+	fields[0] = bind_required_field(REQUIRED_BRIGHTNESS, \
+					&(input->property.brightness));
+	fields[1] = bind_required_field(REQUIRED_COLOR, &(input->property.color));
 	return (parse_required_fields(elements, fields, REQUIRED_COUNT));
 }

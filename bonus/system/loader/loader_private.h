@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/15 00:13:37 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/13 11:19:07 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/16 21:13:42 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,17 +18,12 @@
 # include "loader.h"
 # include "scene_graph.h"
 
-bool	load_camera(t_scene_input const *scene_input, t_scene_node_id parent);
-bool	load_light(t_scene_input const *scene_input, t_scene_node_id parent);
-bool	load_sphere(t_scene_input const *scene_input, t_scene_node_id parent);
-bool	load_plane(t_scene_input const *scene_input, t_scene_node_id parent);
-bool	load_cylinder(t_scene_input const *scene_input, t_scene_node_id parent);
-bool	load_cap_disc(t_scene_input const *scene_input, t_scene_node_id parent);
-bool	load_cone(t_scene_input const *scene_input, t_scene_node_id parent);
-bool	load_hyperboloid(\
-			t_scene_input const *scene_input, t_scene_node_id parent);
-bool	load_paraboloid(\
-			t_scene_input const *scene_input, t_scene_node_id parent);
+bool	load_camera(\
+			t_scene_input const *scene_input, t_scene_node_id parent_node_id);
+bool	load_light(\
+			t_scene_input const *scene_input, t_scene_node_id parent_node_id);
+bool	load_object(\
+			t_scene_input const *scene_input, t_scene_node_id parent_node_id);
 
 typedef struct s_loader
 {

@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/21 15:46:55 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/10/26 21:09:16 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/16 22:04:12 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,14 +19,15 @@ void	rotate_camera_pitch(float degree)
 	t_camera	*camera;
 
 	camera = get_mutable_camera();
-	camera->pitch += degree;
-	if (camera->pitch <= -90.0f)
-		camera->pitch = -90.0f;
-	else if (camera->pitch >= 90.0f)
-		camera->pitch = 90.0f;
-	camera->dir = calc_camera_dir(camera->pitch, camera->yaw);
-	camera->right = calc_camera_right(camera->yaw);
-	camera->up = calc_camera_up(camera->right, camera->dir);
+	camera->model.pitch += degree;
+	if (camera->model.pitch <= -90.0f)
+		camera->model.pitch = -90.0f;
+	else if (camera->model.pitch >= 90.0f)
+		camera->model.pitch = 90.0f;
+	camera->model.dir \
+		= calc_camera_dir(camera->model.pitch, camera->model.yaw);
+	camera->model.right = calc_camera_right(camera->model.yaw);
+	camera->model.up = calc_camera_up(camera->model.right, camera->model.dir);
 }
 
 void	rotate_camera_yaw(float degree)
@@ -34,12 +35,12 @@ void	rotate_camera_yaw(float degree)
 	t_camera	*camera;
 
 	camera = get_mutable_camera();
-	camera->yaw += degree;
-	if (camera->yaw <= -180.0f)
-		camera->yaw += 360.0f;
-	else if (180.0f < camera->yaw)
-		camera->yaw -= 360.0f;
-	camera->dir = calc_camera_dir(camera->pitch, camera->yaw);
-	camera->right = calc_camera_right(camera->yaw);
-	camera->up = calc_camera_up(camera->right, camera->dir);
+	camera->model.yaw += degree;
+	if (camera->model.yaw <= -180.0f)
+		camera->model.yaw += 360.0f;
+	else if (180.0f < camera->model.yaw)
+		camera->model.yaw -= 360.0f;
+	camera->model.dir = calc_camera_dir(camera->model.pitch, camera->model.yaw);
+	camera->model.right = calc_camera_right(camera->model.yaw);
+	camera->model.up = calc_camera_up(camera->model.right, camera->model.dir);
 }

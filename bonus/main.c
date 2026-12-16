@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/09 21:08:44 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/15 07:54:54 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/16 22:09:49 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,7 +51,7 @@ int	main(int argc, char const *argv[])
 		|| !loader(&scene_input, get_root_scene_node()) \
 		|| !builder() \
 		|| !setup_mlx_window() \
-		|| !init_viewport(get_camera()->fov))
+		|| !init_viewport(get_camera()->model.fov))
 	{
 		ft_lstclear(&scene_input, free);
 		cleanup();

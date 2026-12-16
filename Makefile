@@ -6,7 +6,7 @@
 #    By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/05/14 13:25:37 by kjikuhar          #+#    #+#              #
-#    Updated: 2026/12/16 07:00:12 by stanaka2         ###   ########.fr        #
+#    Updated: 2026/12/16 23:19:04 by stanaka2         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -295,11 +295,10 @@ SRC_DIRS	+= $(addprefix bonus/, \
 							texture \
 						) \
 						light $(addprefix light/, \
-							type \
-							model \
-							radiance $(addprefix radiance/, \
+							model $(addprefix model/, \
 								internal \
 							) \
+							property \
 						) \
 						object $(addprefix object/, \
 							accelerator \
@@ -804,16 +803,9 @@ SRCS	+=	load_camera.c
 # system/loader/light
 SRCS	+=	load_light.c
 # system/loader/object
-SRCS	+=	load_sphere.c \
-			load_plane.c \
-			load_cylinder.c \
-			load_cap_disc.c \
-			load_cone.c \
-			load_hyperboloid.c \
-			load_paraboloid.c
+SRCS	+=	load_object.c
 # system/loader/object/internal
-SRCS	+=	expand_to_material.c \
-			add_cap_disc.c
+SRCS	+=	load_cap_disc.c
 
 # system/renderer
 SRCS	+=	renderer.c \
@@ -866,9 +858,9 @@ SRCS	+=	calc_primitive_normal.c \
 
 # model/camera
 SRCS	+=	camera.c \
-			set_camera_pos.c \
-			set_camera_dir.c \
-			set_camera_fov.c \
+			set_camera_property.c \
+			build_camera.c \
+			translate_camera.c \
 			change_camera_fov.c \
 			rotate_camera.c
 # model/camera/internal

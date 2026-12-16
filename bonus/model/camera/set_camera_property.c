@@ -1,20 +1,20 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   light_radiance_private.h                           :+:      :+:    :+:   */
+/*   set_camera_property.c                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/10/12 14:40:41 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/10/12 14:46:35 by stanaka2         ###   ########.fr       */
+/*   Created: 2026/12/16 21:49:05 by stanaka2          #+#    #+#             */
+/*   Updated: 2026/12/16 21:50:21 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#ifndef LIGHT_RADIANCE_PRIVATE_H
-# define LIGHT_RADIANCE_PRIVATE_H
+#include "camera.h"
 
-# include "light.h"
+#include "./camera_private.h"
 
-void	set_dist_attenuation(t_dist_attenuation *attenuation, float range);
-
-#endif
+void	set_camera_property(t_camera_property const *property)
+{
+	get_mutable_camera()->property = *property;
+}

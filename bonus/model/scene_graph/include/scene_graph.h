@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 11:34:59 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/13 23:57:13 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/16 07:55:46 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,10 +63,5 @@ bool				set_scene_node_relation(\
 size_t				get_children_nodes_count(t_scene_node_id id);
 t_scene_node_id		get_child_node(t_scene_node_id id, size_t i);
 void				cleanup_scene_graph(void);
-
-void				translate_node(t_scene_node_id id, t_vec3 delta);
-void				rotate_node(t_scene_node_id id, t_mat4 const *rot);
-void				scale_node_size(\
-						t_scene_node_id id, int index, float factor);
 
 #endif

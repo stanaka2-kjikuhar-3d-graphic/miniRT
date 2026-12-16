@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/22 16:50:32 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/11 20:56:03 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/16 22:34:43 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,16 +50,16 @@ static void	camera_move_action(enum e_camera_action action)
 
 	camera = get_camera();
 	if (action == CAMERA_ACTION_MOVE_FORWARD)
-		set_camera_pos(vec3_add(camera->pos, camera->dir));
+		translate_camera(camera->model.dir);
 	else if (action == CAMERA_ACTION_MOVE_BACK)
-		set_camera_pos(vec3_add(camera->pos, vec3_scale(-1, camera->dir)));
+		translate_camera(vec3_scale(-1, camera->model.dir));
 	else if (action == CAMERA_ACTION_MOVE_RIGHT)
-		set_camera_pos(vec3_add(camera->pos, camera->right));
+		translate_camera(camera->model.right);
 	else if (action == CAMERA_ACTION_MOVE_LEFT)
-		set_camera_pos(vec3_add(camera->pos, vec3_scale(-1, camera->right)));
+		translate_camera(vec3_scale(-1, camera->model.right));
 	else if (action == CAMERA_ACTION_MOVE_UP)
-		set_camera_pos(vec3_add(camera->pos, camera->up));
+		translate_camera(camera->model.up);
 	else if (action == CAMERA_ACTION_MOVE_DOWN)
-		set_camera_pos(vec3_add(camera->pos, vec3_scale(-1, camera->up)));
+		translate_camera(vec3_scale(-1, camera->model.up));
 	refresh_viewport();
 }

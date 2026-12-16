@@ -6,16 +6,13 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/13 14:59:56 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/10/26 21:41:39 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/16 22:43:17 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "loader_object.h"
-
 #include "../parse_setting_private.h"
 
-void	bind_material_fields(\
-	t_optional_field *fields, t_material_input *material)
+void	bind_material_fields(t_optional_field *fields, t_material *material)
 {
 	bind_optional_field(fields, OPTIONAL_TEXTURE, &(material->texture_id));
 	bind_optional_field(fields, OPTIONAL_CHECKER_COLOR1, \

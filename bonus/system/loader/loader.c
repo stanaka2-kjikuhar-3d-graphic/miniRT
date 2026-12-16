@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/14 21:59:09 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/13 11:19:12 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/16 21:14:18 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,13 +26,12 @@ static const t_loader	g_loader[SCENE_INPUT_COUNT] = {\
 	[POINT_LIGHT_INPUT] = {load_light}, \
 	[SPOT_LIGHT_INPUT] = {load_light}, \
 	[DIRECTIONAL_LIGHT_INPUT] = {load_light}, \
-	[SPHERE_INPUT] = {load_sphere}, \
-	[PLANE_INPUT] = {load_plane}, \
-	[CYLINDER_INPUT] = {load_cylinder}, \
-	[CAP_DISC_INPUT] = {load_cap_disc}, \
-	[CONE_INPUT] = {load_cone}, \
-	[HYPERBOLOID_INPUT] = {load_hyperboloid}, \
-	[PARABOLOID_INPUT] = {load_paraboloid},
+	[SPHERE_INPUT] = {load_object}, \
+	[PLANE_INPUT] = {load_object}, \
+	[CYLINDER_INPUT] = {load_object}, \
+	[CONE_INPUT] = {load_object}, \
+	[HYPERBOLOID_INPUT] = {load_object}, \
+	[PARABOLOID_INPUT] = {load_object},
 };
 
 bool	loader(t_list **scene_input, t_scene_node_id parent)

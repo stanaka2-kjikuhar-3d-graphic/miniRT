@@ -6,19 +6,24 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/01 18:45:58 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/08/01 20:43:48 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/16 23:07:47 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "light.h"
 
+#include "../../light_private.h"
+
 /*
 https://wiki.ogre3d.org/Light+Attenuation+Shortcut
 */
-void	set_dist_attenuation(t_dist_attenuation *attenuation, float range)
+void	set_dist_attenuation(t_light_id id, float range)
 {
-	attenuation->range = range;
-	attenuation->constant = 1.0f;
-	attenuation->linear = 4.5f / range;
-	attenuation->quadratic = 75.0f / (range * range);
+	t_light	*light;
+
+	light = get_mutable_light(id);
+	light->model.attenuation.range = range;
+	light->model.attenuation.constant = 1.0f;
+	light->model.attenuation.linear = 4.5f / range;
+	light->model.attenuation.quadratic = 75.0f / (range * range);
 }
