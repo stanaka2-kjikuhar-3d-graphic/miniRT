@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 12:00:00 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/16 01:32:20 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/16 23:49:11 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,7 +31,7 @@ bool	build_cap_disc_primitive(t_object_id id)
 	float					radius;
 
 	primitive = &(get_mutable_object(id)->primitive);
-	property = get_property(id);
+	property = get_object_property(id);
 	frame.type = UNIT_DISC;
 	frame.basis = mat3_build_onb(get_cap_normal(property));
 	frame.origin = get_cap_coordinate(property);

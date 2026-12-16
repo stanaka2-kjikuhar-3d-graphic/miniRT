@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   set_paraboloid_aabb_info.c                         :+:      :+:    :+:   */
+/*   build_paraboloid_aabb_info.c                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/07 22:31:55 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/15 23:06:00 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/16 23:34:38 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,5 +28,4 @@ void	build_paraboloid_aabb_info(t_object_id id)
 	aabb_info->aabb = transform_aabb(&(primitive->to_world), \
 						vec3(0.0f, 0.0f, 0.5f), vec3(1.0f, 1.0f, 0.5f));
 	aabb_info->centroid = calc_aabb_centroid(&(aabb_info->aabb));
-	aabb_info->in_bvh = has_bounded_aabb(&(aabb_info->aabb));
 }

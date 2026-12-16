@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/19 20:51:44 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/16 23:02:49 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/17 05:58:16 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,6 +15,7 @@
 
 # include <stddef.h>
 # include <stdbool.h>
+# include <stdint.h>
 
 # include "color.h"
 # include "vector.h"
@@ -22,7 +23,7 @@
 
 typedef t_id	t_light_id;
 
-enum e_light_type
+enum e_light
 {
 	AMBIENT_LIGHT,
 	POINT_LIGHT,
@@ -40,12 +41,12 @@ enum e_light_attr
 
 typedef struct s_light_property
 {
-	enum e_light_type	type;
-	t_color				color;
-	float				brightness;
-	t_vec3				coordinate;
-	t_vec3				dir;
-	float				spot_angle;
+	enum e_light	type;
+	t_color			color;
+	float			brightness;
+	t_vec3			coordinate;
+	t_vec3			dir;
+	float			spot_angle;
 }	t_light_property;
 
 typedef struct s_dist_attenuation
@@ -66,7 +67,7 @@ typedef struct s_spot_angle
 
 typedef struct s_light_model
 {
-	enum e_light_type	type;
+	enum e_light		type;
 	enum e_light_attr	attr;
 	t_vec3				coordinate;
 	t_vec3				dir;
@@ -75,9 +76,20 @@ typedef struct s_light_model
 	t_spot_angle		angle;
 }	t_light_model;
 
+enum e_light_dirty_flag
+{
+	DIRTY_LIGHT_COORDINATE = (1U << 0),
+	DIRTY_LIGHT_DIR = (1U << 1),
+	DIRTY_LIGHT_RADIANCE = (1U << 2),
+	DIRTY_LIGHT_ATTENUATION = (1U << 3),
+	DIRTY_LIGHT_ANGLE = (1U << 4),
+	DIRTY_LIGHT_ALL_FLAGS = (1U << 5) - 1
+};
+
 typedef struct s_light
 {
 	t_light_id			id;
+	uint32_t			dirty_flags;
 	t_light_property	property;
 	t_light_model		model;
 }	t_light;
@@ -87,14 +99,8 @@ t_light const	*get_light_by_index(size_t i);
 size_t			get_light_count(void);
 bool			create_light(t_light_id *id);
 void			cleanup_lights(void);
-void			set_ambient_light(\
-					t_light_id id, t_light_property const *property);
-void			set_directional_light(\
-					t_light_id id, t_light_property const *property);
-void			set_point_light(\
-					t_light_id id, t_light_property const *property);
-void			set_spot_light(\
-					t_light_id id, t_light_property const *property);
+void			init_light_property(t_light_id id, \
+					enum e_light type, t_light_property const *property);
 void			build_light_model(t_light_id id);
 
 #endif

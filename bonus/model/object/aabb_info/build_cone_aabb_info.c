@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/07 22:32:02 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/16 22:52:46 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/16 23:49:11 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,12 +30,11 @@ void	build_cone_aabb_info(t_object_id id)
 	t_aabb					vertex_aabb;
 
 	aabb_info = &(get_mutable_object(id)->aabb_info);
-	property = get_property(id);
+	property = get_object_property(id);
 	disc_aabb = calc_disc_aabb(property);
 	vertex_aabb = calc_vertex_aabb(property);
 	aabb_info->aabb = union_aabb(disc_aabb, vertex_aabb);
 	aabb_info->centroid = calc_aabb_centroid(&(aabb_info->aabb));
-	aabb_info->in_bvh = has_bounded_aabb(&(aabb_info->aabb));
 }
 
 static t_aabb	calc_disc_aabb(t_object_property const *property)

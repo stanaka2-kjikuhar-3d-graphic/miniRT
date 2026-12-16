@@ -6,7 +6,7 @@
 #    By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/05/14 13:25:37 by kjikuhar          #+#    #+#              #
-#    Updated: 2026/12/16 23:19:04 by stanaka2         ###   ########.fr        #
+#    Updated: 2026/12/17 05:14:50 by stanaka2         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -194,6 +194,8 @@ SRC_DIRS	+= $(addprefix mandatory/, \
 					) \
 					$(addprefix model/, \
 						camera $(addprefix camera/, \
+							model \
+							property \
 							internal \
 						) \
 						image $(addprefix image/, \
@@ -287,6 +289,8 @@ SRC_DIRS	+= $(addprefix bonus/, \
 					) \
 					$(addprefix model/, \
 						camera $(addprefix camera/, \
+							model \
+							property \
 							internal \
 						) \
 						image $(addprefix image/, \
@@ -336,6 +340,7 @@ SRC_DIRS	+= $(addprefix bonus/, \
 							accelerator $(addprefix accelerator/, \
 								bvh \
 							) \
+							camera_coordinate_system \
 							object \
 							light \
 						) \
@@ -791,6 +796,8 @@ SRCS	+=	build_binned_bvh.c \
 			calc_bin_index.c \
 			calc_sah_cost.c \
 			add_leaf_node.c
+# system/builder/camera_coordinate_system
+SRCS	+=	build_camera_coordinate_system.c
 # system/builder/object
 SRCS	+=	build_objects.c
 # system/builder/light
@@ -858,11 +865,17 @@ SRCS	+=	calc_primitive_normal.c \
 
 # model/camera
 SRCS	+=	camera.c \
-			set_camera_property.c \
-			build_camera.c \
-			translate_camera.c \
+			camera_coordinate_system.c
+# model/camera/model
+SRCS	+=	build_camera.c
+# model/camera/property
+SRCS	+=	init_camera_property.c \
+			set_camera_coordinate.c \
+			set_camera_dir.c \
+			set_camera_fov.c \
 			change_camera_fov.c \
-			rotate_camera.c
+			rotate_camera.c \
+			translate_camera.c
 # model/camera/internal
 SRCS	+=	calc_camera_dir.c \
 			calc_camera_right.c \
@@ -873,10 +886,7 @@ SRCS	+=	light.c \
 			light2.c \
 			light_id.c
 # model/light/type
-SRCS	+=	set_ambient_light.c \
-			set_point_light.c \
-			set_directional_light.c \
-			set_spot_light.c
+SRCS	+=	init_light_property.c
 # model/light/model
 SRCS	+=	build_light_model.c \
 			build_ambient_model.c \
@@ -898,7 +908,8 @@ SRCS	+=	bvh_count.c \
 			bvh_leaves.c \
 			bvh_nodes.c \
 			flat_list_count.c \
-			flat_list.c
+			flat_list.c \
+			set_in_bvh.c
 # model/object/aabb_info
 SRCS	+=	get_aabb_info.c \
 			build_sphere_aabb_info.c \
@@ -930,8 +941,8 @@ SRCS	+=	get_primitive.c \
 # model/object/primitive/internal
 SRCS	+=	build_primitive_frame.c
 # model/object/property
-SRCS	+=	get_property.c \
-			set_property.c
+SRCS	+=	get_object_property.c \
+			init_object_property.c
 # model/object/uv_info/uv_checker
 SRCS	+=	get_uv_checker.c \
 			build_uv_checker.c
@@ -973,7 +984,7 @@ SRCS	+=	viewport.c \
 			resolve_viewport_color.c \
 			put_color_viewport.c \
 			refresh_viewport.c \
-			viewport_fov.c \
+			set_viewport_fov.c \
 			viewport_resolution.c \
 			switch_viewport_interpolation.c \
 			set_sample_count.c

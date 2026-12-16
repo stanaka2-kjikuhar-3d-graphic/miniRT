@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 07:51:16 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/16 22:44:32 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/17 03:58:57 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,17 +53,17 @@ static void	set_type_property(enum e_scene_input type, \
 	t_object_id object_id, t_object_property const *property)
 {
 	if (type == SPHERE_INPUT)
-		set_property(object_id, PROPERTY_SPHERE, property);
+		init_object_property(object_id, PROPERTY_SPHERE, property);
 	else if (type == PLANE_INPUT)
-		set_property(object_id, PROPERTY_PLANE, property);
+		init_object_property(object_id, PROPERTY_PLANE, property);
 	else if (type == CYLINDER_INPUT)
-		set_property(object_id, PROPERTY_CYLINDER, property);
+		init_object_property(object_id, PROPERTY_CYLINDER, property);
 	else if (type == CONE_INPUT)
-		set_property(object_id, PROPERTY_CONE, property);
+		init_object_property(object_id, PROPERTY_CONE, property);
 	else if (type == HYPERBOLOID_INPUT)
-		set_property(object_id, PROPERTY_HYPERBOLOID, property);
+		init_object_property(object_id, PROPERTY_HYPERBOLOID, property);
 	else if (type == PARABOLOID_INPUT)
-		set_property(object_id, PROPERTY_PARABOLOID, property);
+		init_object_property(object_id, PROPERTY_PARABOLOID, property);
 }
 
 static bool	load_part_object(enum e_scene_input type, \

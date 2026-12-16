@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 07:50:49 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/16 23:18:11 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/17 05:33:30 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,7 +24,10 @@ void	build_point_model(t_light_id id)
 	light = get_mutable_light(id);
 	light->model.type = POINT_LIGHT;
 	light->model.attr = LIGHT_HAS_POSITION | LIGHT_HAS_ATTENUATION;
-	light->model.coordinate = light->property.coordinate;
-	set_light_radiance(id);
-	set_dist_attenuation(id, LIGHT_RANGE);
+	if (light->dirty_flags & DIRTY_LIGHT_COORDINATE)
+		light->model.coordinate = light->property.coordinate;
+	if (light->dirty_flags & DIRTY_LIGHT_RADIANCE)
+		set_light_radiance(id);
+	if (light->dirty_flags & DIRTY_LIGHT_ATTENUATION)
+		set_dist_attenuation(id, LIGHT_RANGE);
 }

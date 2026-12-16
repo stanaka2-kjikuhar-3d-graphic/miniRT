@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 11:34:59 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/16 07:55:46 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/17 06:36:26 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,6 +28,7 @@ typedef t_id	t_scene_node_id;
 enum e_scene_node
 {
 	NODE_ROOT,
+	NODE_CAMERA,
 	NODE_LIGHT,
 	NODE_OBJECT,
 	NODE_PART_OBJECT,

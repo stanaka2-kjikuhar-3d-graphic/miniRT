@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 01:30:00 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/16 00:24:32 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/16 23:43:55 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,6 +30,10 @@ bool	build_objects(void)
 		build_aabb_info(object_id);
 		build_uv_checker(object_id);
 		build_uv_layout(object_id);
+		if (has_bounded_aabb(&(get_aabb_info(object_id)->aabb)))
+			set_in_bvh(object_id);
+		else
+			unset_in_bvh(object_id);
 		i++;
 	}
 	return (true);

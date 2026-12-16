@@ -27,7 +27,7 @@ bool	build_plane_primitive(t_object_id id)
 	t_primitive_frame		frame;
 
 	primitive = &(get_mutable_object(id)->primitive);
-	property = get_property(id);
+	property = get_object_property(id);
 	if (isfinite(property->plane.half_size.x) \
 		&& isfinite(property->plane.half_size.y))
 	{

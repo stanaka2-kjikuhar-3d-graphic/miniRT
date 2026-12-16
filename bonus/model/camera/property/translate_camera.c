@@ -1,34 +1,24 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   change_camera_fov.c                                :+:      :+:    :+:   */
+/*   translate_camera.c                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/09/04 20:53:37 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/16 22:29:00 by stanaka2         ###   ########.fr       */
+/*   Created: 2026/12/16 22:31:25 by stanaka2          #+#    #+#             */
+/*   Updated: 2026/12/17 04:43:07 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include <stdbool.h>
-
-#include "config.h"
 #include "camera.h"
-#include "viewport.h"
 
-#include "./camera_private.h"
+#include "../camera_private.h"
 
-bool	change_camera_fov(float degree)
+void	translate_camera(t_vec3 move)
 {
 	t_camera	*camera;
 
 	camera = get_mutable_camera();
-	if (camera->model.fov + degree <= EPSILON \
-		|| 180.0f - EPSILON <= camera->model.fov + degree)
-	{
-		return (false);
-	}
-	camera->model.fov = camera->model.fov + degree;
-	change_viewport_fov(camera->model.fov);
-	return (true);
+	camera->property.coordinate = vec3_add(camera->property.coordinate, move);
+	camera->dirty_flags |= DIRTY_CAMERA_COORDINATE;
 }

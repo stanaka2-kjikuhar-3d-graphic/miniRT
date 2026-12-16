@@ -18,7 +18,7 @@ void	build_aabb_info(t_object_id id)
 {
 	enum e_object_property	type;
 
-	type = get_property(id)->type;
+	type = get_object_property(id)->type;
 	if (type == PROPERTY_SPHERE)
 		build_sphere_aabb_info(id);
 	else if (type == PROPERTY_PLANE)

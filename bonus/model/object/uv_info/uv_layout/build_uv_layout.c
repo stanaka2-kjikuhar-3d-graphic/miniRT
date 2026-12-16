@@ -20,7 +20,7 @@ void	build_uv_layout(t_object_id id)
 {
 	enum e_object_property	type;
 
-	type = get_property(id)->type;
+	type = get_object_property(id)->type;
 	if (type == PROPERTY_SPHERE)
 		build_sphere_uv_layout(id);
 	else if (type == PROPERTY_PLANE)
@@ -41,4 +41,5 @@ void	build_uv_layout(t_object_id id)
 	else if (type == PROPERTY_HYPERBOLOID_LOWER_CAP \
 		|| type == PROPERTY_HYPERBOLOID_UPPER_CAP)
 		build_hyperboloid_cap_uv_layout(id);
+	get_mutable_object(id)->dirty_flags &= ~DIRTY_OBJECT_UV_LAYOUT;
 }

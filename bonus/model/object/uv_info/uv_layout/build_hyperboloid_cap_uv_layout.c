@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 22:06:29 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/16 01:15:06 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/16 23:49:11 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,7 @@ void	build_hyperboloid_cap_uv_layout(t_object_id id)
 	float					cap_ratio;
 
 	layout = &(get_mutable_object(id)->uv_info.layout);
-	property = get_property(id);
+	property = get_object_property(id);
 	len = 2.0f * (property->hyperboloid.cap_radius \
 			+ property->hyperboloid.half_height);
 	layout->aspect \

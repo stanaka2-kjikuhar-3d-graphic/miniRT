@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 00:36:38 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/16 01:14:53 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/16 23:49:11 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,7 +29,7 @@ void	build_cone_uv_layout(t_object_id id)
 	float					cap_ratio;
 
 	layout = &(get_mutable_object(id)->uv_info.layout);
-	property = get_property(id);
+	property = get_object_property(id);
 	generatrix = sqrtf(property->cone.radius * property->cone.radius \
 		+ property->cone.height * property->cone.height);
 	len = (2.0f * property->cone.radius) + generatrix;

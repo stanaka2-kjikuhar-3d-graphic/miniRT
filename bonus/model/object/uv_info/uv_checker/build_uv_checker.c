@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/02 03:10:00 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/15 21:50:57 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/16 23:49:11 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,7 @@ void	build_uv_checker(t_object_id id)
 	t_ivec2			count;
 
 	checker = &(get_mutable_object(id)->uv_info.checker);
-	count = get_property(id)->checker_count;
+	count = get_object_property(id)->checker_count;
 	checker->count = count;
 	checker->size = (t_vec2){\
 		.u = (float)(1.0f / (double)count.u), \

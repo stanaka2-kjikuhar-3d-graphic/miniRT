@@ -1,21 +1,25 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   get_property.c                                     :+:      :+:    :+:   */
+/*   translate_light.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/12 13:29:33 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/12 14:07:24 by stanaka2         ###   ########.fr       */
+/*   Created: 2026/12/17 05:20:06 by stanaka2          #+#    #+#             */
+/*   Updated: 2026/12/17 05:38:47 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "object.h"
+#include "light.h"
+#include "vector.h"
 
-t_object_property const	*get_property(t_object_id id)
+#include "../light_private.h"
+
+void	translate_light(t_light_id id, t_vec3 move)
 {
-	t_object const	*object;
+	t_light	*light;
 
-	object = get_object(id);
-	return (&(object->property));
+	light = get_mutable_light(id);
+	light->property.coordinate = vec3_add(light->property.coordinate, move);
+	light->dirty_flags |= DIRTY_LIGHT_COORDINATE;
 }

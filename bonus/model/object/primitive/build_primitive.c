@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/14 00:39:44 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/16 00:36:02 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/17 06:15:30 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,5 +40,6 @@ bool	build_primitive(t_object_id id)
 		return (build_hyperboloid_primitive(object->id));
 	else if (object->property.type == PROPERTY_PARABOLOID)
 		return (build_paraboloid_primitive(object->id));
+	object->dirty_flags &= ~DIRTY_OBJECT_PRIMITIVE;
 	return (false);
 }

@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 07:54:07 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/16 00:35:25 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/16 23:49:11 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,7 @@ bool	build_sphere_primitive(t_object_id id)
 	t_primitive_frame		frame;
 
 	primitive = &(get_mutable_object(id)->primitive);
-	property = get_property(id);
+	property = get_object_property(id);
 	frame.type = UNIT_SPHERE;
 	frame.basis = mat3_build_onb(vec3(0.0f, 0.0f, 1.0f));
 	frame.origin = property->coordinate;

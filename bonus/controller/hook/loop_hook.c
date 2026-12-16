@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/19 20:28:56 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/10/26 22:19:08 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/17 04:49:03 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,6 +21,8 @@
 #include "renderer.h"
 #include "window.h"
 
+#include "camera.h"
+
 static bool	frame_per_second(void);
 
 #ifndef DEBUG
@@ -28,6 +30,7 @@ static bool	frame_per_second(void);
 int	loop_hook(void *param)
 {
 	(void)param;
+	build_camera();
 	if (frame_per_second())
 	{
 		if (!renderer())

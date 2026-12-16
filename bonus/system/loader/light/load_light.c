@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 20:30:00 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/16 23:20:05 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/17 03:59:28 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,11 +41,11 @@ static void	set_light(\
 	enum e_scene_input type, t_light_id light_id, t_light_input const *input)
 {
 	if (type == AMBIENT_LIGHT_INPUT)
-		set_ambient_light(light_id, &input->property);
+		init_light_property(light_id, AMBIENT_LIGHT, &(input->property));
 	else if (type == POINT_LIGHT_INPUT)
-		set_point_light(light_id, &input->property);
+		init_light_property(light_id, POINT_LIGHT, &(input->property));
 	else if (type == SPOT_LIGHT_INPUT)
-		set_spot_light(light_id, &input->property);
+		init_light_property(light_id, SPOT_LIGHT, &(input->property));
 	else if (type == DIRECTIONAL_LIGHT_INPUT)
-		set_directional_light(light_id, &input->property);
+		init_light_property(light_id, DIRECTIONAL_LIGHT, &(input->property));
 }

@@ -30,7 +30,7 @@ bool	load_cap_disc(enum e_object_property type, \
 	set_scene_node_type(scene_node_id, NODE_PART_OBJECT);
 	if (!set_scene_node_relation(parent_node_id, scene_node_id))
 		return (false);
-	set_property(object_id, type, get_property(parent_object_id));
+	init_object_property(object_id, type, get_object_property(parent_object_id));
 	set_object_material_id(\
 		object_id, get_object(parent_object_id)->material_id);
 	return (true);

@@ -33,7 +33,7 @@ bool	build_paraboloid_primitive(t_object_id id)
 	float					radius;
 
 	primitive = &(get_mutable_object(id)->primitive);
-	property = get_property(id);
+	property = get_object_property(id);
 	frame.type = UNIT_PARABOLOID;
 	frame.basis = mat3_build_onb(property->dir);
 	frame.origin = property->coordinate;

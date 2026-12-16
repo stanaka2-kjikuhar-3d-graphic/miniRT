@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/07 22:31:57 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/15 23:16:28 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/16 23:49:11 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,7 +28,7 @@ void	build_hyperboloid_aabb_info(t_object_id id)
 	t_vec3					bottom;
 
 	aabb_info = &(get_mutable_object(id)->aabb_info);
-	property = get_property(id);
+	property = get_object_property(id);
 	disc_extent = vec3(\
 		property->hyperboloid.cap_radius \
 			* sqrtf(1.0f - property->dir.x * property->dir.x), \
@@ -44,5 +44,4 @@ void	build_hyperboloid_aabb_info(t_object_id id)
 	aabb_info->aabb = union_aabb(calc_aabb_from_extent(top, disc_extent), \
 						calc_aabb_from_extent(bottom, disc_extent));
 	aabb_info->centroid = calc_aabb_centroid(&(aabb_info->aabb));
-	aabb_info->in_bvh = has_bounded_aabb(&(aabb_info->aabb));
 }

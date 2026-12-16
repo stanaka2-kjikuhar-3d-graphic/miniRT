@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/12 00:05:37 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/16 20:25:05 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/17 06:16:57 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,6 +15,7 @@
 
 # include <stddef.h>
 # include <stdbool.h>
+# include <stdint.h>
 
 # include "vector.h"
 # include "range.h"
@@ -41,16 +42,26 @@ enum e_object_property
 	PROPERTY_PARABOLOID
 };
 
+enum e_object_dirty_flag
+{
+	DIRTY_OBJECT_PRIMITIVE = (1U << 0),
+	DIRTY_OBJECT_UV_LAYOUT = (1U << 1),
+	DIRTY_OBJECT_UV_PATTERN = (1U << 2),
+	DIRTY_OBJECT_AABB = (1U << 3),
+	DIRTY_OBJECT_ALL_FLAGS = (1U << 4) - 1
+};
+
 typedef struct s_object_property
 {
 	enum e_object_property	type;
+	uint32_t				dirty_flags;
 	t_vec3					coordinate;
 	union
 	{
 		t_vec3	normal;
 		t_vec3	dir;
 	};
-	float					roll;
+	float					yaw;
 	float					scale;
 	t_ivec2					checker_count;
 	union
@@ -118,11 +129,13 @@ typedef struct s_uv_info
 typedef struct s_object
 {
 	t_object_id			id;
+	uint32_t			dirty_flags;
 	t_material_id		material_id;
-	t_primitive			primitive;
 	t_object_property	property;
+	t_primitive			primitive;
 	t_uv_info			uv_info;
 	t_aabb_info			aabb_info;
+	bool				in_bvh;
 }	t_object;
 
 void					cleanup_object(void);
@@ -133,8 +146,8 @@ size_t					get_object_count(void);
 t_primitive const		*get_primitive(t_object_id id);
 bool					build_primitive(t_object_id id);
 bool					build_cap_primitive(t_object_id id);
-t_object_property const	*get_property(t_object_id id);
-void					set_property(\
+t_object_property const	*get_object_property(t_object_id id);
+void					init_object_property(\
 							t_object_id id, enum e_object_property type, \
 							t_object_property const *property);
 t_material const		*get_object_material(t_object_id id);
@@ -165,5 +178,7 @@ void					build_hyperboloid_aabb_info(t_object_id id);
 void					build_paraboloid_aabb_info(t_object_id id);
 void					build_plane_aabb_info(t_object_id id);
 void					build_sphere_aabb_info(t_object_id id);
+void					set_in_bvh(t_object_id id);
+void					unset_in_bvh(t_object_id id);
 
 #endif

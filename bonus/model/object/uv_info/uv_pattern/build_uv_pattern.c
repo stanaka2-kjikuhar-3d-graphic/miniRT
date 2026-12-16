@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 21:25:55 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/15 21:27:25 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/17 06:18:17 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,6 +16,7 @@
 
 void	build_uv_pattern(t_object_id id)
 {
-	if (get_property(id)->type == PROPERTY_PLANE)
+	if (get_object_property(id)->type == PROPERTY_PLANE)
 		build_plane_uv_pattern(id);
+	get_mutable_object(id)->dirty_flags &= ~DIRTY_OBJECT_UV_PATTERN;
 }

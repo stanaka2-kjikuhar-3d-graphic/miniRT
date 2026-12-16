@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   set_plane_aabb_info.c                              :+:      :+:    :+:   */
+/*   build_plane_aabb_info.c                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/07 22:31:52 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/15 23:06:05 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/16 23:49:11 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,7 +29,7 @@ void	build_plane_aabb_info(t_object_id id)
 	t_vec3					extent;
 
 	aabb_info = &(get_mutable_object(id)->aabb_info);
-	property = get_property(id);
+	property = get_object_property(id);
 	half_size = property->plane.half_size;
 	basis = mat3_build_onb(property->normal);
 	extent = vec3(\
@@ -42,5 +42,4 @@ void	build_plane_aabb_info(t_object_id id)
 	);
 	aabb_info->aabb = calc_aabb_from_extent(property->coordinate, extent);
 	aabb_info->centroid = calc_aabb_centroid(&(aabb_info->aabb));
-	aabb_info->in_bvh = has_bounded_aabb(&(aabb_info->aabb));
 }

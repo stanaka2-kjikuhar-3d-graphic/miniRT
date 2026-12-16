@@ -34,7 +34,7 @@ bool	build_hyperboloid_primitive(t_object_id id)
 	float					z_scale;
 
 	primitive = &(get_mutable_object(id)->primitive);
-	property = get_property(id);
+	property = get_object_property(id);
 	frame.type = UNIT_HYPERBOLOID;
 	frame.basis = mat3_build_onb(property->dir);
 	frame.origin = property->coordinate;

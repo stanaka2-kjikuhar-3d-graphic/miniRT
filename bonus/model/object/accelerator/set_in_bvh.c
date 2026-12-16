@@ -1,25 +1,27 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   set_directional_light.c                            :+:      :+:    :+:   */
+/*   set_in_bvh.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/10/12 13:14:32 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/10/18 09:37:59 by stanaka2         ###   ########.fr       */
+/*   Created: 2026/12/16 23:36:00 by stanaka2          #+#    #+#             */
+/*   Updated: 2026/12/16 23:38:21 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "light.h"
-#include "vector.h"
+#include <stdbool.h>
 
-#include "../light_private.h"
+#include "object.h"
 
-void	set_directional_light(t_light_id id, t_light_property const *property)
+#include "../object_private.h"
+
+void	set_in_bvh(t_object_id id)
 {
-	t_light	*light;
+	get_mutable_object(id)->in_bvh = true;
+}
 
-	light = get_mutable_light(id);
-	light->property = *property;
-	light->property.type = DIRECTIONAL_LIGHT;
+void	unset_in_bvh(t_object_id id)
+{
+	get_mutable_object(id)->in_bvh = false;
 }

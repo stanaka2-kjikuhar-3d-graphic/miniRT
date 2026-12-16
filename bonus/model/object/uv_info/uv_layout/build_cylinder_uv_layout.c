@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 00:36:31 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/16 01:15:03 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/16 23:49:11 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,7 +28,7 @@ void	build_cylinder_uv_layout(t_object_id id)
 	float					cap_ratio;
 
 	layout = &(get_mutable_object(id)->uv_info.layout);
-	property = get_property(id);
+	property = get_object_property(id);
 	len = 2.0f * (property->cylinder.radius + property->cylinder.half_height);
 	layout->aspect = (float)(2.0f * M_PI * property->cylinder.radius) / len;
 	cap_ratio = property->cylinder.radius / len;
