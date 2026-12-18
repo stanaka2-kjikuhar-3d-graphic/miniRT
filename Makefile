@@ -6,7 +6,7 @@
 #    By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/05/14 13:25:37 by kjikuhar          #+#    #+#              #
-#    Updated: 2026/12/19 05:31:04 by kjikuhar         ###   ########.fr        #
+#    Updated: 2026/12/19 05:44:52 by kjikuhar         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -293,6 +293,7 @@ SRC_DIRS	+= $(addprefix bonus/, \
 						$(addprefix action/, \
 							camera \
 							window \
+							debug \
 						) \
 						$(addprefix event/, \
 							camera \
@@ -782,6 +783,8 @@ SRCS	+=	camera_move_action.c \
 SRCS	+=	sub_window_action.c \
 			sub_window_create_action.c \
 			sub_window_destroy_action.c
+# controller/action/debug
+SRCS	+=	debug_move_action.c
 # controller/event/camera
 SRCS	+=	camera_fov_event.c \
 			camera_pitch_event.c \
