@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/12 17:21:21 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/10/26 22:12:51 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/19 06:11:55 by kjikuhar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,6 +15,7 @@
 
 #include "object.h"
 #include "dynamic_array.h"
+#include "flat_list.h"
 
 static t_dynamic_array	g_flat_list = (t_dynamic_array){\
 										.type_size = sizeof(t_object_id) \
@@ -34,7 +35,10 @@ void	register_flat_list(size_t i, t_object_id id)
 
 bool	add_flat_list(t_object_id id)
 {
-	return (add_dynamic_array(&g_flat_list, &id));
+	if (!add_dynamic_array(&g_flat_list, &id))
+		return (false);
+	set_flat_list_count(get_flat_list_count() + 1);
+	return (true);
 }
 
 t_object const	*get_flat_list_node(size_t i)
