@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/29 05:38:03 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/18 16:23:22 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/18 17:01:22 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,8 +20,10 @@
 
 bool	setup_mlx_window(void)
 {
-	if (!create_window_buffer(MAIN_WINDOW_BUFFER, WINDOW_WIDTH, WINDOW_HEIGHT) \
-		|| !create_window(MAIN_WINDOW, WINDOW_WIDTH, WINDOW_HEIGHT, WINDOW_TITLE))
+	if (!create_window_buffer(\
+			MAIN_WINDOW_BUFFER, WINDOW_WIDTH, WINDOW_HEIGHT) \
+		|| !create_window(\
+			MAIN_WINDOW, WINDOW_WIDTH, WINDOW_HEIGHT, WINDOW_TITLE))
 	{
 		return (false);
 	}
@@ -31,10 +33,10 @@ bool	setup_mlx_window(void)
 
 bool	setup_mlx_sub_window(void)
 {
-	if (!create_window_buffer(SUB_WINDOW_BUFFER, \
-			SUB_WINDOW_WIDTH, SUB_WINDOW_HEIGHT) \
-		|| !create_window(SUB_WINDOW, SUB_WINDOW_WIDTH, \
-				SUB_WINDOW_HEIGHT, SUB_WINDOW_TITLE))
+	if (!create_window_buffer(\
+			SUB_WINDOW_BUFFER, SUB_WINDOW_WIDTH, SUB_WINDOW_HEIGHT) \
+		|| !create_window(\
+			SUB_WINDOW, SUB_WINDOW_WIDTH, SUB_WINDOW_HEIGHT, SUB_WINDOW_TITLE))
 	{
 		return (false);
 	}
