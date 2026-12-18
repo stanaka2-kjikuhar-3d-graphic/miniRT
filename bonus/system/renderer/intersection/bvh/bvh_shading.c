@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/16 22:20:00 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/17 06:20:00 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/19 06:27:16 by kjikuhar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -85,8 +85,8 @@ static bool	shadow_traverse_leaves(t_ray const *ray, t_range range, \
 				if (range.min < t && t < range.max)
 					return (true);
 			}
-			++start;
 		}
+		++start;
 	}
 	return (false);
 }
