@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/18 06:23:09 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/19 05:42:25 by kjikuhar         ###   ########.fr       */
+/*   Updated: 2026/12/19 06:36:41 by kjikuhar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,8 +40,11 @@ void	camera_rotate_action(enum e_camera_action action, float delta);
 void	create_camera_coordinate_event(t_vec3 coordinate);
 void	create_camera_translate_event(t_vec3 delta);
 void	create_camera_fov_event(float fov);
+void	create_camera_fov_shift_event(float delta);
 void	create_camera_pitch_event(float pitch);
+void	create_camera_pitch_shift_event(float delta);
 void	create_camera_yaw_event(float yaw);
+void	create_camera_yaw_shift_event(float delta);
 void	create_camera_dir_event(t_vec3 dir);
 
 void	create_object_coordinate_event(t_scene_node_id id, t_vec3 coordinate);
