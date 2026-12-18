@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/12 00:05:19 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/19 03:50:12 by kjikuhar         ###   ########.fr       */
+/*   Updated: 2026/12/19 03:58:09 by kjikuhar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,14 +55,14 @@ t_camera const	*get_camera(void);
 void			init_camera_property(t_camera_property const *property);
 void			build_camera(void);
 void			set_camera_coordinate(t_vec3 coordinate);
-void			set_camera_dir(t_vec3 dir);
 void			shift_camera_coordinate(t_vec3 move);
 void			set_camera_fov(float fov);
 void			shift_camera_fov(float degree);
 void			set_camera_pitch(float pitch);
-void			set_camera_yaw(float yaw);
 void			shift_camera_pitch(float degree);
+void			set_camera_yaw(float yaw);
 void			shift_camera_yaw(float degree);
+void			set_camera_dir(t_vec3 dir);
 void			set_camera_dirty_flags(uint32_t flags);
 void			set_camera_build_task(void);
 bool			pop_camera_build_task(void);
