@@ -21,7 +21,7 @@
 
 #include "./parser_private.h"
 
-bool	parser(char const *filename, t_list **scene_input)
+bool	parse_scene(char const *filename, t_list **scene_input)
 {
 	int		fd;
 	t_list	*line_list;

@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 20:30:00 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/17 03:59:28 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/18 10:27:28 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,7 @@
 #include "scene_graph.h"
 #include "loader.h"
 
-static void	set_light(\
+static bool	set_light(\
 	enum e_scene_input type, t_light_id light_id, t_light_input const *input);
 
 bool	load_light(\
@@ -37,15 +37,22 @@ bool	load_light(\
 	return (true);
 }
 
-static void	set_light(\
+static bool	set_light(\
 	enum e_scene_input type, t_light_id light_id, t_light_input const *input)
 {
 	if (type == AMBIENT_LIGHT_INPUT)
-		init_light_property(light_id, AMBIENT_LIGHT, &(input->property));
+	{
+		return (init_light_property(\
+					light_id, AMBIENT_LIGHT, &(input->property)));
+	}
 	else if (type == POINT_LIGHT_INPUT)
-		init_light_property(light_id, POINT_LIGHT, &(input->property));
+		return (init_light_property(light_id, POINT_LIGHT, &(input->property)));
 	else if (type == SPOT_LIGHT_INPUT)
-		init_light_property(light_id, SPOT_LIGHT, &(input->property));
+		return (init_light_property(light_id, SPOT_LIGHT, &(input->property)));
 	else if (type == DIRECTIONAL_LIGHT_INPUT)
-		init_light_property(light_id, DIRECTIONAL_LIGHT, &(input->property));
+	{
+		return (init_light_property(\
+					light_id, DIRECTIONAL_LIGHT, &(input->property)));
+	}
+	return (false);
 }

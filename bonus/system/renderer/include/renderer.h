@@ -15,6 +15,6 @@
 
 # include <stdbool.h>
 
-bool	renderer(void);
+bool	render_scene(void);
 
 #endif

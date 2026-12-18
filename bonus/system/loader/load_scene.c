@@ -34,7 +34,7 @@ static const t_loader	g_loader[SCENE_INPUT_COUNT] = {\
 	[PARABOLOID_INPUT] = {load_object},
 };
 
-bool	loader(t_list **scene_input, t_scene_node_id parent)
+bool	load_scene(t_list **scene_input, t_scene_node_id parent)
 {
 	t_scene_input	*input;
 

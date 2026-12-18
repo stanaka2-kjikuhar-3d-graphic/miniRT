@@ -31,7 +31,7 @@ static bool	multi_threads_rendering(void);
 static void	*rendering(void *arg);
 static bool	get_pixel(size_t i, t_ivec2 *pixel);
 
-bool	renderer(void)
+bool	render_scene(void)
 {
 	if (get_viewport()->sample_count < MAX_SAMPLE_COUNT)
 	{
@@ -39,7 +39,7 @@ bool	renderer(void)
 			return (false);
 		set_sample_count(get_buffering_mode());
 		resolve_viewport_to_window_buffer(MAIN_WINDOW_BUFFER);
-		mlx_put_image_to_window(get_mlx_ptr(), get_win_ptr(), \
+		mlx_put_image_to_window(get_mlx_ptr(), get_win_ptr(MAIN_WINDOW), \
 					get_window_buffer_ptr(MAIN_WINDOW_BUFFER), 0, 0);
 		increment_resolution_level();
 	}

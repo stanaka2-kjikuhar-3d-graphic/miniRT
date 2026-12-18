@@ -69,6 +69,6 @@ typedef struct s_scene_input
 	};
 }	t_scene_input;
 
-bool	loader(t_list **scene_input, t_scene_node_id parent_node_id);
+bool	load_scene(t_list **scene_input, t_scene_node_id parent_node_id);
 
 #endif

@@ -23,6 +23,7 @@ bool	load_camera(\
 	if (!create_scene_node(&scene_node_id))
 		return (false);
 	set_scene_node_type(scene_node_id, NODE_CAMERA);
+	set_scene_node_camera(scene_node_id);
 	if (!set_scene_node_relation(parent_node_id, scene_node_id))
 		return (false);
 	init_camera_property(&(scene_input->camera.property));
