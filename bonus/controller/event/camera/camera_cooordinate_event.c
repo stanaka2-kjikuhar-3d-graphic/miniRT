@@ -1,0 +1,26 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   camera_cooordinate_event.c                         :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/18 06:24:20 by stanaka2          #+#    #+#             */
+/*   Updated: 2026/12/18 14:38:59 by stanaka2         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "event.h"
+#include "dispatcher.h"
+#include "scene_graph.h"
+
+void	create_camera_coordinate_event(t_vec3 coordinate)
+{
+	t_event	event;
+
+	event.type = EVENT_CAMERA;
+	event.property = EVENT_PROPERTY_COORDINATE;
+	event.scene_node_id = get_scene_node_camera();
+	event.value.vector = coordinate;
+	dispatch_event(&event);
+}

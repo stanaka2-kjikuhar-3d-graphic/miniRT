@@ -1,33 +1,26 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   hook_private.h                                     :+:      :+:    :+:   */
+/*   camera_dir_event.c                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/10/04 16:46:53 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/10/04 22:43:36 by stanaka2         ###   ########.fr       */
+/*   Created: 2026/12/18 14:37:38 by stanaka2          #+#    #+#             */
+/*   Updated: 2026/12/18 14:53:13 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#ifndef HOOK_PRIVATE_H
-# define HOOK_PRIVATE_H
+#include "event.h"
+#include "dispatcher.h"
+#include "scene_graph.h"
 
-# include <stdbool.h>
-
-enum e_camera_action
+void	create_camera_dir_event(t_vec3 dir)
 {
-	CAMERA_ACTION_MOVE_FORWARD,
-	CAMERA_ACTION_MOVE_BACK,
-	CAMERA_ACTION_MOVE_RIGHT,
-	CAMERA_ACTION_MOVE_LEFT,
-	CAMERA_ACTION_MOVE_UP,
-	CAMERA_ACTION_MOVE_DOWN
-};
+	t_event	event;
 
-typedef struct s_key
-{
-	bool	shift;
-}	t_key;
-
-#endif
+	event.type = EVENT_CAMERA;
+	event.property = EVENT_PROPERTY_DIR;
+	event.scene_node_id = get_scene_node_camera();
+	event.value.vector = dir;
+	dispatch_event(&event);
+}

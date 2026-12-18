@@ -14,14 +14,19 @@
 
 #include "render_mode.h"
 #include "viewport.h"
+#include "controller.h"
 
 static void	switch_render_mode(void);
 static void	switch_phong_mode(void);
 
 int	key_release_hook(int keycode, void *param)
 {
-	(void)param;
-	if (keycode == XK_m)
+	t_window_ctx	*ctx;
+
+	ctx = param;
+	if (keycode == XK_Shift_L || keycode == XK_Shift_R)
+		ctx->shift = false;
+	else if (keycode == XK_m)
 		switch_render_mode();
 	else if (keycode == XK_b)
 		switch_phong_mode();
