@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/18 06:23:09 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/19 07:03:37 by kjikuhar         ###   ########.fr       */
+/*   Updated: 2026/12/19 07:03:47 by kjikuhar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,6 +54,7 @@ void	create_object_yaw_event(t_scene_node_id id, float yaw);
 void	create_object_yaw_shift_event(t_scene_node_id id, float delta);
 void	create_light_coordinate_event(t_scene_node_id id, t_vec3 coordinate);
 void	create_light_translate_event(t_scene_node_id id, t_vec3 delta);
+void	create_light_dir_event(t_scene_node_id id, t_vec3 dir);
 
 void	debug_move_action(int keycode);
 

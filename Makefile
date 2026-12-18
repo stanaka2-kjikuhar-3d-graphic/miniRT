@@ -6,7 +6,7 @@
 #    By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/05/14 13:25:37 by kjikuhar          #+#    #+#              #
-#    Updated: 2026/12/19 06:37:24 by kjikuhar         ###   ########.fr        #
+#    Updated: 2026/12/19 07:03:47 by kjikuhar         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -796,7 +796,8 @@ SRCS	+=	object_coordinate_event.c \
 			object_dir_event.c \
 			object_yaw_event.c
 # controller/event/light
-SRCS	+=	light_coordinate_event.c
+SRCS	+=	light_coordinate_event.c \
+			light_dir_event.c
 
 # parser
 SRCS	+=	parse_scene.c
