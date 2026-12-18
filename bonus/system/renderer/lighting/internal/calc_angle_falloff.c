@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   calc_angle_falloff.c                              :+:      :+:    :+:   */
+/*   calc_angle_falloff.c                               :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 23:00:00 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/13 23:00:00 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/19 07:05:40 by kjikuhar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,7 @@ float	calc_angle_falloff(t_light const *light, t_vec3 light_dir)
 	float	dot;
 	float	angle_ratio;
 
-	dot = vec3_dot(light->model.dir, light_dir);
+	dot = -vec3_dot(light->model.dir, light_dir);
 	if (dot <= light->model.angle.cos_half_outer)
 		return (0.0f);
 	if (dot > light->model.angle.cos_half_inner)
