@@ -6,7 +6,7 @@
 #    By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/05/14 13:25:37 by kjikuhar          #+#    #+#              #
-#    Updated: 2026/12/18 14:19:57 by stanaka2         ###   ########.fr        #
+#    Updated: 2026/12/18 19:55:35 by stanaka2         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -286,9 +286,13 @@ else
 SRC_DIRS	:= bonus
 SRC_DIRS	+= $(addprefix bonus/, \
 					$(addprefix controller/, \
-						hook \
+						hook $(addprefix hook/, \
+							main \
+							sub \
+						) \
 						$(addprefix action/, \
 							camera \
+							window \
 						) \
 						$(addprefix event/, \
 							camera \
@@ -723,8 +727,7 @@ SRCS	:=	main.c
 SRCS	+=	mlx_ptr.c \
 			window.c \
 			cleanup_mlx.c \
-			setup_mlx_window.c \
-			setup_mlx_hooks.c
+			setup_mlx_window.c
 
 # model/image
 SRCS	+=	cleanup_image.c
@@ -748,14 +751,27 @@ SRCS	+=	create_texture_image.c \
 			texture.c
 
 # controller/hook
-SRCS	+=	expose_hook.c \
-			key_press_hook.c \
-			key_release_hook.c \
-			button_hooks.c
+SRCS	+=	loop_hook.c \
+			setup_mlx_hooks.c
+# controller/hook/main
+SRCS	+=	main_expose_hook.c \
+			main_key_press_hook.c \
+			main_key_release_hook.c \
+			main_button_hooks.c
+# controller/hook/sub
+SRCS	+=	sub_expose_hook.c \
+			sub_key_press_hook.c \
+			sub_key_release_hook.c \
+			sub_button_hooks.c \
+			sub_client_message_hook.c
 # controller/action/camera
 SRCS	+=	camera_move_action.c \
 			camera_zoom_action.c \
 			camera_ratate_action.c
+# controller/action/window
+SRCS	+=	sub_window_action.c \
+			sub_window_create_action.c \
+			sub_window_destroy_action.c
 # controller/event/camera
 SRCS	+=	camera_fov_event.c \
 			camera_pitch_event.c \
@@ -818,8 +834,6 @@ SRCS	+=	parse_vec3.c \
 			parse_ratio.c \
 			parse_shininess.c \
 			parse_texture.c
-# system
-SRCS	+=	loop_hook.c
 # system/builder
 SRCS	+=	build_scene.c \
 			rebuild_scene.c

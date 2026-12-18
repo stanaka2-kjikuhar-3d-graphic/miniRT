@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/22 16:31:08 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/18 16:09:20 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/18 19:47:57 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,20 +20,33 @@
 #include "system.h"
 #include "controller.h"
 
-void	setup_mlx_hooks(t_window_ctx *ctx)
+void	setup_mlx_main_hooks(t_window_ctx *ctx)
 {
-	mlx_loop_hook(get_mlx_ptr(), loop_hook, NULL);
-	mlx_expose_hook(get_win_ptr(MAIN_WINDOW), expose_hook, NULL);
+	mlx_loop_hook(get_mlx_ptr(), loop_hook, ctx);
+	mlx_expose_hook(get_win_ptr(MAIN_WINDOW), main_expose_hook, NULL);
 	mlx_hook(get_win_ptr(MAIN_WINDOW), ClientMessage, NoEventMask, \
 								mlx_loop_end, get_mlx_ptr());
 	mlx_hook(get_win_ptr(MAIN_WINDOW), KeyPress, KeyPressMask, \
-								key_press_hook, ctx);
+								main_key_press_hook, ctx);
 	mlx_hook(get_win_ptr(MAIN_WINDOW), KeyRelease, KeyReleaseMask, \
-								key_release_hook, ctx);
+								main_key_release_hook, ctx);
 	mlx_hook(get_win_ptr(MAIN_WINDOW), ButtonPress, ButtonPressMask, \
-								button_press_hook, ctx);
-	mlx_hook(get_win_ptr(MAIN_WINDOW), ButtonRelease, ButtonReleaseMask, \
-								button_release_hook, ctx);
+								main_button_press_hook, ctx);
 	mlx_hook(get_win_ptr(MAIN_WINDOW), MotionNotify, Button1MotionMask, \
-								button1_motion_hook, ctx);
+								main_button1_motion_hook, ctx);
+}
+
+void	setup_mlx_sub_hooks(t_window_ctx *ctx)
+{
+	mlx_expose_hook(get_win_ptr(SUB_WINDOW), sub_expose_hook, NULL);
+	mlx_hook(get_win_ptr(SUB_WINDOW), ClientMessage, NoEventMask, \
+								sub_client_message_hook, ctx);
+	mlx_hook(get_win_ptr(SUB_WINDOW), KeyPress, KeyPressMask, \
+								sub_key_press_hook, ctx);
+	mlx_hook(get_win_ptr(SUB_WINDOW), KeyRelease, KeyReleaseMask, \
+								sub_key_release_hook, ctx);
+	mlx_hook(get_win_ptr(SUB_WINDOW), ButtonPress, ButtonPressMask, \
+								sub_button_press_hook, ctx);
+	mlx_hook(get_win_ptr(SUB_WINDOW), MotionNotify, Button1MotionMask, \
+								sub_button1_motion_hook, ctx);
 }

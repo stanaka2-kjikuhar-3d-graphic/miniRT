@@ -18,22 +18,22 @@
 void	camera_move_action(enum e_camera_action action)
 {
 	t_camera const	*camera;
-	t_vec3			move;
+	t_vec3			delta;
 
 	camera = get_camera();
-	move = vec3(0, 0, 0);
+	delta = vec3(0, 0, 0);
 	if (action == CAMERA_ACTION_MOVE_FORWARD)
-		move = camera->model.dir;
+		delta = camera->model.dir;
 	else if (action == CAMERA_ACTION_MOVE_BACK)
-		move = vec3_scale(-1, camera->model.dir);
+		delta = vec3_scale(-1, camera->model.dir);
 	else if (action == CAMERA_ACTION_MOVE_RIGHT)
-		move = camera->model.right;
+		delta = camera->model.right;
 	else if (action == CAMERA_ACTION_MOVE_LEFT)
-		move = vec3_scale(-1, camera->model.right);
+		delta = vec3_scale(-1, camera->model.right);
 	else if (action == CAMERA_ACTION_MOVE_UP)
-		move = camera->model.up;
+		delta = camera->model.up;
 	else if (action == CAMERA_ACTION_MOVE_DOWN)
-		move = vec3_scale(-1, camera->model.up);
-	create_camera_coordinate_event(vec3_add(camera->property.coordinate, move));
+		delta = vec3_scale(-1, camera->model.up);
+	create_camera_translate_event(delta);
 	refresh_viewport();
 }

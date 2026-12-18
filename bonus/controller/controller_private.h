@@ -6,14 +6,17 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/18 06:23:09 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/18 14:52:00 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/18 19:38:00 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef CONTROLLER_PRIVATE_H
 # define CONTROLLER_PRIVATE_H
 
+# include <stdbool.h>
+
 # include "vector.h"
+# include "controller.h"
 
 enum e_camera_action
 {
@@ -34,8 +37,13 @@ void	camera_zoom_action(enum e_camera_action action);
 void	camera_rotate_action(enum e_camera_action action, float delta);
 
 void	create_camera_coordinate_event(t_vec3 coordinate);
+void	create_camera_translate_event(t_vec3 delta);
 void	create_camera_fov_event(float fov);
 void	create_camera_pitch_event(float pitch);
 void	create_camera_yaw_event(float yaw);
+
+bool	sub_window_action(t_window_ctx *ctx);
+bool	sub_window_create_action(t_window_ctx *ctx);
+void	sub_window_destroy_action(t_window_ctx *ctx);
 
 #endif
