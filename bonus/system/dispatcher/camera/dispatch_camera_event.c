@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/17 20:57:53 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/18 23:31:56 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/19 01:26:15 by kjikuhar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,6 +29,8 @@ void	dispatch_camera_event(t_event const *event)
 		rotate_camera_pitch(event->value.floating_point);
 	else if (property == EVENT_PROPERTY_YAW)
 		rotate_camera_yaw(event->value.floating_point);
+	else if (property == EVENT_PROPERTY_DIR)
+		set_camera_dir(event->value.vector);
 }
 
 static void	dispatch_coordinate_event(t_event const *event)
