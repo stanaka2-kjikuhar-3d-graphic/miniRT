@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/19 20:51:44 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/18 10:25:30 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/19 03:16:39 by kjikuhar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -108,7 +108,7 @@ void			set_light_coordinate(t_light_id id, t_vec3 coordinate);
 void			set_light_dir(t_light_id id, t_vec3 dir);
 void			set_light_brightness(t_light_id id, float brightness);
 void			set_light_color(t_light_id id, t_color color);
-void			translate_light(t_light_id id, t_vec3 move);
+void			shift_light_coordinate(t_light_id id, t_vec3 move);
 void			set_light_dirty_flags(t_light_id id, uint32_t flags);
 bool			add_light_build_task(t_light_id id);
 bool			pop_light_build_task(t_light_id *id);

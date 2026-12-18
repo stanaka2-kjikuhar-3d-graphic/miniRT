@@ -1,25 +1,30 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   translate_light.c                                  :+:      :+:    :+:   */
+/*   shift_camera_fov.c                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/17 05:20:06 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/17 05:38:47 by stanaka2         ###   ########.fr       */
+/*   Created: 2026/09/04 20:53:37 by stanaka2          #+#    #+#             */
+/*   Updated: 2026/12/19 03:14:01 by kjikuhar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "light.h"
-#include "vector.h"
+#include "config.h"
+#include "camera.h"
 
-#include "../light_private.h"
+#include "../camera_private.h"
 
-void	translate_light(t_light_id id, t_vec3 move)
+void	shift_camera_fov(float degree)
 {
-	t_light	*light;
+	t_camera	*camera;
 
-	light = get_mutable_light(id);
-	light->property.coordinate = vec3_add(light->property.coordinate, move);
-	set_light_dirty_flags(id, DIRTY_LIGHT_COORDINATE);
+	camera = get_mutable_camera();
+	if (camera->property.fov + degree <= EPSILON \
+		|| 180.0f - EPSILON <= camera->property.fov + degree)
+	{
+		return ;
+	}
+	camera->property.fov = camera->property.fov + degree;
+	set_camera_dirty_flags(DIRTY_CAMERA_FOV);
 }

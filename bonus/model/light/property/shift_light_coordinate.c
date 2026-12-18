@@ -1,24 +1,25 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   translate_camera.c                                 :+:      :+:    :+:   */
+/*   shift_light_coordinate.c                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/16 22:31:25 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/17 04:43:07 by stanaka2         ###   ########.fr       */
+/*   Created: 2026/12/17 05:20:06 by stanaka2          #+#    #+#             */
+/*   Updated: 2026/12/19 03:17:26 by kjikuhar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "camera.h"
+#include "light.h"
+#include "vector.h"
 
-#include "../camera_private.h"
+#include "../light_private.h"
 
-void	translate_camera(t_vec3 move)
+void	shift_light_coordinate(t_light_id id, t_vec3 move)
 {
-	t_camera	*camera;
+	t_light	*light;
 
-	camera = get_mutable_camera();
-	camera->property.coordinate = vec3_add(camera->property.coordinate, move);
-	set_camera_dirty_flags(DIRTY_CAMERA_COORDINATE);
+	light = get_mutable_light(id);
+	light->property.coordinate = vec3_add(light->property.coordinate, move);
+	set_light_dirty_flags(id, DIRTY_LIGHT_COORDINATE);
 }

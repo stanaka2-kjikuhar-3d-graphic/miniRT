@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/12 00:05:37 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/19 01:48:51 by kjikuhar         ###   ########.fr       */
+/*   Updated: 2026/12/19 03:18:09 by kjikuhar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -155,8 +155,8 @@ void					set_object_coordinate(\
 void					set_object_dir(t_object_id id, t_vec3 dir);
 void					set_object_scale(t_object_id id, float scale);
 void					set_object_yaw(t_object_id id, float yaw);
-void					rotate_object_yaw(t_object_id id, float degree);
-void					translate_object(t_object_id id, t_vec3 move);
+void					shift_object_yaw(t_object_id id, float degree);
+void					shift_object_coordinate(t_object_id id, t_vec3 move);
 t_material const		*get_object_material(t_object_id id);
 bool					set_object_material(\
 							t_object_id id, t_material const *material);

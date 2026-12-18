@@ -1,30 +1,30 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   change_camera_fov.c                                :+:      :+:    :+:   */
+/*   shift_camera_pitch.c                               :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/09/04 20:53:37 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/17 22:36:31 by stanaka2         ###   ########.fr       */
+/*   Created: 2026/06/21 15:46:55 by stanaka2          #+#    #+#             */
+/*   Updated: 2026/12/19 03:15:02 by kjikuhar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "config.h"
 #include "camera.h"
 
 #include "../camera_private.h"
 
-void	change_camera_fov(float degree)
+void	shift_camera_pitch(float degree)
 {
 	t_camera	*camera;
 
 	camera = get_mutable_camera();
-	if (camera->property.fov + degree <= EPSILON \
-		|| 180.0f - EPSILON <= camera->property.fov + degree)
-	{
-		return ;
-	}
-	camera->property.fov = camera->property.fov + degree;
-	set_camera_dirty_flags(DIRTY_CAMERA_FOV);
+	camera->property.pitch += degree;
+	if (camera->property.pitch <= -90.0f)
+		camera->property.pitch = -90.0f;
+	else if (camera->property.pitch >= 90.0f)
+		camera->property.pitch = 90.0f;
+	camera->property.dir \
+		= calc_camera_dir(camera->property.pitch, camera->property.yaw);
+	set_camera_dirty_flags(DIRTY_CAMERA_DIR);
 }

@@ -6,7 +6,7 @@
 #    By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/05/14 13:25:37 by kjikuhar          #+#    #+#              #
-#    Updated: 2026/12/18 20:39:58 by stanaka2         ###   ########.fr        #
+#    Updated: 2026/12/19 03:22:14 by kjikuhar         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -555,8 +555,9 @@ SRCS	+=	camera.c \
 			set_camera_pos.c \
 			set_camera_dir.c \
 			set_camera_fov.c \
-			change_camera_fov.c \
-			rotate_camera.c
+			shift_camera_fov.c \
+			shift_camera_pitch.c \
+			shift_camera_yaw.c
 # model/camera/internal
 SRCS	+=	calc_camera_dir.c \
 			calc_camera_right.c \
@@ -940,9 +941,10 @@ SRCS	+=	init_camera_property.c \
 			set_camera_coordinate.c \
 			set_camera_dir.c \
 			set_camera_fov.c \
-			change_camera_fov.c \
-			rotate_camera.c \
-			translate_camera.c
+			shift_camera_coordinate.c \
+			shift_camera_fov.c \
+			shift_camera_pitch.c \
+			shift_camera_yaw.c
 # model/camera/internal
 SRCS	+=	calc_camera_dir.c \
 			calc_camera_right.c \
@@ -960,7 +962,7 @@ SRCS	+=	init_light_property.c \
 			set_light_dir.c \
 			set_light_brightness.c \
 			set_light_color.c \
-			translate_light.c
+			shift_light_coordinate.c
 # model/light/model
 SRCS	+=	build_light_model.c \
 			build_ambient_model.c \

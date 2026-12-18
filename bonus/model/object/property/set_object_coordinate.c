@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/17 06:12:17 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/17 06:13:22 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/19 03:19:04 by kjikuhar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,7 +24,7 @@ void	set_object_coordinate(t_object_id id, t_vec3 coordinate)
 	set_object_dirty_flags(id, DIRTY_OBJECT_PRIMITIVE | DIRTY_OBJECT_AABB);
 }
 
-void	translate_object(t_object_id id, t_vec3 move)
+void	shift_object_coordinate(t_object_id id, t_vec3 move)
 {
 	t_object	*object;
 

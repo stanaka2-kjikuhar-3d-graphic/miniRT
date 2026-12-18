@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/17 06:12:17 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/19 01:47:55 by kjikuhar         ###   ########.fr       */
+/*   Updated: 2026/12/19 03:19:53 by kjikuhar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,7 @@ void	set_object_yaw(t_object_id id, float yaw)
 	set_object_dirty_flags(id, DIRTY_OBJECT_PRIMITIVE | DIRTY_OBJECT_UV_LAYOUT);
 }
 
-void	rotate_object_yaw(t_object_id id, float degree)
+void	shift_object_yaw(t_object_id id, float degree)
 {
 	t_object	*object;
 

@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/17 20:58:00 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/19 01:49:32 by kjikuhar         ###   ########.fr       */
+/*   Updated: 2026/12/19 03:21:27 by kjikuhar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,7 +36,7 @@ static void	dispatch_coordinate_event(\
 	if (event->method == EVENT_ASSIGN)
 		set_object_coordinate(object_id, event->value.vector);
 	else if (event->method == EVENT_TRANSFORM)
-		translate_object(object_id, event->value.vector);
+		shift_object_coordinate(object_id, event->value.vector);
 }
 
 static void	dispatch_yaw_event(t_object_id object_id, t_event const *event)
@@ -44,5 +44,5 @@ static void	dispatch_yaw_event(t_object_id object_id, t_event const *event)
 	if (event->method == EVENT_ASSIGN)
 		set_object_yaw(object_id, event->value.floating_point);
 	else if (event->method == EVENT_TRANSFORM)
-		rotate_object_yaw(object_id, event->value.floating_point);
+		shift_object_yaw(object_id, event->value.floating_point);
 }
