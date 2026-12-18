@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/24 02:56:58 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/15 00:58:51 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/18 23:34:12 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,7 @@
 #include "./lighting_private.h"
 #include "../renderer_private.h"
 
-static t_color	calc_direct_lighting(\
+static t_color	calc_phong_lighting(\
 	t_ray const *ray, t_hit const *hit, t_light const *light);
 static void		calc_light_direction(t_light const *light, t_hit const *hit,
 					t_vec3 *light_dir, float *light_dist);
@@ -40,13 +40,13 @@ t_color	phong_lighting(t_ray const *ray, t_hit const *hit)
 	while (i < light_count)
 	{
 		color = add_color(color, \
-					calc_direct_lighting(ray, hit, get_light_by_index(i)));
+					calc_phong_lighting(ray, hit, get_light_by_index(i)));
 		++i;
 	}
 	return (color);
 }
 
-static t_color	calc_direct_lighting(\
+static t_color	calc_phong_lighting(\
 	t_ray const *ray, t_hit const *hit, t_light const *light)
 {
 	t_vec3	light_dir;
@@ -82,8 +82,8 @@ static void	calc_light_direction(t_light const *light, t_hit const *hit,
 	}
 	else
 	{
-		*light_dir = vec3_scale(-1.0f, light->model.dir);
 		*light_dist = INFINITY;
+		*light_dir = vec3_scale(-1.0f, light->model.dir);
 	}
 }
 

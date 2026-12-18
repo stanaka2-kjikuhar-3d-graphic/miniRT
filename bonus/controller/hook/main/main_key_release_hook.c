@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/19 20:31:05 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/18 19:38:08 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/18 23:46:20 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,7 @@
 #include "window.h"
 #include "controller.h"
 
-#include "../controller_private.h"
+#include "../../controller_private.h"
 
 static void	switch_render_mode(void);
 static void	switch_phong_mode(void);

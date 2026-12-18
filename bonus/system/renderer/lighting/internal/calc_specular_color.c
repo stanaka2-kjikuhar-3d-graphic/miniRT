@@ -21,6 +21,8 @@
 #include "../lighting_private.h"
 #include "../../renderer_private.h"
 
+static float	calc_specular_dot(\
+					t_ray const *ray, t_hit const *hit, t_vec3 to_light);
 static float	calc_phong_specular_dot(t_ray const *ray, \
 					t_hit const *hit, t_vec3 to_light);
 static float	calc_blinn_phong_specular_dot(t_ray const *ray, \
@@ -38,7 +40,7 @@ t_color	calc_specular_color(t_ray const *ray, t_hit const *hit,
 	return (specular);
 }
 
-float	calc_specular_dot(t_ray const *ray, t_hit const *hit, t_vec3 to_light)
+static float	calc_specular_dot(t_ray const *ray, t_hit const *hit, t_vec3 to_light)
 {
 	if (get_phong_mode() == PHONG_MODE_BLINN_PHONG)
 		return (calc_blinn_phong_specular_dot(ray, hit, to_light));
