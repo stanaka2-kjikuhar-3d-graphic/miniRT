@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 07:51:16 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/18 10:54:07 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/19 06:19:02 by kjikuhar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,7 +47,7 @@ bool	load_object(\
 	}
 	if (!set_object_material(object_id, &(scene_input->object.material)))
 		return (false);
-	if (!load_part_object(scene_input->type, object_id, parent_node_id))
+	if (!load_part_object(scene_input->type, object_id, scene_node_id))
 		return (false);
 	return (true);
 }
