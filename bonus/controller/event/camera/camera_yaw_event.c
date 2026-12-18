@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/18 14:37:30 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/18 14:39:10 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/19 01:34:26 by kjikuhar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,12 +16,13 @@
 
 void	create_camera_yaw_event(float delta)
 {
-	t_event	event;
+	t_event const	event = {
+		.type = EVENT_CAMERA,
+		.property = EVENT_PROPERTY_YAW,
+		.method = EVENT_TRANSFORM,
+		.scene_node_id = get_scene_node_camera(),
+		.value.floating_point = delta,
+	};
 
-	event.type = EVENT_CAMERA;
-	event.property = EVENT_PROPERTY_YAW;
-	event.method = EVENT_TRANSFORM;
-	event.scene_node_id = get_scene_node_camera();
-	event.value.floating_point = delta;
 	dispatch_event(&event);
 }

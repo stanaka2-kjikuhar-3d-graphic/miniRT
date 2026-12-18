@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/18 14:37:33 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/18 14:39:06 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/19 01:33:47 by kjikuhar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,12 +16,13 @@
 
 void	create_camera_pitch_event(float delta)
 {
-	t_event	event;
+	t_event const	event = {
+		.type = EVENT_CAMERA,
+		.property = EVENT_PROPERTY_PITCH,
+		.method = EVENT_TRANSFORM,
+		.scene_node_id = get_scene_node_camera(),
+		.value.floating_point = delta,
+	};
 
-	event.type = EVENT_CAMERA;
-	event.property = EVENT_PROPERTY_PITCH;
-	event.method = EVENT_TRANSFORM;
-	event.scene_node_id = get_scene_node_camera();
-	event.value.floating_point = delta;
 	dispatch_event(&event);
 }
