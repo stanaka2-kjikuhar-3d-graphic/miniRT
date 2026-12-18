@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/17 20:58:00 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/19 03:21:27 by kjikuhar         ###   ########.fr       */
+/*   Updated: 2026/12/19 03:53:05 by kjikuhar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,7 +24,7 @@ void	dispatch_object_event(t_object_id object_id, t_event const *event)
 	property = event->property;
 	if (property == EVENT_PROPERTY_COORDINATE)
 		dispatch_coordinate_event(object_id, event);
-	else if (property == EVENT_PROPERTY_DIR)
+	else if (property == EVENT_PROPERTY_DIR && event->method == EVENT_ASSIGN)
 		set_object_dir(object_id, event->value.vector);
 	else if (property == EVENT_PROPERTY_YAW)
 		dispatch_yaw_event(object_id, event);

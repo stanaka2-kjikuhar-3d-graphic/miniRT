@@ -6,7 +6,7 @@
 #    By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/05/14 13:25:37 by kjikuhar          #+#    #+#              #
-#    Updated: 2026/12/19 03:22:14 by kjikuhar         ###   ########.fr        #
+#    Updated: 2026/12/19 03:54:20 by kjikuhar         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -555,6 +555,8 @@ SRCS	+=	camera.c \
 			set_camera_pos.c \
 			set_camera_dir.c \
 			set_camera_fov.c \
+			set_camera_pitch.c \
+			set_camera_yaw.c \
 			shift_camera_fov.c \
 			shift_camera_pitch.c \
 			shift_camera_yaw.c
@@ -941,6 +943,8 @@ SRCS	+=	init_camera_property.c \
 			set_camera_coordinate.c \
 			set_camera_dir.c \
 			set_camera_fov.c \
+			set_camera_pitch.c \
+			set_camera_yaw.c \
 			shift_camera_coordinate.c \
 			shift_camera_fov.c \
 			shift_camera_pitch.c \
