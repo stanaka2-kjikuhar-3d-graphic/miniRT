@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/07 22:32:00 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/16 23:49:11 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/18 11:50:53 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,6 +15,7 @@
 #include "object.h"
 #include "aabb.h"
 #include "vector.h"
+#include "camera_space.h"
 
 #include "../object_private.h"
 #include "./object_aabb_info_private.h"
@@ -37,9 +38,9 @@ void	build_cylinder_aabb_info(t_object_id id)
 		property->cylinder.radius \
 			* sqrtf(1.0f - property->dir.z * property->dir.z) \
 	);
-	top = vec3_add(property->coordinate, \
+	top = vec3_add(to_camera_space(property->coordinate), \
 			vec3_scale(property->cylinder.half_height, property->dir));
-	bottom = vec3_sub(property->coordinate, \
+	bottom = vec3_sub(to_camera_space(property->coordinate), \
 			vec3_scale(property->cylinder.half_height, property->dir));
 	aabb_info->aabb = union_aabb(calc_aabb_from_extent(top, disc_extent), \
 							calc_aabb_from_extent(bottom, disc_extent));

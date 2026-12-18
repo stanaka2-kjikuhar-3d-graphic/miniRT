@@ -21,4 +21,5 @@ void	cleanup_object(void)
 	cleanup_bvh_nodes();
 	cleanup_bvh_leaves();
 	cleanup_flat_list();
+	cleanup_object_build_task();
 }

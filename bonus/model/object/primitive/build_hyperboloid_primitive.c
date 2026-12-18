@@ -16,6 +16,8 @@
 #include "vector.h"
 #include "primitive.h"
 #include "object.h"
+#include "camera.h"
+#include "camera_space.h"
 
 #include "../object_private.h"
 #include "./object_primitive_private.h"
@@ -37,7 +39,7 @@ bool	build_hyperboloid_primitive(t_object_id id)
 	property = get_object_property(id);
 	frame.type = UNIT_HYPERBOLOID;
 	frame.basis = mat3_build_onb(property->dir);
-	frame.origin = property->coordinate;
+	frame.origin = to_camera_space(property->coordinate);
 	radius_diff = property->hyperboloid.cap_radius \
 					* property->hyperboloid.cap_radius \
 				- property->hyperboloid.center_radius \

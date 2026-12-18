@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/07 22:31:52 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/16 23:49:11 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/18 11:51:02 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,6 +16,7 @@
 #include "aabb.h"
 #include "matrix.h"
 #include "vector.h"
+#include "camera_space.h"
 
 #include "../object_private.h"
 #include "./object_aabb_info_private.h"
@@ -40,6 +41,7 @@ void	build_plane_aabb_info(t_object_id id)
 		mul_extent(half_size.u, fabsf(basis.row[Z_AXIS].u)) \
 			+ mul_extent(half_size.v, fabsf(basis.row[Z_AXIS].v)) \
 	);
-	aabb_info->aabb = calc_aabb_from_extent(property->coordinate, extent);
+	aabb_info->aabb = calc_aabb_from_extent(\
+						to_camera_space(property->coordinate), extent);
 	aabb_info->centroid = calc_aabb_centroid(&(aabb_info->aabb));
 }

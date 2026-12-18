@@ -17,6 +17,8 @@
 #include "primitive.h"
 #include "object.h"
 #include "range.h"
+#include "camera.h"
+#include "camera_space.h"
 
 #include "../object_private.h"
 #include "./object_primitive_private.h"
@@ -36,7 +38,7 @@ bool	build_paraboloid_primitive(t_object_id id)
 	property = get_object_property(id);
 	frame.type = UNIT_PARABOLOID;
 	frame.basis = mat3_build_onb(property->dir);
-	frame.origin = property->coordinate;
+	frame.origin = to_camera_space(property->coordinate);
 	radius = sqrtf(property->paraboloid.quadratic_coefficient \
 		* property->paraboloid.height);
 	frame.scale = vec3(radius, radius, property->paraboloid.height);

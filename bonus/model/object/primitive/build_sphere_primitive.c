@@ -16,6 +16,8 @@
 #include "primitive.h"
 #include "object.h"
 #include "range.h"
+#include "camera.h"
+#include "camera_space.h"
 
 #include "../object_private.h"
 #include "./object_primitive_private.h"
@@ -30,7 +32,7 @@ bool	build_sphere_primitive(t_object_id id)
 	property = get_object_property(id);
 	frame.type = UNIT_SPHERE;
 	frame.basis = mat3_build_onb(vec3(0.0f, 0.0f, 1.0f));
-	frame.origin = property->coordinate;
+	frame.origin = to_camera_space(property->coordinate);
 	frame.scale = vec3(property->sphere.radius, \
 		property->sphere.radius, property->sphere.radius);
 	frame.z_range = (t_range){.min = -1.0f, .max = 1.0f};

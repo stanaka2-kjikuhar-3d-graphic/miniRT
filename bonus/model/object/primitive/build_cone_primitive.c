@@ -16,6 +16,8 @@
 #include "primitive.h"
 #include "object.h"
 #include "range.h"
+#include "camera.h"
+#include "camera_space.h"
 
 #include "../object_private.h"
 #include "./object_primitive_private.h"
@@ -37,8 +39,8 @@ bool	build_cone_primitive(t_object_id id)
 	frame.basis.row[X_AXIS].w *= -1;
 	frame.basis.row[Y_AXIS].w *= -1;
 	frame.basis.row[Z_AXIS].w *= -1;
-	frame.origin = vec3_add(property->coordinate, \
-		vec3_scale(property->cone.height, property->dir));
+	frame.origin = to_camera_space(vec3_add(property->coordinate, \
+		vec3_scale(property->cone.height, property->dir)));
 	frame.scale = vec3(\
 		property->cone.radius, property->cone.radius, property->cone.height);
 	frame.z_range = (t_range){.min = 0.0f, .max = 1.0f};

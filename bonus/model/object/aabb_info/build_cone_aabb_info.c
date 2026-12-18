@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/07 22:32:02 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/16 23:49:11 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/18 11:48:45 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,6 +15,7 @@
 #include "object.h"
 #include "aabb.h"
 #include "vector.h"
+#include "camera_space.h"
 
 #include "../object_private.h"
 #include "./object_aabb_info_private.h"
@@ -49,14 +50,15 @@ static t_aabb	calc_disc_aabb(t_object_property const *property)
 		property->cone.radius \
 			* sqrtf(1.0f - property->dir.z * property->dir.z) \
 	);
-	return (calc_aabb_from_extent(property->coordinate, disc_extent));
+	return (calc_aabb_from_extent(\
+				to_camera_space(property->coordinate), disc_extent));
 }
 
 static t_aabb	calc_vertex_aabb(t_object_property const *property)
 {
 	t_vec3	vertex;
 
-	vertex = vec3_add(property->coordinate, \
+	vertex = vec3_add(to_camera_space(property->coordinate), \
 					vec3_scale(property->cone.height, property->dir));
 	return (calc_aabb_from_extent(vertex, vec3(0.0f, 0.0f, 0.0f)));
 }

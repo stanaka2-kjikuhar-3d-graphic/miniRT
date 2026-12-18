@@ -28,6 +28,8 @@ bool	allocate_flat_list(size_t count)
 void	register_flat_list(size_t i, t_object_id id)
 {
 	*(t_object_id *)access_dynamic_array(&g_flat_list, i) = id;
+	if (g_flat_list.used <= i)
+		g_flat_list.used = i + 1;
 }
 
 bool	add_flat_list(t_object_id id)

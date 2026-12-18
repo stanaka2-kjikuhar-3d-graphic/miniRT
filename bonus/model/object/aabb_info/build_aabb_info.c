@@ -39,4 +39,5 @@ void	build_aabb_info(t_object_id id)
 		build_hyperboloid_aabb_info(id);
 	else
 		build_paraboloid_aabb_info(id);
+	get_mutable_object(id)->dirty_flags &= ~DIRTY_OBJECT_AABB;
 }

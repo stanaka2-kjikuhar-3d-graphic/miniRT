@@ -16,6 +16,8 @@
 #include "vector.h"
 #include "primitive.h"
 #include "object.h"
+#include "camera.h"
+#include "camera_space.h"
 
 #include "../object_private.h"
 #include "./object_primitive_private.h"
@@ -42,7 +44,7 @@ bool	build_plane_primitive(t_object_id id)
 		frame.half_size = property->plane.half_size;
 	}
 	frame.basis = mat3_build_onb(property->normal);
-	frame.origin = property->coordinate;
+	frame.origin = to_camera_space(property->coordinate);
 	if (!build_primitive_frame(&frame, primitive))
 		return (false);
 	return (true);

@@ -15,6 +15,8 @@
 #include "vector.h"
 #include "primitive.h"
 #include "object.h"
+#include "camera.h"
+#include "camera_space.h"
 
 #include "../object_private.h"
 #include "./object_primitive_private.h"
@@ -34,7 +36,7 @@ bool	build_cap_disc_primitive(t_object_id id)
 	property = get_object_property(id);
 	frame.type = UNIT_DISC;
 	frame.basis = mat3_build_onb(get_cap_normal(property));
-	frame.origin = get_cap_coordinate(property);
+	frame.origin = to_camera_space(get_cap_coordinate(property));
 	radius = get_cap_radius(property);
 	frame.scale = vec3(radius, radius, 1.0f);
 	if (!build_primitive_frame(&frame, primitive))
