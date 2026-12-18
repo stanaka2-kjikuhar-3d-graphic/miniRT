@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/17 15:20:16 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/10/18 08:42:07 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/18 20:43:40 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,5 +15,6 @@
 void	cleanup_image(void)
 {
 	cleanup_window_buffers();
+	cleanup_assets();
 	cleanup_textures();
 }

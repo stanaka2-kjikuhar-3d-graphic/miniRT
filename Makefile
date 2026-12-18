@@ -6,7 +6,7 @@
 #    By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/05/14 13:25:37 by kjikuhar          #+#    #+#              #
-#    Updated: 2026/12/18 19:55:35 by stanaka2         ###   ########.fr        #
+#    Updated: 2026/12/18 20:39:58 by stanaka2         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -309,6 +309,7 @@ SRC_DIRS	+= $(addprefix bonus/, \
 						) \
 						image $(addprefix image/, \
 							internal \
+							asset \
 							window_buffer \
 							texture \
 						) \
@@ -433,6 +434,7 @@ SRCS	+=	mlx_ptr.c \
 SRCS	+=	cleanup_image.c
 # model/image/internal
 SRCS	+=	calc_image_uv_pixel.c \
+			create_image_from_xpm.c \
 			get_image_pixel_addr.c \
 			get_image_pixel.c \
 			get_image_uv_pixel.c
@@ -733,6 +735,7 @@ SRCS	+=	mlx_ptr.c \
 SRCS	+=	cleanup_image.c
 # model/image/internal
 SRCS	+=	calc_image_uv_pixel.c \
+			create_image_from_xpm.c \
 			get_image_pixel_addr.c \
 			get_image_pixel.c \
 			get_image_uv_pixel.c
@@ -749,6 +752,8 @@ SRCS	+=	create_texture_image.c \
 			get_texture_uv_pixel.c \
 			texture_id.c \
 			texture.c
+# model/image/asset
+SRCS	+=	asset.c
 
 # controller/hook
 SRCS	+=	loop_hook.c \
