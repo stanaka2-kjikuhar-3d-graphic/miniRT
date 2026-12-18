@@ -6,7 +6,7 @@
 #    By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/05/14 13:25:37 by kjikuhar          #+#    #+#              #
-#    Updated: 2026/12/19 05:44:52 by kjikuhar         ###   ########.fr        #
+#    Updated: 2026/12/19 06:37:24 by kjikuhar         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -792,7 +792,9 @@ SRCS	+=	camera_fov_event.c \
 			camera_cooordinate_event.c \
 			camera_dir_event.c
 # controller/event/object
-SRCS	+=	object_coordinate_event.c
+SRCS	+=	object_coordinate_event.c \
+			object_dir_event.c \
+			object_yaw_event.c
 # controller/event/light
 SRCS	+=	light_coordinate_event.c
 
