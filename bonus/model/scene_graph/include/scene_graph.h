@@ -63,6 +63,8 @@ bool				set_scene_node_relation(\
 						t_scene_node_id parent, t_scene_node_id child);
 size_t				get_children_nodes_count(t_scene_node_id id);
 t_scene_node_id		get_child_node(t_scene_node_id id, size_t i);
+void				set_scene_node_camera(t_scene_node_id id);
+t_scene_node_id		get_scene_node_camera(void);
 void				cleanup_scene_graph(void);
 
 #endif
