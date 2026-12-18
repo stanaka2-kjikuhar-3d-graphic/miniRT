@@ -29,15 +29,18 @@
 #include "viewport.h"
 #include "camera.h"
 #include "image.h"
+#include "hook.h"
 
 static bool	is_valid_argument(int argc, char const *argv[]);
 static void	cleanup(void);
 
 int	main(int argc, char const *argv[])
 {
-	t_list	*scene_input;
+	t_list			*scene_input;
+	t_window_ctx	ctx;
 
 	scene_input = NULL;
+	ctx = (t_window_ctx){0};
 	if (!is_valid_argument(argc, argv))
 	{
 		print_log_program(LOG_ERROR, argv[0]);
@@ -46,18 +49,18 @@ int	main(int argc, char const *argv[])
 	init_color_lut();
 	if (!create_mlx_connection())
 		return (EXIT_FAILURE);
-	if (!parser(argv[1], &scene_input) \
+	if (!parse_scene(argv[1], &scene_input) \
 		|| !init_scene_graph() \
-		|| !loader(&scene_input, get_root_scene_node()) \
+		|| !load_scene(&scene_input, get_root_scene_node()) \
 		|| !init_viewport() \
-		|| !builder() \
+		|| !build_scene() \
 		|| !setup_mlx_window())
 	{
 		ft_lstclear(&scene_input, free);
 		cleanup();
 		return (EXIT_FAILURE);
 	}
-	setup_mlx_hooks();
+	setup_mlx_hooks(&ctx);
 	mlx_loop(get_mlx_ptr());
 	cleanup();
 	return (EXIT_SUCCESS);
