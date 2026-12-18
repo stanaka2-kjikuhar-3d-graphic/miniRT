@@ -6,7 +6,7 @@
 #    By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/05/14 13:25:37 by kjikuhar          #+#    #+#              #
-#    Updated: 2026/12/19 03:54:20 by kjikuhar         ###   ########.fr        #
+#    Updated: 2026/12/19 05:21:53 by kjikuhar         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -296,6 +296,7 @@ SRC_DIRS	+= $(addprefix bonus/, \
 						) \
 						$(addprefix event/, \
 							camera \
+							object \
 						) \
 					) \
 					logger $(addprefix logger/, \
@@ -786,6 +787,8 @@ SRCS	+=	camera_fov_event.c \
 			camera_yaw_event.c \
 			camera_cooordinate_event.c \
 			camera_dir_event.c
+# controller/event/object
+SRCS	+=	object_coordinate_event.c
 
 # parser
 SRCS	+=	parse_scene.c
