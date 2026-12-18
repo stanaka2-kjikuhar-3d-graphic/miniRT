@@ -14,6 +14,6 @@
 # define WINDOW_PRIVATE_H
 
 void	cleanup_mlx_connection(void);
-void	cleanup_window(void);
+void	cleanup_windows(void);
 
 #endif
