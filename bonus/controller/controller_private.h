@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/18 06:23:09 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/18 19:38:00 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/19 01:27:54 by kjikuhar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,6 +41,7 @@ void	create_camera_translate_event(t_vec3 delta);
 void	create_camera_fov_event(float fov);
 void	create_camera_pitch_event(float pitch);
 void	create_camera_yaw_event(float yaw);
+void	create_camera_dir_event(t_vec3 dir);
 
 bool	sub_window_action(t_window_ctx *ctx);
 bool	sub_window_create_action(t_window_ctx *ctx);
