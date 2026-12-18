@@ -10,3 +10,15 @@
 /*                                                                            */
 /* ************************************************************************** */
 
+#include "light.h"
+
+#include "../light_private.h"
+
+void	set_light_coordinate(t_light_id id, t_vec3 coordinate)
+{
+	t_light	*light;
+
+	light = get_mutable_light(id);
+	light->property.coordinate = coordinate;
+	set_light_dirty_flags(id, DIRTY_LIGHT_COORDINATE);
+}

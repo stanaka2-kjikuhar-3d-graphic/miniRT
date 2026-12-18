@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/12 00:05:37 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/17 06:16:57 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/18 10:22:21 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -147,9 +147,15 @@ t_primitive const		*get_primitive(t_object_id id);
 bool					build_primitive(t_object_id id);
 bool					build_cap_primitive(t_object_id id);
 t_object_property const	*get_object_property(t_object_id id);
-void					init_object_property(\
+bool					init_object_property(\
 							t_object_id id, enum e_object_property type, \
 							t_object_property const *property);
+void					set_object_coordinate(\
+							t_object_id id, t_vec3 coordinate);
+void					set_object_dir(t_object_id id, t_vec3 dir);
+void					set_object_scale(t_object_id id, float scale);
+void					set_object_yaw(t_object_id id, float yaw);
+void					translate_object(t_object_id id, t_vec3 move);
 t_material const		*get_object_material(t_object_id id);
 bool					set_object_material(\
 							t_object_id id, t_material const *material);
@@ -168,6 +174,7 @@ void					build_cone_cap_uv_layout(t_object_id cap_id);
 void					build_hyperboloid_cap_uv_layout(t_object_id cap_id);
 t_uv_checker const		*get_uv_checker(t_object_id id);
 void					build_uv_checker(t_object_id id);
+void					build_uv_pattern(t_object_id id);
 void					build_plane_uv_pattern(t_object_id id);
 t_aabb_info const		*get_aabb_info(t_object_id id);
 void					build_aabb_info(t_object_id id);
@@ -180,5 +187,26 @@ void					build_plane_aabb_info(t_object_id id);
 void					build_sphere_aabb_info(t_object_id id);
 void					set_in_bvh(t_object_id id);
 void					unset_in_bvh(t_object_id id);
+void					set_sphere_radius(t_object_id id, float radius);
+void					set_plane_half_size(t_object_id id, t_vec2 half_size);
+void					set_plane_pattern_size(\
+							t_object_id id, float pattern_size);
+void					set_cylinder_radius(t_object_id id, float radius);
+void					set_cylinder_half_height(\
+							t_object_id id, float half_height);
+void					set_cone_radius(t_object_id id, float radius);
+void					set_cone_height(t_object_id id, float height);
+void					set_hyperboloid_center_radius(t_object_id id, \
+								float center_radius);
+void					set_hyperboloid_cap_radius(t_object_id id, \
+								float cap_radius);
+void					set_hyperboloid_half_height(t_object_id id, \
+								float half_height);
+void					set_paraboloid_quadratic_coefficient(t_object_id id, \
+								float coefficient);
+void					set_paraboloid_height(t_object_id id, float height);
+void					set_object_dirty_flags(t_object_id id, uint32_t flags);
+bool					add_object_build_task(t_object_id id);
+bool					pop_object_build_task(t_object_id *id);
 
 #endif

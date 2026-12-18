@@ -39,4 +39,6 @@ bool	create_light(t_light_id *id)
 void	cleanup_lights(void)
 {
 	cleanup_dynamic_array(get_mutable_light_array());
+	cleanup_light_ids();
+	cleanup_light_build_task();
 }

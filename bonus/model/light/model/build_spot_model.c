@@ -17,6 +17,8 @@
 #include "config.h"
 #include "light.h"
 #include "color.h"
+#include "camera.h"
+#include "camera_space.h"
 
 #include "./light_model_private.h"
 #include "../light_private.h"
@@ -31,7 +33,7 @@ void	build_spot_model(t_light_id id)
 	light->model.attr = LIGHT_HAS_POSITION | LIGHT_HAS_DIRECTION \
 					| LIGHT_HAS_ATTENUATION | LIGHT_HAS_SPOT_ANGLE;
 	if (light->dirty_flags & DIRTY_LIGHT_COORDINATE)
-		light->model.coordinate = light->property.coordinate;
+		light->model.coordinate = to_camera_space(light->property.coordinate);
 	if (light->dirty_flags & DIRTY_LIGHT_DIR)
 		light->model.dir = light->property.dir;
 	if (light->dirty_flags & DIRTY_LIGHT_ANGLE)

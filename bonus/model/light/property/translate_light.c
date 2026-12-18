@@ -21,5 +21,5 @@ void	translate_light(t_light_id id, t_vec3 move)
 
 	light = get_mutable_light(id);
 	light->property.coordinate = vec3_add(light->property.coordinate, move);
-	light->dirty_flags |= DIRTY_LIGHT_COORDINATE;
+	set_light_dirty_flags(id, DIRTY_LIGHT_COORDINATE);
 }

@@ -20,5 +20,5 @@ void	translate_camera(t_vec3 move)
 
 	camera = get_mutable_camera();
 	camera->property.coordinate = vec3_add(camera->property.coordinate, move);
-	camera->dirty_flags |= DIRTY_CAMERA_COORDINATE;
+	set_camera_dirty_flags(DIRTY_CAMERA_COORDINATE);
 }

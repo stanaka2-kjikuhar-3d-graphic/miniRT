@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 21:49:05 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/17 05:27:29 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/18 10:28:08 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,5 +27,5 @@ void	init_camera_property(t_camera_property const *property)
 	camera->property.pitch = asinf(camera->property.dir.z) * (float)RAD_TO_DEG;
 	camera->property.yaw = atan2f(camera->property.dir.x, \
 								camera->property.dir.y) * (float)RAD_TO_DEG;
-	camera->dirty_flags = DIRTY_CAMERA_ALL_FLAGS;
+	set_camera_dirty_flags(DIRTY_CAMERA_ALL_FLAGS);
 }

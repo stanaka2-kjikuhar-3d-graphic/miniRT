@@ -10,22 +10,18 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include <stdbool.h>
-
 #include "config.h"
 #include "camera.h"
-#include "viewport.h"
 
 #include "../camera_private.h"
 
-bool	set_camera_fov(float fov)
+void	set_camera_fov(float fov)
 {
 	t_camera	*camera;
 
 	if (fov <= EPSILON || 180.0f - EPSILON <= fov)
-		return (false);
+		return ;
 	camera = get_mutable_camera();
 	camera->property.fov = fov;
-	camera->dirty_flags |= DIRTY_CAMERA_FOV;
-	return (true);
+	set_camera_dirty_flags(DIRTY_CAMERA_FOV);
 }

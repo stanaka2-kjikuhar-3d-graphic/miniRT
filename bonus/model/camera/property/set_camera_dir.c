@@ -30,5 +30,5 @@ void	set_camera_dir(t_vec3 dir)
 		camera->property.yaw = atan2f(camera->property.dir.x, \
 									camera->property.dir.y) * (float)RAD_TO_DEG;
 	}
-	camera->dirty_flags |= DIRTY_CAMERA_DIR;
+	set_camera_dirty_flags(DIRTY_CAMERA_DIR);
 }

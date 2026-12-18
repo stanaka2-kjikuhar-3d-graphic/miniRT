@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/12 00:05:19 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/17 05:58:24 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/18 14:07:04 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,14 +54,14 @@ typedef struct s_camera
 t_camera const	*get_camera(void);
 void			init_camera_property(t_camera_property const *property);
 void			build_camera(void);
+void			set_camera_coordinate(t_vec3 coordinate);
 void			translate_camera(t_vec3 move);
-bool			change_camera_fov(float degree);
+void			set_camera_fov(float fov);
+void			change_camera_fov(float degree);
 void			rotate_camera_pitch(float degree);
 void			rotate_camera_yaw(float degree);
-
-// camera_coordinate_system
-bool			check_camera_coordinate_system_diff(void);
-t_vec3			calc_camera_coordinate_system_move(void);
-void			renew_camera_coordinate_system(void);
+void			set_camera_dirty_flags(uint32_t flags);
+void			set_camera_build_task(void);
+bool			pop_camera_build_task(void);
 
 #endif

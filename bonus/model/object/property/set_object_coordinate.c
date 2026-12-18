@@ -15,11 +15,20 @@
 
 #include "../object_private.h"
 
+void	set_object_coordinate(t_object_id id, t_vec3 coordinate)
+{
+	t_object	*object;
+
+	object = get_mutable_object(id);
+	object->property.coordinate = coordinate;
+	set_object_dirty_flags(id, DIRTY_OBJECT_PRIMITIVE | DIRTY_OBJECT_AABB);
+}
+
 void	translate_object(t_object_id id, t_vec3 move)
 {
 	t_object	*object;
 
 	object = get_mutable_object(id);
 	object->property.coordinate = vec3_add(object->property.coordinate, move);
-	object->dirty_flags |= (DIRTY_OBJECT_PRIMITIVE | DIRTY_OBJECT_AABB);
+	set_object_dirty_flags(id, DIRTY_OBJECT_PRIMITIVE | DIRTY_OBJECT_AABB);
 }

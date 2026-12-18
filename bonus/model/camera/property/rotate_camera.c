@@ -26,7 +26,7 @@ void	rotate_camera_pitch(float degree)
 		camera->property.pitch = 90.0f;
 	camera->property.dir \
 		= calc_camera_dir(camera->property.pitch, camera->property.yaw);
-	camera->dirty_flags |= DIRTY_CAMERA_DIR;
+	set_camera_dirty_flags(DIRTY_CAMERA_DIR);
 }
 
 void	rotate_camera_yaw(float degree)
@@ -41,5 +41,5 @@ void	rotate_camera_yaw(float degree)
 		camera->property.yaw -= 360.0f;
 	camera->property.dir \
 		= calc_camera_dir(camera->property.pitch, camera->property.yaw);
-	camera->dirty_flags |= DIRTY_CAMERA_DIR;
+	set_camera_dirty_flags(DIRTY_CAMERA_DIR);
 }

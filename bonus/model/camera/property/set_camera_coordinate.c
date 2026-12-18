@@ -20,5 +20,5 @@ void	set_camera_coordinate(t_vec3 coordinate)
 
 	camera = get_mutable_camera();
 	camera->property.coordinate = coordinate;
-	camera->dirty_flags |= DIRTY_CAMERA_COORDINATE;
+	set_camera_dirty_flags(DIRTY_CAMERA_COORDINATE);
 }

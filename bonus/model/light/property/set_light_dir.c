@@ -11,8 +11,14 @@
 /* ************************************************************************** */
 
 #include "light.h"
-#include "matrix.h"
 
 #include "../light_private.h"
 
+void	set_light_dir(t_light_id id, t_vec3 dir)
+{
+	t_light	*light;
 
+	light = get_mutable_light(id);
+	light->property.dir = dir;
+	set_light_dirty_flags(id, DIRTY_LIGHT_DIR);
+}
