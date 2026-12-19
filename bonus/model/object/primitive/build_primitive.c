@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   build_primitive.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
+/*   By: kjikuhar <kjikuhar@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/14 00:39:44 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/18 12:34:58 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/19 15:21:17 by kjikuhar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,6 +22,7 @@ bool	build_primitive(t_object_id id)
 	enum e_object_property	type;
 
 	type = get_object_property(id)->type;
+	get_mutable_object(id)->dirty_flags &= ~DIRTY_OBJECT_PRIMITIVE;
 	if (type == PROPERTY_SPHERE)
 		return (build_sphere_primitive(id));
 	else if (type == PROPERTY_PLANE)
@@ -40,6 +41,5 @@ bool	build_primitive(t_object_id id)
 		return (build_hyperboloid_primitive(id));
 	else if (type == PROPERTY_PARABOLOID)
 		return (build_paraboloid_primitive(id));
-	get_mutable_object(id)->dirty_flags &= ~DIRTY_OBJECT_PRIMITIVE;
 	return (false);
 }
