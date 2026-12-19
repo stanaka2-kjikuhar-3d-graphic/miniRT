@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/29 05:38:03 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/18 17:12:23 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/19 10:01:33 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,7 @@
 #include "window.h"
 #include "window_buffer.h"
 
-bool	setup_mlx_window(void)
+bool	setup_mlx_main_window(void)
 {
 	if (!create_window_buffer(\
 			MAIN_WINDOW_BUFFER, WINDOW_WIDTH, WINDOW_HEIGHT) \

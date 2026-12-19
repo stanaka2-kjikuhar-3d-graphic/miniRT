@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/12 00:05:40 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/18 17:55:50 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/19 10:01:43 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,7 @@ enum e_window
 };
 
 bool	create_mlx_connection(void);
-bool	setup_mlx_window(void);
+bool	setup_mlx_main_window(void);
 bool	setup_mlx_sub_window(void);
 bool	create_window(enum e_window type, int width, int height, char *title);
 void	destroy_window(enum e_window type);
