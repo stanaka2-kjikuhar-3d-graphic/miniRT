@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/18 20:30:00 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/18 22:12:55 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/19 09:51:11 by kjikuhar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,10 +33,16 @@ void	*get_asset_ptr(enum e_asset type)
 {
 	return (g_assets[type].ptr);
 }
+
+// bool	init_assets(void)
+// {
+// 	if (!create_image_from_xpm(&g_assets[ASSET_CLOSE_ICON], "./hoge.xpm"))
+// 		return (false);
+// 	return (true);
+// }
+
 bool	init_assets(void)
 {
-	// if (!create_image_from_xpm(&g_assets[ASSET_CLOSE_ICON], "./hoge.xpm"))
-	// 	return (false);
 	return (true);
 }
 

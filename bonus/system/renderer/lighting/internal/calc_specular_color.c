@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   calc_specular_color.c                             :+:      :+:    :+:   */
+/*   calc_specular_color.c                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 22:00:00 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/13 22:00:00 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/19 09:43:25 by kjikuhar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,7 +40,8 @@ t_color	calc_specular_color(t_ray const *ray, t_hit const *hit,
 	return (specular);
 }
 
-static float	calc_specular_dot(t_ray const *ray, t_hit const *hit, t_vec3 to_light)
+static float	calc_specular_dot(\
+				t_ray const *ray, t_hit const *hit, t_vec3 to_light)
 {
 	if (get_phong_mode() == PHONG_MODE_BLINN_PHONG)
 		return (calc_blinn_phong_specular_dot(ray, hit, to_light));
