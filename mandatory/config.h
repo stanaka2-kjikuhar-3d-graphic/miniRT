@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/20 00:57:00 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/19 16:08:59 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/19 16:52:00 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,8 +22,6 @@
 #  define WINDOW_WIDTH 1920
 #  define WINDOW_HEIGHT 1080
 # endif
-
-# define THREAD_COUNT 16
 
 # define PIXEL_SAMPLE_JITTER 1
 # define PIXEL_SAMPLE_SEED 1

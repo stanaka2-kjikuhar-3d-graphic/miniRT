@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/23 23:56:42 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/11/06 06:40:29 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/19 16:21:39 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,12 +34,6 @@ typedef struct s_hit
 	t_color				color;
 	bool				is_front_face;
 }	t_hit;
-
-typedef struct s_render_thread
-{
-	int			id;
-	uint32_t	seed;
-}	t_render_thread;
 
 void					render_pixel(t_ivec2 pixel, uint32_t *seed);
 t_color					raytrace(t_ivec2 pixel, uint32_t *seed);

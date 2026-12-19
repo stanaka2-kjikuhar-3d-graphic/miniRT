@@ -6,12 +6,11 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/19 21:38:45 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/19 16:48:52 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/19 16:52:00 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <stdbool.h>
-#include <pthread.h>
 #include <stddef.h>
 #include <stdint.h>
 
@@ -21,22 +20,19 @@
 #include "renderer.h"
 #include "viewport.h"
 #include "vector.h"
-#include "logger.h"
 #include "window.h"
 #include "window_buffer.h"
 
 #include "./renderer_private.h"
 
-static bool	multi_threads_rendering(void);
-static void	*rendering(void *arg);
+static void	render_pixels(void);
 static bool	get_pixel(size_t i, t_ivec2 *pixel);
 
 bool	render_scene(void)
 {
 	if (get_viewport()->sample_count < MAX_SAMPLE_COUNT)
 	{
-		if (!multi_threads_rendering())
-			return (false);
+		render_pixels();
 		set_sample_count(get_buffering_mode());
 		resolve_viewport_to_window_buffer(MAIN_WINDOW_BUFFER);
 		mlx_put_image_to_window(get_mlx_ptr(), get_win_ptr(MAIN_WINDOW), \
@@ -46,50 +42,20 @@ bool	render_scene(void)
 	return (true);
 }
 
-static bool	multi_threads_rendering(void)
+static void	render_pixels(void)
 {
-	bool					res;
-	pthread_t				threads[THREAD_COUNT];
-	static t_render_thread	states[THREAD_COUNT];
+	t_ivec2					pixel;
 	size_t					i;
+	static uint32_t			seed;
 
-	res = true;
 	i = 0;
-	while (i < THREAD_COUNT)
-	{
-		states[i].id = (int)i;
-		if (pthread_create(&(threads[i]), NULL, rendering, &(states[i])) != 0)
-		{
-			print_log_errno(LOG_ERROR);
-			res = false;
-			break ;
-		}
-		++i;
-	}
-	while (i > 0)
-		pthread_join(threads[--i], NULL);
-	return (res);
-}
-
-static void	*rendering(void *arg)
-{
-	t_render_thread		*state;
-	t_ivec2				pixel;
-	size_t				i;
-	uint32_t			seed;
-
-	state = (t_render_thread *)arg;
-	seed = state->seed;
 	if (seed == 0)
-		seed = ((uint32_t)(PIXEL_SAMPLE_SEED + state->id) * 2654435761u) | 1u;
-	i = state->id;
+		seed = ((uint32_t)PIXEL_SAMPLE_SEED * 2654435761u) | 1u;
 	while (get_pixel(i, &pixel))
 	{
 		render_pixel(pixel, &seed);
-		i += THREAD_COUNT;
+		++i;
 	}
-	state->seed = seed;
-	return (NULL);
 }
 
 static bool	get_pixel(size_t i, t_ivec2 *pixel)
