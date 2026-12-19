@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/10 20:22:24 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/16 22:45:54 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/19 14:06:35 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,7 +30,7 @@ bool	parse_plane(char const **elements, t_scene_input *input)
 	size_t	count;
 
 	count = count_split(elements);
-	if (count < REQUIRED_COUNT)
+	if (count != REQUIRED_COUNT)
 	{
 		print_log_line(LOG_ERROR, ERROR_FIELDS_COUNT);
 		print_log_hint(LOG_ERROR, HINT_PL);
