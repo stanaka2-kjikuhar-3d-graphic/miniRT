@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   build_cap_disc_primitive.c                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
+/*   By: kjikuhar <kjikuhar@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 12:00:00 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/16 23:49:11 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/19 15:29:11 by kjikuhar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,8 +58,7 @@ static t_vec3	get_cap_coordinate(t_object_property const *property)
 	}
 	else if (property->type == PROPERTY_CONE_CAP)
 	{
-		return (vec3_add(property->coordinate, \
-			vec3_scale(-1.0f * property->cone.height, property->dir)));
+		return (property->coordinate);
 	}
 	else if (property->type == PROPERTY_HYPERBOLOID_LOWER_CAP)
 	{

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   build_disc_aabb_info.c                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
+/*   By: kjikuhar <kjikuhar@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/07 22:31:47 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/18 11:50:56 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/19 15:29:52 by kjikuhar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,8 +58,7 @@ static t_vec3	get_cap_coordinate(t_object_property const *property)
 	}
 	else if (property->type == PROPERTY_CONE_CAP)
 	{
-		return (vec3_add(property->coordinate, \
-			vec3_scale(-1.0f * property->cone.height, property->dir)));
+		return (property->coordinate);
 	}
 	else if (property->type == PROPERTY_HYPERBOLOID_LOWER_CAP)
 	{
