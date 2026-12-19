@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/04 16:53:56 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/18 20:50:13 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/19 18:01:17 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,9 +31,9 @@ typedef struct s_image
 	int		endian;
 }	t_image;
 
-void			cleanup_assets(void);
 void			cleanup_textures(void);
 void			cleanup_window_buffers(void);
+void			cleanup_texture_ids(void);
 
 bool			create_image_from_xpm(t_image *image, char *xpm);
 t_ivec2			calc_image_uv_pixel(t_image const *image, t_vec2 uv);
