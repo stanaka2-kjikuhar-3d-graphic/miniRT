@@ -6,7 +6,7 @@
 #    By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/05/14 13:25:37 by kjikuhar          #+#    #+#              #
-#    Updated: 2026/12/19 09:47:40 by stanaka2         ###   ########.fr        #
+#    Updated: 2026/12/19 14:48:55 by stanaka2         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -984,6 +984,7 @@ SRCS	+=	init_light_property.c \
 			set_light_dir.c \
 			set_light_brightness.c \
 			set_light_color.c \
+			set_light_spot_angle.c \
 			shift_light_coordinate.c
 # model/light/model
 SRCS	+=	build_light_model.c \
