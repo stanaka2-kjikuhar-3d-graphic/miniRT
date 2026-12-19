@@ -6,7 +6,7 @@
 /*   By: kjikuhar <kjikuhar@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/09 21:08:44 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/19 15:45:42 by kjikuhar         ###   ########.fr       */
+/*   Updated: 2026/12/19 15:57:44 by kjikuhar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,41 +32,23 @@
 #include "hook.h"
 
 static bool	is_valid_argument(int argc, char const *argv[]);
-static bool	init_settings(void);
+static bool	initialize_program(char const *filename);
+static bool	run_window(void);
 static void	cleanup(void);
 
 int	main(int argc, char const *argv[])
 {
-	t_list			*scene_input;
-	t_window_ctx	ctx;
-
-	scene_input = NULL;
 	if (!is_valid_argument(argc, argv))
 	{
 		print_log_program(LOG_ERROR, argv[0]);
 		return (EXIT_FAILURE);
 	}
-	if (!init_settings())
+	if (!initialize_program(argv[1]) \
+		|| !run_window())
 	{
 		cleanup();
 		return (EXIT_FAILURE);
 	}
-	if (!parse_scene(argv[1], &scene_input) \
-		|| !load_scene(&scene_input, get_root_scene_node()) \
-		|| !build_scene())
-	{
-		ft_lstclear(&scene_input, free);
-		cleanup();
-		return (EXIT_FAILURE);
-	}
-	if (!setup_mlx_window())
-	{
-		cleanup();
-		return (EXIT_FAILURE);
-	}
-	ctx = (t_window_ctx){.focus = WINDOW_COUNT};
-	setup_mlx_main_hooks(&ctx);
-	mlx_loop(get_mlx_ptr());
 	cleanup();
 	return (EXIT_SUCCESS);
 }
@@ -89,8 +71,10 @@ static bool	is_valid_argument(int argc, char const *argv[])
 	return (true);
 }
 
-static bool	init_settings(void)
+static bool	initialize_program(char const *filename)
 {
+	t_list	*scene_input;
+
 	init_color_lut();
 	if (!create_mlx_connection() \
 		|| !init_scene_graph() \
@@ -98,6 +82,27 @@ static bool	init_settings(void)
 	{
 		return (false);
 	}
+	scene_input = NULL;
+	if (!parse_scene(filename, &scene_input) \
+		|| !load_scene(&scene_input, get_root_scene_node()) \
+		|| !build_scene())
+	{
+		ft_lstclear(&scene_input, free);
+		return (false);
+	}
+	ft_lstclear(&scene_input, free);
+	return (true);
+}
+
+static bool	run_window(void)
+{
+	t_window_ctx	ctx;
+
+	if (!setup_mlx_window())
+		return (false);
+	ctx = (t_window_ctx){.focus = WINDOW_COUNT};
+	setup_mlx_main_hooks(&ctx);
+	mlx_loop(get_mlx_ptr());
 	return (true);
 }
 
