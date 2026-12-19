@@ -35,6 +35,8 @@ t_color	calc_specular_color(t_ray const *ray, t_hit const *hit,
 	t_color	specular;
 
 	dot = calc_specular_dot(ray, hit, light_dir);
+	if (dot <= 0.0f)
+		return ((t_color){.r = 0.0f, .g = 0.0f, .b = 0.0f});
 	specular = scale_color(\
 		powf(dot, hit->material->shininess), light->model.radiance);
 	return (specular);
