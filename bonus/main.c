@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
+/*   By: kjikuhar <kjikuhar@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/09 21:08:44 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/18 20:45:09 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/19 15:45:42 by kjikuhar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,7 +29,6 @@
 #include "viewport.h"
 #include "camera.h"
 #include "image.h"
-#include "asset.h"
 #include "hook.h"
 
 static bool	is_valid_argument(int argc, char const *argv[]);
@@ -94,7 +93,6 @@ static bool	init_settings(void)
 {
 	init_color_lut();
 	if (!create_mlx_connection() \
-		|| !init_assets() \
 		|| !init_scene_graph() \
 		|| !init_viewport())
 	{

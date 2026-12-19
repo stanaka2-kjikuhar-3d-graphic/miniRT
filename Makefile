@@ -6,7 +6,7 @@
 #    By: kjikuhar <kjikuhar@student.42tokyo.jp>     +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/05/14 13:25:37 by kjikuhar          #+#    #+#              #
-#    Updated: 2026/12/19 15:38:19 by kjikuhar         ###   ########.fr        #
+#    Updated: 2026/12/19 15:45:04 by kjikuhar         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -306,7 +306,6 @@ SRC_DIRS	+= $(addprefix bonus/, \
 						) \
 						image $(addprefix image/, \
 							internal \
-							asset \
 							window_buffer \
 							texture \
 						) \
@@ -749,8 +748,6 @@ SRCS	+=	create_texture_image.c \
 			get_texture_uv_pixel.c \
 			texture_id.c \
 			texture.c
-# model/image/asset
-SRCS	+=	asset.c
 
 # controller/hook
 SRCS	+=	loop_hook.c \
