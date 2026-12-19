@@ -23,9 +23,10 @@ miniRT is a C ray tracer that renders scenes from `.rt` files using the Phong re
 
 ## Code Structure
 
-- `bonus/controller/` handles MiniLibX input and turns user actions into events.
+- `bonus/parser/` reads `.rt` files and validates their scene descriptions.
+- `bonus/controller/` handles MiniLibX input and creates events for camera, object, and light changes.
 - `bonus/model/` stores camera, object, light, scene graph, and viewport state.
-- `bonus/system/` loads scenes, dispatches events, rebuilds derived data, and renders frames.
+- `bonus/system/` loads parsed scene data, dispatches events, rebuilds derived data, and renders frames.
 
-The scene graph lets parent objects carry their child nodes, such as cylinder caps, when moved.
-The secondary window can be opened and closed; selecting and editing objects or lights there is not implemented yet.
+Events can assign a property or shift it by a delta. The dispatcher applies an event to its scene node and propagates it to child nodes, so moving a parent object also moves its parts, such as cylinder caps.
+The secondary window can be opened and closed, but object and light selection or editing through it is not implemented.
