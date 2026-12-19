@@ -1,0 +1,27 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   calc_diffuse_color.c                               :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/13 22:00:00 by stanaka2          #+#    #+#             */
+/*   Updated: 2026/12/13 22:00:00 by stanaka2         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "color.h"
+#include "light.h"
+#include "vector.h"
+
+#include "../../renderer_private.h"
+
+t_color	calc_diffuse_color(t_hit const *hit, t_light const *light,
+	t_vec3 light_dir)
+{
+	t_color	diffuse;
+
+	diffuse = scale_color(\
+		vec3_dot(hit->shading_normal, light_dir), light->model.radiance);
+	return (mul_color(hit->color, diffuse));
+}
