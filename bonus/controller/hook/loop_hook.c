@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/19 20:28:56 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/10/26 22:19:08 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/19 16:38:24 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,36 +20,22 @@
 #include "config.h"
 #include "renderer.h"
 #include "window.h"
-
-static bool	frame_per_second(void);
+#include "builder.h"
 
 #ifndef DEBUG
+
+static bool	frame_per_second(void);
 
 int	loop_hook(void *param)
 {
 	(void)param;
 	if (frame_per_second())
 	{
-		if (!renderer())
+		if (!rebuild_scene() || !render_scene())
 			mlx_loop_end(get_mlx_ptr());
 	}
 	return (0);
 }
-
-#else
-
-int	loop_hook(void *param)
-{
-	(void)param;
-	if (frame_per_second())
-	{
-		renderer();
-		mlx_loop_end(get_mlx_ptr());
-	}
-	return (0);
-}
-
-#endif
 
 static bool	frame_per_second(void)
 {
@@ -65,3 +51,16 @@ static bool	frame_per_second(void)
 	last = now;
 	return (true);
 }
+
+#else
+
+int	loop_hook(void *param)
+{
+	(void)param;
+	rebuild_scene();
+	render_scene();
+	mlx_loop_end(get_mlx_ptr());
+	return (0);
+}
+
+#endif

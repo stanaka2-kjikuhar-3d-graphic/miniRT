@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/06 07:42:48 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/10/25 20:44:19 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/18 10:56:42 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,5 +30,8 @@ void			cleanup_material_ids(void);
 void			cleanup_bvh_nodes(void);
 void			cleanup_bvh_leaves(void);
 void			cleanup_flat_list(void);
+void			cleanup_object_build_task(void);
+
+bool			init_object_dirty_flags(t_object_id id, uint32_t flags);
 
 #endif

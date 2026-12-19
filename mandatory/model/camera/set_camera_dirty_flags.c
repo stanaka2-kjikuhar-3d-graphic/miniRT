@@ -1,0 +1,29 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   set_camera_dirty_flags.c                           :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/18 12:00:00 by stanaka2          #+#    #+#             */
+/*   Updated: 2026/12/18 10:13:52 by stanaka2         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include <stdbool.h>
+#include <stdint.h>
+
+#include "camera.h"
+#include "builder.h"
+
+#include "./camera_private.h"
+
+void	set_camera_dirty_flags(uint32_t flags)
+{
+	t_camera	*camera;
+
+	camera = get_mutable_camera();
+	if (camera->dirty_flags == 0)
+		set_camera_build_task();
+	camera->dirty_flags |= flags;
+}

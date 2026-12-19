@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/24 06:21:18 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/10/24 06:49:58 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/12 02:58:23 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,8 +19,9 @@
 
 enum e_setting
 {
-	SETTING_AMBIENT_LIGHT,
+	SETTING_AMBIENT,
 	SETTING_CAMERA,
+	SETTING_LIGHT,
 	SETTING_POINT_LIGHT,
 	SETTING_SPOT_LIGHT,
 	SETTING_DIRECTIONAL_LIGHT,

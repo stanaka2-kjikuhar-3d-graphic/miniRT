@@ -24,5 +24,7 @@ size_t			get_light_index(t_light_id id);
 void			cleanup_light_ids(void);
 t_dynamic_array	*get_mutable_light_array(void);
 t_light			*get_mutable_light(t_light_id id);
+bool			init_light_dirty_flags(t_light_id id, uint32_t flags);
+void			cleanup_light_build_task(void);
 
 #endif

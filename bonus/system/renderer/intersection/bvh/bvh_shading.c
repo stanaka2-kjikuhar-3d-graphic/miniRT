@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   bvh_shading.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
+/*   By: kjikuhar <kjikuhar@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/16 22:20:00 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/11/06 05:24:41 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/19 15:25:01 by kjikuhar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -76,12 +76,15 @@ static bool	shadow_traverse_leaves(t_ray const *ray, t_range range, \
 	while (count--)
 	{
 		object = get_bvh_leaf(start);
-		t = calc_aabb_intersection(&(object->aabb_info.aabb), ray);
-		if (t < range.max)
+		if (object->in_bvh)
 		{
-			t = calc_object_intersection(object, ray);
-			if (range.min < t && t < range.max)
-				return (true);
+			t = calc_aabb_intersection(&(object->aabb_info.aabb), ray);
+			if (t < range.max)
+			{
+				t = calc_object_intersection(object, ray);
+				if (range.min < t && t < range.max)
+					return (true);
+			}
 		}
 		++start;
 	}

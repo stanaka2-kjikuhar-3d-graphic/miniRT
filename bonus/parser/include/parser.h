@@ -17,6 +17,6 @@
 
 # include "ft_lst.h"
 
-bool	parser(char const *filename, t_list **scene_input);
+bool	parse_scene(char const *filename, t_list **scene_input);
 
 #endif

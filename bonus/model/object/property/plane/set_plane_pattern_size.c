@@ -1,0 +1,24 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   set_plane_pattern_size.c                           :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/17 06:41:00 by stanaka2          #+#    #+#             */
+/*   Updated: 2026/12/17 06:41:00 by stanaka2         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "object.h"
+
+#include "../../object_private.h"
+
+void	set_plane_pattern_size(t_object_id id, float pattern_size)
+{
+	t_object	*object;
+
+	object = get_mutable_object(id);
+	object->property.plane.pattern_size = pattern_size;
+	set_object_dirty_flags(id, DIRTY_OBJECT_UV_PATTERN);
+}

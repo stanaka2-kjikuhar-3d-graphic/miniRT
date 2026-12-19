@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/24 00:24:54 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/11/07 18:22:44 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/17 04:11:05 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -61,9 +61,9 @@ enum e_buffering_mode
 };
 
 t_viewport const	*get_viewport(void);
-bool				init_viewport(float fov);
+bool				init_viewport(void);
 void				refresh_viewport(void);
-void				change_viewport_fov(float fov);
+void				set_viewport_fov(float fov);
 void				set_resolution_level(enum e_resolution_level level);
 void				increment_resolution_level(void);
 void				cleanup_viewport(void);

@@ -6,73 +6,51 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/19 20:32:03 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/11/02 07:06:15 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/19 16:22:12 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
-
-#include <stdbool.h>
 
 #include <X11/X.h>
 
 #include "config.h"
-#include "vector.h"
-#include "camera.h"
-#include "renderer.h"
-#include "viewport.h"
+#include "controller.h"
 
-static t_ivec2	g_click;
-static bool		g_change_angle;
+#include "../controller_private.h"
 
-int	button_press_hook(unsigned int button, int x, int y)
+int	button_press_hook(int button, int x, int y, void *param)
 {
+	t_window_ctx	*ctx;
+
+	ctx = param;
+	ctx->focus = MAIN_WINDOW;
 	if (button == Button1)
-	{
-		g_click = ivec2(x, y);
-		g_change_angle = true;
-	}
+		ctx->main.click = ivec2(x, y);
 	else if (button == Button4)
-	{
-		if (change_camera_fov(-1.0))
-			refresh_viewport();
-	}
+		camera_zoom_action(CAMERA_ACTION_ZOOM_IN);
 	else if (button == Button5)
-	{
-		if (change_camera_fov(1.0))
-			refresh_viewport();
-	}
+		camera_zoom_action(CAMERA_ACTION_ZOOM_OUT);
 	return (0);
 }
 
-int	button_release_hook(unsigned int button, int x, int y)
+int	button1_motion_hook(int x, int y, void *param)
 {
-	(void)x;
-	(void)y;
-	if (button == Button1)
-	{
-		g_change_angle = false;
-	}
-	return (0);
-}
+	t_window_ctx	*ctx;
+	t_ivec2			delta;
 
-int	button1_motion_hook(int x, int y)
-{
-	t_ivec2	delta;
-
-	if (!g_change_angle)
+	ctx = param;
+	if (ctx->focus != MAIN_WINDOW)
 		return (0);
-	delta.x = (x - g_click.x) / PIXEL_PER_ROTATE;
-	delta.y = (y - g_click.y) / PIXEL_PER_ROTATE;
+	delta.x = (x - ctx->main.click.x) / PIXEL_PER_ROTATE;
+	delta.y = (y - ctx->main.click.y) / PIXEL_PER_ROTATE;
 	if (delta.x != 0)
 	{
-		rotate_camera_yaw((float)delta.x);
-		g_click.x = x;
-		refresh_viewport();
+		camera_rotate_action(CAMERA_ACTION_ROTATE_YAW, (float)delta.x);
+		ctx->main.click.x = x;
 	}
 	if (delta.y != 0)
 	{
-		rotate_camera_pitch((float)-delta.y);
-		g_click.y = y;
-		refresh_viewport();
+		camera_rotate_action(CAMERA_ACTION_ROTATE_PITCH, (float)-delta.y);
+		ctx->main.click.y = y;
 	}
 	return (0);
 }

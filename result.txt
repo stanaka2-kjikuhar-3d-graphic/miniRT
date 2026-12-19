@@ -1,0 +1,152 @@
+========================================
+FILE: bonus/logger/print_log_errno.c
+--- Should add:
+#include <_string.h>           // for strerror
+--- Should remove:
+- #include <string.h>  // lines 13-13
+
+========================================
+FILE: bonus/parser/parse_field/parse_dir.c
+--- Should add:
+#include <float.h>              // for FLT_MAX
+--- Should remove:
+- #include <unicode/utypes.h>  // lines 17-17
+
+========================================
+FILE: bonus/parser/parse_setting/parse_sphere.c
+--- Should add:
+#include "object.h"                   // for s_sphere_size
+
+========================================
+FILE: bonus/parser/parse_setting/internal/bind_material_fields.c
+--- Should add:
+#include "material.h"                  // for t_material
+
+========================================
+FILE: bonus/parser/parse_setting/parse_cone.c
+--- Should add:
+#include "object.h"                   // for s_cone_size
+
+========================================
+FILE: bonus/parser/parse_setting/parse_cylinder.c
+--- Should add:
+#include "object.h"                   // for s_cylinder_size
+
+========================================
+FILE: bonus/parser/parse_setting/parse_plane.c
+--- Should add:
+#include "object.h"                   // for s_plane_size
+
+========================================
+FILE: bonus/parser/parse_setting/parse_paraboloid.c
+--- Should add:
+#include "object.h"                   // for s_paraboloid_size
+
+========================================
+FILE: bonus/parser/parse_setting/parse_hyperboloid.c
+--- Should add:
+#include "object.h"                   // for s_hyperboloid_size
+
+========================================
+FILE: bonus/controller/action/camera/camera_move_action.c
+--- Should add:
+#include "vector.h"                 // for vec3_scale, t_vec3, vec3
+
+========================================
+FILE: bonus/controller/event/camera/camera_cooordinate_event.c
+--- Should add:
+#include "vector.h"       // for t_vec3
+
+========================================
+FILE: bonus/controller/event/camera/camera_dir_event.c
+--- Should add:
+#include "vector.h"       // for t_vec3
+
+========================================
+FILE: bonus/controller/hook/expose_hook.c
+--- Should remove:
+- #include "image.h"  // lines 15-15
+
+========================================
+FILE: bonus/controller/hook/setup_mlx_hooks.c
+--- Should remove:
+- #include "system.h"  // lines 19-19
+
+========================================
+FILE: bonus/controller/hook/key_press_hook.c
+--- Should add:
+#include <stdbool.h>                // for true
+
+========================================
+FILE: bonus/controller/hook/button_hooks.c
+--- Should add:
+#include "vector.h"                 // for ivec2, t_ivec2
+#include "window.h"                 // for e_window
+
+========================================
+FILE: bonus/controller/hook/key_release_hook.c
+--- Should add:
+#include <stdbool.h>                // for false
+--- Should remove:
+- #include "mlx.h"  // lines 15-15
+- #include "window.h"  // lines 19-19
+
+========================================
+FILE: bonus/controller/hook/loop_hook.c
+--- Should remove:
+- #include "camera.h"  // lines 26-26
+- #include "controller.h"  // lines 24-24
+
+========================================
+FILE: bonus/system/renderer/render_pixel.c
+--- Should add:
+#include "color.h"               // for t_color
+--- Should remove:
+- #include "config.h"  // lines 16-16
+- #include "ft_math.h"  // lines 15-15
+- #include "renderer.h"  // lines 21-21
+
+========================================
+FILE: bonus/system/renderer/surface/internal/calc_primitive_uv.c
+--- Should add:
+#include <stdbool.h>    // for bool
+--- Should remove:
+- #include <ft_math.h>  // lines 15-15
+
+========================================
+FILE: bonus/system/renderer/raytracer/phong_pixel.c
+--- Should add:
+#include <stdint.h>               // for uint32_t
+
+========================================
+FILE: bonus/system/renderer/raytracer/raytrace.c
+--- Should add:
+#include <stdint.h>               // for uint32_t
+
+========================================
+FILE: bonus/system/renderer/lighting/phong_lighting.c
+--- Should add:
+#include "vector.h"               // for t_vec3, vec3_scale, vec3_dot, vec3_...
+
+========================================
+FILE: bonus/system/renderer/lighting/internal/calc_diffuse_color.c
+--- Should remove:
+- #include "config.h"  // lines 16-16
+
+========================================
+FILE: bonus/system/dispatcher/dispatch_event.c
+--- Should add:
+#include <stddef.h>       // for size_t
+
+========================================
+FILE: bonus/system/loader/camera/load_camera.c
+--- Should add:
+#include "scene_graph.h"  // for t_scene_node_id, create_scene_node, e_scene...
+
+========================================
+FILE: bonus/system/loader/object/internal/load_cap_disc.c
+--- Should remove:
+- #include "loader.h"  // lines 17-17
+
+========================================
+FILE: bonus/system/loader/object/load_object.c

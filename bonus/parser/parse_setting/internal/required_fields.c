@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   bind_required_field.c                             :+:      :+:    :+:   */
+/*   required_fields.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/29 19:20:00 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/10/23 07:26:37 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/19 16:24:45 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,7 +43,7 @@ static const t_required_field	g_required_fields[REQUIRED_FIELD_COUNT] = {\
 	[REQUIRED_BRIGHTNESS] = {\
 		.field = "brightness", \
 		.field_type = FIELD_FLOAT, \
-		.parser = {.floating_point = parse_brightness}, \
+		.parser = {.floating_point = parse_ratio}, \
 		.value = {.floating_point = NULL} \
 	}, \
 	[REQUIRED_FOV] = {\

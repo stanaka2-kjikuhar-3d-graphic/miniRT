@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/31 16:58:59 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/10/24 06:43:47 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/16 22:47:09 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,14 +15,13 @@
 
 #include "logger.h"
 #include "loader.h"
-#include "loader_light.h"
 
 #include "./parse_setting_private.h"
 
 #define REQUIRED_COUNT 3
 
 static bool	parse_directional_light_required(\
-				char const **elements, t_directional_light_input *input);
+				char const **elements, t_light_input *input);
 
 bool	parse_directional_light(char const **elements, t_scene_input *input)
 {
@@ -32,25 +31,23 @@ bool	parse_directional_light(char const **elements, t_scene_input *input)
 	if (count != REQUIRED_COUNT)
 	{
 		print_log_line(LOG_ERROR, ERROR_FIELDS_COUNT);
-		print_log_hint(LOG_ERROR, HINT_DL);
+		print_log_hint(LOG_ERROR, HINT_DIRECTIONAL_LIGHT);
 		return (false);
 	}
 	input->type = DIRECTIONAL_LIGHT_INPUT;
-	if (!parse_directional_light_required(\
-			elements, &(input->directional_light)))
-	{
+	if (!parse_directional_light_required(elements, &(input->light)))
 		return (false);
-	}
 	return (true);
 }
 
 static bool	parse_directional_light_required(\
-	char const **elements, t_directional_light_input *input)
+	char const **elements, t_light_input *input)
 {
 	t_required_field	fields[REQUIRED_COUNT];
 
-	fields[0] = bind_required_field(REQUIRED_DIR, &(input->dir));
-	fields[1] = bind_required_field(REQUIRED_BRIGHTNESS, &(input->brightness));
-	fields[2] = bind_required_field(REQUIRED_COLOR, &(input->color));
+	fields[0] = bind_required_field(REQUIRED_DIR, &(input->property.dir));
+	fields[1] = bind_required_field(REQUIRED_BRIGHTNESS, \
+					&(input->property.brightness));
+	fields[2] = bind_required_field(REQUIRED_COLOR, &(input->property.color));
 	return (parse_required_fields(elements, fields, REQUIRED_COUNT));
 }

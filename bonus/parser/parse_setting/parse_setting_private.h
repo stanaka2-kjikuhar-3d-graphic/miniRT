@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/24 06:27:29 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/10/26 21:42:23 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/16 22:42:45 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,6 @@
 # include "material.h"
 # include "color.h"
 # include "texture.h"
-# include "loader_object.h"
 
 enum e_required_field
 {
@@ -134,7 +133,7 @@ void				init_optional_fields(t_optional_field *fields);
 void				bind_optional_field(t_optional_field *fields, \
 						enum e_optional_field optional_type, void *value);
 void				bind_material_fields(t_optional_field *fields, \
-						t_material_input *material);
+						t_material *material);
 void				bind_field_value(enum e_field_type type, bool *is_set, \
 						union u_field_value *value, void *ptr);
 bool				is_option_id(char const *id, char const *optional_element);

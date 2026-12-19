@@ -16,5 +16,6 @@
 # include <stdbool.h>
 
 bool	build_accelerator(void);
+void	build_camera_space(void);
 
 #endif

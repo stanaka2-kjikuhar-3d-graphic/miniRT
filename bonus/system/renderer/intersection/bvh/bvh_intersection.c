@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/16 20:29:13 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/10/26 21:50:38 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/17 06:19:38 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -93,14 +93,17 @@ static void	traverse_bvh_leaves(\
 	while (count--)
 	{
 		object = get_bvh_leaf(start);
-		t = calc_aabb_intersection(&(object->aabb_info.aabb), ray);
-		if (t <= hit->t)
+		if (object->in_bvh)
 		{
-			t = calc_object_intersection(object, ray);
-			if (EPSILON < t && t < hit->t)
+			t = calc_aabb_intersection(&(object->aabb_info.aabb), ray);
+			if (t <= hit->t)
 			{
-				hit->object = object;
-				hit->t = t;
+				t = calc_object_intersection(object, ray);
+				if (EPSILON < t && t < hit->t)
+				{
+					hit->object = object;
+					hit->t = t;
+				}
 			}
 		}
 		++start;

@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/16 20:33:12 by kjikuhar          #+#    #+#             */
-/*   Updated: 2026/10/04 21:55:35 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/16 01:09:54 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,17 +19,17 @@
 #include "primitive.h"
 
 static t_vec3	calc_local_tangent(\
-				t_primitive const *prim, t_vec3 point, enum e_uv_type uv_type);
+				t_primitive const *prim, t_vec3 point, t_uv_info const *uv);
 static bool		is_left_hand_tbn_type(enum e_primitive_type type);
 
 /* Tangent frame T, B, N in the columns. See docs/primitive_tbn.md. */
 t_mat3	calc_primitive_tbn(t_primitive const *prim, t_vec3 point, \
-			t_vec3 normal, enum e_uv_type uv_type)
+			t_vec3 normal, t_uv_info const *uv)
 {
 	t_vec3	tangent;
 
 	tangent = vec3_normalize(mat4_transform_dir(&(prim->to_world), \
-								calc_local_tangent(prim, point, uv_type)));
+								calc_local_tangent(prim, point, uv)));
 	if (is_left_hand_tbn_type(prim->type))
 	{
 		return (mat3_from_columns(\
@@ -39,7 +39,7 @@ t_mat3	calc_primitive_tbn(t_primitive const *prim, t_vec3 point, \
 }
 
 static t_vec3	calc_local_tangent(\
-	t_primitive const *prim, t_vec3 point, enum e_uv_type uv_type)
+	t_primitive const *prim, t_vec3 point, t_uv_info const *uv)
 {
 	t_vec3	local;
 
@@ -48,7 +48,7 @@ static t_vec3	calc_local_tangent(\
 	local = mat4_transform_point(&(prim->to_local), point);
 	if (local.x * local.x + local.y * local.y < EPSILON * EPSILON)
 		return (vec3(1.0f, 0.0f, 0.0f));
-	if (uv_type == UV_LOWER_CAP)
+	if (uv->layout.is_flip)
 		return (vec3(local.y, -local.x, 0.0f));
 	return (vec3(-local.y, local.x, 0.0f));
 }

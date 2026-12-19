@@ -57,7 +57,7 @@ uv.u = (atan2f(p.y, p.x) + M_PI) / (2.0f * M_PI);
 平面は方位角を使わない。
 
 - **平面**：`u = frac(x * pattern_scale.u - 0.5)`、`v = frac(y * pattern_scale.v - 0.5)`
-- **円盤**：`u` は方位角、`v` は `hypot(x, y)`。半径はスケールに吸収されている。`UV_LOWER_CAP` のときに `u` と `v` を反転する分岐は従来どおり
+- **円盤**：`u` は方位角、`v` は `hypot(x, y)`。半径はスケールに吸収されている。`is_flip == true` のときに `u` と `v` を反転する分岐は従来どおり
 
 ## 2.1 平面の pattern_scale
 

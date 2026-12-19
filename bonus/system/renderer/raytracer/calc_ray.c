@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/11 21:04:16 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/11/06 22:57:48 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/16 22:44:52 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,13 +35,15 @@ t_ray	calc_ray(t_ivec2 pixel, uint32_t *seed)
 	viewport = get_viewport();
 	t = get_ray_target(pixel, seed);
 	ray.dir = vec3_normalize(\
-				vec3_add(camera->dir, \
+				vec3_add(camera->model.dir, \
 				vec3_add(\
-					vec3_scale(t.x * viewport->half_size.width, camera->right), \
-					vec3_scale(t.y * viewport->half_size.height, camera->up) \
+					vec3_scale(t.x * viewport->half_size.width, \
+								camera->model.right), \
+					vec3_scale(t.y * viewport->half_size.height, \
+								camera->model.up) \
 				)) \
 			);
-	ray.origin = camera->pos;
+	ray.origin = camera->model.coordinate;
 	return (ray);
 }
 
