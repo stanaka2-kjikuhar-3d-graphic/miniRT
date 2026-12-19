@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/21 07:18:42 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/12 08:29:47 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/19 17:37:14 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,8 +16,8 @@
 
 #include "config_bonus.h"
 
-#include "../parse_setting_private.h"
-#include "../../parser_private.h"
+#include "../parse_setting_private_bonus.h"
+#include "../../parser_private_bonus.h"
 
 static const t_optional_field	g_optional_fields[OPTIONAL_FIELD_COUNT] = {\
 	[OPTIONAL_TEXTURE] = {\

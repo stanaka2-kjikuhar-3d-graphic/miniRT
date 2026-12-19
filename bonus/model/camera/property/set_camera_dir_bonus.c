@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/17 03:46:13 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/17 04:53:24 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/19 17:37:14 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,7 @@
 
 #include "camera_bonus.h"
 
-#include "../camera_private.h"
+#include "../camera_private_bonus.h"
 
 void	set_camera_dir(t_vec3 dir)
 {

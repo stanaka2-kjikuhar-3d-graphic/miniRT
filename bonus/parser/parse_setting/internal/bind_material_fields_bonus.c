@@ -6,11 +6,11 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/13 14:59:56 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/16 22:43:17 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/19 17:37:14 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../parse_setting_private.h"
+#include "../parse_setting_private_bonus.h"
 
 void	bind_material_fields(t_optional_field *fields, t_material *material)
 {

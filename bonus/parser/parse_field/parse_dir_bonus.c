@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/11 23:37:14 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/10/20 00:01:44 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/19 17:37:14 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,7 +25,7 @@ due to norminette=3.3.55 bug.
 #include "vector_bonus.h"
 #include "logger_bonus.h"
 
-#include "../parser_private.h"
+#include "../parser_private_bonus.h"
 
 static bool	build_normalized_hint(t_vec3 dir, char *hint);
 

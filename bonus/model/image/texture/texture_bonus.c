@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/27 19:06:13 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/11/01 17:17:57 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/19 17:37:14 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,8 +21,8 @@
 #include "dynamic_array_bonus.h"
 #include "texture_bonus.h"
 
-#include "./texture_private.h"
-#include "../image_private.h"
+#include "./texture_private_bonus.h"
+#include "../image_private_bonus.h"
 
 static t_dynamic_array	g_textures = (t_dynamic_array){\
 										.type_size = sizeof(t_texture) \

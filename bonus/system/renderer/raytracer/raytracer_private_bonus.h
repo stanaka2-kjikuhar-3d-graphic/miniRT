@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/30 16:39:37 by kjikuhar          #+#    #+#             */
-/*   Updated: 2026/11/03 19:26:56 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/19 17:37:14 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,7 @@
 # include "color_bonus.h"
 # include "vector_bonus.h"
 
-# include "../renderer_private.h"
+# include "../renderer_private_bonus.h"
 
 typedef struct s_weights
 {

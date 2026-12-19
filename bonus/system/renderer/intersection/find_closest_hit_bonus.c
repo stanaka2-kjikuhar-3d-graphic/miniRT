@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/16 22:46:14 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/11/06 06:26:19 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/19 17:37:14 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,8 +17,8 @@
 #include "ray_bonus.h"
 #include "vector_bonus.h"
 
-#include "./intersection_private.h"
-#include "../renderer_private.h"
+#include "./intersection_private_bonus.h"
+#include "../renderer_private_bonus.h"
 
 #define CORRECT_EPSILON 0.0001f // 1e-4
 

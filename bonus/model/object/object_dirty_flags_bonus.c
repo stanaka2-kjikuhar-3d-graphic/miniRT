@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   object_dirty_flags_bonus.c                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kjikuhar <kjikuhar@student.42tokyo.jp>     +#+  +:+       +#+        */
+/*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/18 12:00:00 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/19 15:31:38 by kjikuhar         ###   ########.fr       */
+/*   Updated: 2026/12/19 17:37:14 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,7 @@
 #include "object_bonus.h"
 #include "builder_bonus.h"
 
-#include "./object_private.h"
+#include "./object_private_bonus.h"
 
 void	set_object_dirty_flags(t_object_id id, uint32_t flags)
 {

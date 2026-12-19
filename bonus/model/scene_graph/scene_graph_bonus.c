@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 12:00:00 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/18 14:12:48 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/19 17:37:14 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,7 @@
 #include "scene_graph_bonus.h"
 #include "dynamic_array_bonus.h"
 
-#include "./scene_graph_private.h"
+#include "./scene_graph_private_bonus.h"
 
 static t_dynamic_array	g_scene_nodes = (t_dynamic_array){\
 										.type_size = sizeof(t_scene_node) \

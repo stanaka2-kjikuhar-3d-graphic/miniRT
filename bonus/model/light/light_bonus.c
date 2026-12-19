@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/10 22:13:27 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/10/18 09:36:05 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/19 17:37:14 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,7 @@
 #include "light_bonus.h"
 #include "dynamic_array_bonus.h"
 
-#include "./light_private.h"
+#include "./light_private_bonus.h"
 
 static t_dynamic_array	g_lights = (t_dynamic_array){\
 										.type_size = sizeof(t_light) \

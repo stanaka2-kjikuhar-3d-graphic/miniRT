@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/24 00:06:48 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/10/26 21:40:53 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/19 17:37:14 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,7 @@
 
 #include "logger_bonus.h"
 
-#include "./logger_private.h"
+#include "./logger_private_bonus.h"
 
 bool	print_log_hints(enum e_log_level level, char const **multi_hints)
 {

@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/09 21:15:21 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/19 16:24:36 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/19 17:37:14 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,7 @@
 
 #include "logger_bonus.h"
 
-#include "./parser_private.h"
+#include "./parser_private_bonus.h"
 
 bool	parse_scene(char const *filename, t_list **scene_input)
 {

@@ -6,13 +6,13 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/18 14:50:57 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/18 14:51:22 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/19 17:37:14 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "viewport_bonus.h"
 
-#include "../../controller_private.h"
+#include "../../controller_private_bonus.h"
 
 void	camera_rotate_action(enum e_camera_action action, float delta)
 {

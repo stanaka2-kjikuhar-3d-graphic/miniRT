@@ -6,13 +6,13 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/19 17:50:36 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/10/18 08:06:03 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/19 17:37:14 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "vector_bonus.h"
 
-#include "../image_private.h"
+#include "../image_private_bonus.h"
 
 unsigned int	get_image_uv_pixel(t_image const *image, t_vec2 uv)
 {

@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/07 02:04:11 by kjikuhar          #+#    #+#             */
-/*   Updated: 2026/10/26 21:08:11 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/19 17:37:14 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,7 @@
 #include "vector_bonus.h"
 #include "primitive_bonus.h"
 
-#include "../intersection_private.h"
+#include "../intersection_private_bonus.h"
 
 /* Ray solved in the unit form space. See docs/primitive_intersection.md. */
 float	calc_primitive_intersection(\

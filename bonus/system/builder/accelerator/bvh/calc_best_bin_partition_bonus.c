@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/16 15:39:17 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/10/27 20:45:19 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/19 17:37:14 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,7 @@
 #include "bvh_bonus.h"
 #include "vector_bonus.h"
 
-#include "../accelerator_private.h"
+#include "../accelerator_private_bonus.h"
 
 static t_range	calc_centroid_range(\
 					size_t start, size_t count, enum e_axis axis);

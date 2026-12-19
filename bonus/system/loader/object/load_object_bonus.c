@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   load_object_bonus.c                                :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kjikuhar <kjikuhar@student.42tokyo.jp>     +#+  +:+       +#+        */
+/*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 07:51:16 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/19 15:26:54 by kjikuhar         ###   ########.fr       */
+/*   Updated: 2026/12/19 17:37:14 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,8 +18,8 @@
 #include "scene_graph_bonus.h"
 #include "loader_bonus.h"
 
-#include "./loader_object_private.h"
-#include "../loader_private.h"
+#include "./loader_object_private_bonus.h"
+#include "../loader_private_bonus.h"
 
 static bool	set_type_property(enum e_scene_input type, \
 				t_object_id object_id, t_object_property const *property);

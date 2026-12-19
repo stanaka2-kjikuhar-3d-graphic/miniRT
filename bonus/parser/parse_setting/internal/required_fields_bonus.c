@@ -6,14 +6,14 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/29 19:20:00 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/19 16:24:45 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/19 17:37:14 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <stddef.h>
 
-#include "../parse_setting_private.h"
-#include "../../parser_private.h"
+#include "../parse_setting_private_bonus.h"
+#include "../../parser_private_bonus.h"
 
 static const t_required_field	g_required_fields[REQUIRED_FIELD_COUNT] = {\
 	[REQUIRED_COORDINATE] = {\

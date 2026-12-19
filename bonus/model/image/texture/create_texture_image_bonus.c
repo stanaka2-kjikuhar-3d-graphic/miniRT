@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/01 16:55:11 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/18 20:47:16 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/19 17:37:14 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,8 +19,8 @@
 #include "window_bonus.h"
 #include "logger_bonus.h"
 
-#include "./texture_private.h"
-#include "../image_private.h"
+#include "./texture_private_bonus.h"
+#include "../image_private_bonus.h"
 
 bool	create_texture_image(char *filepath, t_texture *texture)
 {

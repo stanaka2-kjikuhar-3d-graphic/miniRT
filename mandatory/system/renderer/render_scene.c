@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/19 21:38:45 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/19 16:52:00 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/19 17:40:58 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,6 @@
 #include "mlx.h"
 
 #include "config.h"
-#include "renderer.h"
 #include "viewport.h"
 #include "vector.h"
 #include "window.h"

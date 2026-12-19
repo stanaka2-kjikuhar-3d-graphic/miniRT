@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/01 22:02:55 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/18 16:28:03 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/19 17:37:14 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,8 +17,8 @@
 #include "vector_bonus.h"
 #include "window_bonus.h"
 
-#include "./window_buffer_private.h"
-#include "../image_private.h"
+#include "./window_buffer_private_bonus.h"
+#include "../image_private_bonus.h"
 
 void	resolve_viewport_to_window_buffer(enum e_window_buffer type)
 {

@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/16 16:42:19 by kjikuhar          #+#    #+#             */
-/*   Updated: 2026/10/26 21:08:04 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/19 17:37:14 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,7 @@
 #include "vector_bonus.h"
 #include "primitive_bonus.h"
 
-#include "../intersection_private.h"
+#include "../intersection_private_bonus.h"
 
 static t_quadric_coeffs	local_coefficients(t_mat4 const *q, t_ray const *local);
 static t_roots			solve_linear(float b, float c);

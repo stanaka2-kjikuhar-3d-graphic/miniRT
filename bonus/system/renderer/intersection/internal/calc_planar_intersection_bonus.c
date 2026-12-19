@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/07 02:12:47 by kjikuhar          #+#    #+#             */
-/*   Updated: 2026/10/26 21:49:47 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/19 17:37:14 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,7 @@
 #include "ray_bonus.h"
 #include "primitive_bonus.h"
 
-#include "../intersection_private.h"
+#include "../intersection_private_bonus.h"
 
 float	calc_planar_intersection(t_primitive const *prim, t_ray const *local)
 {

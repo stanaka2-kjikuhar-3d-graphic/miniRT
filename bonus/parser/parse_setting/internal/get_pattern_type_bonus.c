@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/11 19:38:30 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/10/26 21:41:54 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/19 17:37:14 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 
 #include "material_bonus.h"
 
-#include "../parse_setting_private.h"
+#include "../parse_setting_private_bonus.h"
 
 enum e_pattern_type	get_pattern_type(char const **optional_elements)
 {

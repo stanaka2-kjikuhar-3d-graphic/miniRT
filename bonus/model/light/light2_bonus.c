@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/17 00:09:39 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/10/18 09:31:38 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/19 17:37:14 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,7 @@
 #include "light_bonus.h"
 #include "dynamic_array_bonus.h"
 
-#include "./light_private.h"
+#include "./light_private_bonus.h"
 
 size_t	get_light_count(void)
 {

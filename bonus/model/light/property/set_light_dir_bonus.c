@@ -6,13 +6,13 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/17 05:40:24 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/17 05:41:40 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/19 17:37:14 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "light_bonus.h"
 
-#include "../light_private.h"
+#include "../light_private_bonus.h"
 
 void	set_light_dir(t_light_id id, t_vec3 dir)
 {

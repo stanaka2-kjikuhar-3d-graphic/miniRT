@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/25 22:16:28 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/10/26 22:13:34 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/19 17:37:14 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,8 +15,8 @@
 #include "object_bonus.h"
 #include "material_bonus.h"
 
-#include "./material_private.h"
-#include "../object_private.h"
+#include "./material_private_bonus.h"
+#include "../object_private_bonus.h"
 
 bool	set_object_material(t_object_id id, t_material const *material)
 {

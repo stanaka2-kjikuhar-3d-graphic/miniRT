@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/02 00:22:38 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/10/22 23:23:18 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/19 17:37:14 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 
 #include "logger_bonus.h"
 
-#include "../parser_private.h"
+#include "../parser_private_bonus.h"
 
 bool	parse_checker_count(char const *element, int *checker_count)
 {

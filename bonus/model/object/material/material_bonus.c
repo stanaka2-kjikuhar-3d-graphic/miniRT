@@ -6,14 +6,14 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/25 20:32:04 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/10/26 21:09:58 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/19 17:37:14 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "material_bonus.h"
 #include "dynamic_array_bonus.h"
 
-#include "./material_private.h"
+#include "./material_private_bonus.h"
 
 static t_dynamic_array	g_materials = (t_dynamic_array){\
 										.type_size = sizeof(t_material) \

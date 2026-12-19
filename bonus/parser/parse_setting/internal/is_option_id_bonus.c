@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/03 02:33:05 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/10/24 06:46:36 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/19 17:37:14 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,7 @@
 
 #include "ft_string.h"
 
-#include "../parse_setting_private.h"
+#include "../parse_setting_private_bonus.h"
 
 bool	is_option_id(char const *id, char const *optional_element)
 {

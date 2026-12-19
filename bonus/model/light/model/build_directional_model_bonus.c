@@ -6,15 +6,15 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 07:50:38 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/17 05:32:25 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/19 17:37:14 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "light_bonus.h"
 #include "color_bonus.h"
 
-#include "./light_model_private.h"
-#include "../light_private.h"
+#include "./light_model_private_bonus.h"
+#include "../light_private_bonus.h"
 
 void	build_directional_model(t_light_id id)
 {

@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/06 21:30:01 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/10/26 22:12:22 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/19 17:37:14 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,8 +20,8 @@
 #include "camera_bonus.h"
 #include "camera_space_bonus.h"
 
-#include "../object_private.h"
-#include "./object_primitive_private.h"
+#include "../object_private_bonus.h"
+#include "./object_primitive_private_bonus.h"
 
 /*
   x^2 + y^2 = a * z  ->  X^2 + Y^2 = Z  needs s^2 = a * sz.

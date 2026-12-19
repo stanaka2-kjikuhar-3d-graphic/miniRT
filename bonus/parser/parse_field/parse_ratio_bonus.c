@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/29 19:14:27 by kjikuhar          #+#    #+#             */
-/*   Updated: 2026/12/12 08:28:32 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/19 17:37:14 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 
 #include "logger_bonus.h"
 
-#include "../parser_private.h"
+#include "../parser_private_bonus.h"
 
 bool	parse_ratio(char const *element, float *ratio)
 {

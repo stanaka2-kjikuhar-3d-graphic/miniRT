@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/18 08:09:08 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/18 16:28:09 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/19 17:37:14 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,7 @@
 
 # include "window_buffer_bonus.h"
 
-# include "../image_private.h"
+# include "../image_private_bonus.h"
 
 t_image	*get_window_buffer(enum e_window_buffer type);
 bool	create_image(t_image *image);

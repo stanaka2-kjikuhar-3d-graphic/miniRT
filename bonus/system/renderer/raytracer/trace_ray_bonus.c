@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/30 16:41:09 by kjikuhar          #+#    #+#             */
-/*   Updated: 2026/10/26 21:49:24 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/19 17:37:14 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,8 +15,8 @@
 #include "color_bonus.h"
 #include "ray_bonus.h"
 
-#include "./raytracer_private.h"
-#include "../renderer_private.h"
+#include "./raytracer_private_bonus.h"
+#include "../renderer_private_bonus.h"
 
 static t_color	calc_local(t_ray const *ray, t_hit const *hit, float weight);
 static t_color	calc_reflected(t_ray const *ray, \

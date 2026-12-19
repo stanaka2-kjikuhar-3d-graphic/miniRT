@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/31 21:06:09 by kjikuhar          #+#    #+#             */
-/*   Updated: 2026/12/19 16:38:40 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/19 17:40:50 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,6 @@
 #include "render_mode.h"
 #include "viewport.h"
 
-#include "renderer.h"
 #include "./renderer_private.h"
 
 void	render_pixel(t_ivec2 pixel, uint32_t *seed)

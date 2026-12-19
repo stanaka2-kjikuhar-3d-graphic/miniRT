@@ -6,13 +6,13 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 21:00:00 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/18 10:57:24 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/19 17:37:14 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "object_bonus.h"
 
-#include "../object_private.h"
+#include "../object_private_bonus.h"
 
 bool	init_object_property(t_object_id id, \
 	enum e_object_property type, t_object_property const *property)

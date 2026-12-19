@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/31 21:06:09 by kjikuhar          #+#    #+#             */
-/*   Updated: 2026/12/19 16:38:40 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/19 17:37:14 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,7 @@
 #include "viewport_bonus.h"
 
 #include "renderer_bonus.h"
-#include "./renderer_private.h"
+#include "./renderer_private_bonus.h"
 
 void	render_pixel(t_ivec2 pixel, uint32_t *seed)
 {

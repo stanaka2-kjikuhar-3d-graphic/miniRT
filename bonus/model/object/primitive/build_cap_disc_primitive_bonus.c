@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   build_cap_disc_primitive_bonus.c                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kjikuhar <kjikuhar@student.42tokyo.jp>     +#+  +:+       +#+        */
+/*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 12:00:00 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/19 15:29:11 by kjikuhar         ###   ########.fr       */
+/*   Updated: 2026/12/19 17:37:14 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,8 +18,8 @@
 #include "camera_bonus.h"
 #include "camera_space_bonus.h"
 
-#include "../object_private.h"
-#include "./object_primitive_private.h"
+#include "../object_private_bonus.h"
+#include "./object_primitive_private_bonus.h"
 
 static t_vec3	get_cap_coordinate(t_object_property const *property);
 static t_vec3	get_cap_normal(t_object_property const *primitive);

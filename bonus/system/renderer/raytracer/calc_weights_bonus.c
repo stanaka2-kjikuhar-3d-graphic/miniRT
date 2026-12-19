@@ -6,15 +6,15 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/10 22:03:03 by kjikuhar          #+#    #+#             */
-/*   Updated: 2026/10/26 21:44:53 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/19 17:37:14 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "config_bonus.h"
 #include "ray_bonus.h"
 
-#include "./raytracer_private.h"
-#include "../renderer_private.h"
+#include "./raytracer_private_bonus.h"
+#include "../renderer_private_bonus.h"
 
 t_weights	calc_weights(t_ray const *ray, t_hit const *hit, int depth)
 {

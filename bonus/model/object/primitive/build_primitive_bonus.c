@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   build_primitive_bonus.c                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kjikuhar <kjikuhar@student.42tokyo.jp>     +#+  +:+       +#+        */
+/*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/14 00:39:44 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/19 15:21:17 by kjikuhar         ###   ########.fr       */
+/*   Updated: 2026/12/19 17:37:14 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,8 +14,8 @@
 
 #include "object_bonus.h"
 
-#include "../object_private.h"
-#include "./object_primitive_private.h"
+#include "../object_private_bonus.h"
+#include "./object_primitive_private_bonus.h"
 
 bool	build_primitive(t_object_id id)
 {

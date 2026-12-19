@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/13 21:10:11 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/16 23:43:35 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/19 17:37:14 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,7 @@
 #include "bvh_bonus.h"
 #include "flat_list_bonus.h"
 
-#include "./accelerator_private.h"
+#include "./accelerator_private_bonus.h"
 
 static void		count_each_object(void);
 static void		partition_objects(void);

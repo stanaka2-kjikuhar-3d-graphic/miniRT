@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/14 12:36:35 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/09 23:47:57 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/19 17:37:14 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,7 @@
 #include "config_bonus.h"
 #include "bvh_bonus.h"
 
-#include "../accelerator_private.h"
+#include "../accelerator_private_bonus.h"
 
 static void	separate_left_and_right_bins(size_t start, size_t count, \
 					t_bin_partition const *partition);

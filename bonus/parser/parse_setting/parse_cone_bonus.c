@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/22 20:37:35 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/16 22:47:48 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/19 17:37:14 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,7 @@
 #include "loader_bonus.h"
 #include "logger_bonus.h"
 
-#include "./parse_setting_private.h"
+#include "./parse_setting_private_bonus.h"
 
 #define REQUIRED_COUNT 5
 

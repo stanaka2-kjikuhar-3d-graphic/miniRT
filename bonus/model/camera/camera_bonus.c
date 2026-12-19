@@ -6,13 +6,13 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/10 22:13:24 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/10/26 21:02:22 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/19 17:37:14 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "camera_bonus.h"
 
-#include "./camera_private.h"
+#include "./camera_private_bonus.h"
 
 static t_camera	g_camera;
 

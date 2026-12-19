@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/04 17:01:07 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/11/01 17:03:00 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/19 17:37:14 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,7 @@
 # include "texture_bonus.h"
 # include "dynamic_array_bonus.h"
 
-# include "../image_private.h"
+# include "../image_private_bonus.h"
 
 typedef struct s_texture
 {

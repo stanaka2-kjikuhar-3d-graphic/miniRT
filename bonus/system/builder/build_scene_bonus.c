@@ -6,17 +6,16 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/16 22:37:39 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/19 16:25:02 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/19 17:38:11 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <stdbool.h>
 
 #include "camera_bonus.h"
-#include "camera_space_bonus.h"
+#include "builder_bonus.h"
 
-#include "./include/builder.h"
-#include "./builder_private.h"
+#include "./builder_private_bonus.h"
 
 bool	build_scene(void)
 {

@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/19 20:51:44 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/18 10:25:30 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/19 17:39:04 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,10 +33,10 @@ enum e_light
 
 enum e_light_attr
 {
-	LIGHT_BONUS_HAS_POSITION = (1 << 0),
-	LIGHT_BONUS_HAS_DIRECTION = (1 << 1),
-	LIGHT_BONUS_HAS_ATTENUATION = (1 << 2),
-	LIGHT_BONUS_HAS_SPOT_ANGLE = (1 << 3),
+	LIGHT_HAS_POSITION = (1 << 0),
+	LIGHT_HAS_DIRECTION = (1 << 1),
+	LIGHT_HAS_ATTENUATION = (1 << 2),
+	LIGHT_HAS_SPOT_ANGLE = (1 << 3),
 };
 
 typedef struct s_light_property

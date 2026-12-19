@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/16 15:20:00 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/10/15 06:15:29 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/19 17:37:14 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,7 @@
 #include "config_bonus.h"
 #include "object_bonus.h"
 
-#include "../accelerator_private.h"
+#include "../accelerator_private_bonus.h"
 
 size_t	calc_bin_index(t_object const *object, t_bin_partition const *partition)
 {

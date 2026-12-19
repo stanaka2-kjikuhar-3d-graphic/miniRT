@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/09 22:43:09 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/12 11:58:05 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/19 17:37:14 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,8 +19,8 @@
 #include "logger_bonus.h"
 #include "loader_bonus.h"
 
-#include "./parse_settings_private.h"
-#include "../parser_private.h"
+#include "./parse_settings_private_bonus.h"
+#include "../parser_private_bonus.h"
 
 static bool	parse_line(char *line, bool *used, t_list **scene_input);
 static bool	parse_setting(\

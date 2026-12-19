@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/07 01:12:33 by kjikuhar          #+#    #+#             */
-/*   Updated: 2026/10/26 21:09:21 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/19 17:37:14 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,7 @@
 #include "matrix_bonus.h"
 #include "primitive_bonus.h"
 
-#include "../object_primitive_private.h"
+#include "../object_primitive_private_bonus.h"
 
 /*
         frame                          t_primitive

@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/31 21:05:45 by kjikuhar          #+#    #+#             */
-/*   Updated: 2026/11/03 19:26:25 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/19 17:37:14 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,8 +16,8 @@
 #include "ray_bonus.h"
 #include "color_bonus.h"
 
-#include "./raytracer_private.h"
-#include "../renderer_private.h"
+#include "./raytracer_private_bonus.h"
+#include "../renderer_private_bonus.h"
 
 t_color	phong_pixel(t_ivec2 pixel, uint32_t *seed)
 {

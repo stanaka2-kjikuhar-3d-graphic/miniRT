@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/10 21:09:40 by kjikuhar          #+#    #+#             */
-/*   Updated: 2026/11/03 21:04:22 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/19 17:37:14 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,7 @@
 # include "aabb_bonus.h"
 # include "range_bonus.h"
 
-# include "../renderer_private.h"
+# include "../renderer_private_bonus.h"
 
 typedef struct s_quadric_coeffs
 {

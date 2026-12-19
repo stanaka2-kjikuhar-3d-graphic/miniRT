@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/19 00:51:51 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/10/04 20:59:25 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/19 17:37:14 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 #include "object_bonus.h"
 #include "ray_bonus.h"
 
-#include "./surface_private.h"
+#include "./surface_private_bonus.h"
 
 t_vec3	calc_object_normal(\
 	t_object const *object, t_ray const *ray, t_vec3 point)

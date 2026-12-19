@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   bvh_shading_bonus.c                                :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kjikuhar <kjikuhar@student.42tokyo.jp>     +#+  +:+       +#+        */
+/*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/16 22:20:00 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/19 15:25:01 by kjikuhar         ###   ########.fr       */
+/*   Updated: 2026/12/19 17:37:14 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,7 @@
 #include "bvh_bonus.h"
 #include "range_bonus.h"
 
-#include "../intersection_private.h"
+#include "../intersection_private_bonus.h"
 
 static bool	shadow_traverse_node(t_ray const *ray, t_range range, \
 				t_bvh_node const *node);

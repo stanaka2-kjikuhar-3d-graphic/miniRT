@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/16 20:29:10 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/19 16:24:50 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/19 17:37:14 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,8 +17,8 @@
 #include "flat_list_bonus.h"
 #include "ray_bonus.h"
 
-#include "../intersection_private.h"
-#include "../../renderer_private.h"
+#include "../intersection_private_bonus.h"
+#include "../../renderer_private_bonus.h"
 
 void	flat_list_intersection(t_hit *hit, t_ray const *ray)
 {

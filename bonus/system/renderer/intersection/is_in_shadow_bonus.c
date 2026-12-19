@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/18 14:38:36 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/11/06 06:57:04 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/19 17:37:14 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,8 +18,8 @@
 #include "range_bonus.h"
 #include "config_bonus.h"
 
-#include "./intersection_private.h"
-#include "../renderer_private.h"
+#include "./intersection_private_bonus.h"
+#include "../renderer_private_bonus.h"
 
 #define NORMAL_BIAS 0.0001f // 1e-4
 #define LIGHT_BIAS 0.000001f // 1e-6

@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/29 15:26:47 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/18 20:00:14 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/19 17:36:17 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,7 @@
 #include "logger_bonus.h"
 #include "window_bonus.h"
 
-#include "./window_private.h"
+#include "./window_private_bonus.h"
 
 static void	*g_win_ptrs[WINDOW_COUNT];
 

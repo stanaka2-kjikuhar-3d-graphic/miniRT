@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/17 16:31:30 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/11/06 05:50:00 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/19 17:37:14 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,8 +17,8 @@
 #include "vector_bonus.h"
 #include "material_bonus.h"
 
-#include "./surface_private.h"
-#include "../renderer_private.h"
+#include "./surface_private_bonus.h"
+#include "../renderer_private_bonus.h"
 
 static t_vec3	calc_shading_normal(t_hit *hit);
 

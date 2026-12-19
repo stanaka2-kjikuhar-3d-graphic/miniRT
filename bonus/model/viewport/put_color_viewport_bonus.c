@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/01 21:01:36 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/11/03 06:11:34 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/19 17:37:14 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,7 @@
 #include "vector_bonus.h"
 #include "config_bonus.h"
 
-#include "./viewport_private.h"
+#include "./viewport_private_bonus.h"
 
 void	put_color_viewport(\
 	enum e_buffering_mode mode, t_ivec2 pixel, t_color color)

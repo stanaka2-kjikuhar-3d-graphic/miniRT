@@ -6,13 +6,13 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/17 04:14:45 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/17 04:42:46 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/19 17:37:14 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "camera_bonus.h"
 
-#include "../camera_private.h"
+#include "../camera_private_bonus.h"
 
 void	set_camera_coordinate(t_vec3 coordinate)
 {

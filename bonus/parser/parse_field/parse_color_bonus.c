@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/16 16:11:18 by kjikuhar          #+#    #+#             */
-/*   Updated: 2026/10/26 21:07:29 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/19 17:37:14 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,7 @@
 #include "logger_bonus.h"
 #include "color_bonus.h"
 
-#include "../parser_private.h"
+#include "../parser_private_bonus.h"
 
 static bool	check_separator(const char *element, enum e_color_channel i);
 static bool	parse_color_channel(char const **element, long *channel);
