@@ -1,0 +1,47 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   create_texture_image.c                             :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/11/01 16:55:11 by stanaka2          #+#    #+#             */
+/*   Updated: 2026/12/18 20:47:16 by stanaka2         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include <stdlib.h>
+#include <stdbool.h>
+
+#include "mlx.h"
+#include "ft_string.h"
+
+#include "window.h"
+#include "logger.h"
+
+#include "./texture_private.h"
+#include "../image_private.h"
+
+bool	create_texture_image(char *filepath, t_texture *texture)
+{
+	texture->image = malloc(sizeof(t_image));
+	texture->filepath = ft_strdup(filepath);
+	if (texture->image == NULL || texture->filepath == NULL)
+	{
+		print_log_errno(LOG_ERROR);
+		free(texture->image);
+		texture->image = NULL;
+		free(texture->filepath);
+		texture->filepath = NULL;
+		return (false);
+	}
+	if (!create_image_from_xpm(texture->image, filepath))
+	{
+		free(texture->image);
+		texture->image = NULL;
+		free(texture->filepath);
+		texture->filepath = NULL;
+		return (false);
+	}
+	return (true);
+}
