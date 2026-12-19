@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main_key_release_hook.c                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
+/*   By: kjikuhar <kjikuhar@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/19 20:31:05 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/18 23:46:20 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/19 15:40:42 by kjikuhar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,7 @@
 #include "window.h"
 #include "controller.h"
 
-#include "../../controller_private.h"
+#include "../controller_private.h"
 
 static void	switch_render_mode(void);
 static void	switch_phong_mode(void);
@@ -31,11 +31,6 @@ int	main_key_release_hook(int keycode, void *param)
 	ctx = param;
 	if (keycode == XK_Shift_L || keycode == XK_Shift_R)
 		ctx->main.shift = false;
-	else if (keycode == XK_Tab)
-	{
-		if (!sub_window_action(ctx))
-			mlx_loop_end(get_mlx_ptr());
-	}
 	else if (keycode == XK_m)
 		switch_render_mode();
 	else if (keycode == XK_b)

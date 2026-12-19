@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   setup_mlx_window.c                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
+/*   By: kjikuhar <kjikuhar@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/29 05:38:03 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/18 17:12:23 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/19 15:42:20 by kjikuhar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,18 +28,5 @@ bool	setup_mlx_window(void)
 		return (false);
 	}
 	mlx_clear_window(get_mlx_ptr(), get_win_ptr(MAIN_WINDOW));
-	return (true);
-}
-
-bool	setup_mlx_sub_window(void)
-{
-	if (!create_window_buffer(\
-			SUB_WINDOW_BUFFER, SUB_WINDOW_WIDTH, SUB_WINDOW_HEIGHT) \
-		|| !create_window(\
-			SUB_WINDOW, SUB_WINDOW_WIDTH, SUB_WINDOW_HEIGHT, SUB_WINDOW_TITLE))
-	{
-		return (false);
-	}
-	mlx_clear_window(get_mlx_ptr(), get_win_ptr(SUB_WINDOW));
 	return (true);
 }

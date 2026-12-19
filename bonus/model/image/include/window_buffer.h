@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   window_buffer.h                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
+/*   By: kjikuhar <kjikuhar@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/17 17:36:29 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/18 16:27:31 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/19 15:43:28 by kjikuhar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,6 @@
 enum e_window_buffer
 {
 	MAIN_WINDOW_BUFFER,
-	SUB_WINDOW_BUFFER,
 	WINDOW_BUFFER_COUNT,
 };
 
