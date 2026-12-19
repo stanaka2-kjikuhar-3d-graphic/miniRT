@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/21 07:23:58 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/10/24 06:41:13 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/19 16:31:36 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,12 +24,4 @@ void	bind_field_value(\
 		value->color = ptr;
 	else if (type == FIELD_FLOAT)
 		value->floating_point = ptr;
-	else if (type == FIELD_INT)
-		value->integer = ptr;
-	else if (type == FIELD_LONG)
-		value->long_integer = ptr;
-	else if (type == FIELD_BOOL)
-		value->boolean = ptr;
-	else if (type == FIELD_TEXTURE_ID)
-		value->texture_id = ptr;
 }

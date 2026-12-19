@@ -6,7 +6,7 @@
 #    By: kjikuhar <kjikuhar@student.42tokyo.jp>     +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/05/14 13:25:37 by kjikuhar          #+#    #+#              #
-#    Updated: 2026/12/19 15:45:04 by kjikuhar         ###   ########.fr        #
+#    Updated: 2026/12/19 16:35:18 by stanaka2         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -462,7 +462,6 @@ SRCS	+=	parse_ambient_light.c \
 # parser/parse_setting/internal
 SRCS	+=	bind_field_value.c \
 			count_split.c \
-			is_option_id.c \
 			parse_field.c \
 			parse_required_fields.c \
 			required_fields.c
@@ -481,8 +480,7 @@ SRCS	+=	parse_vec3.c \
 			parse_coordinate.c \
 			parse_ratio.c \
 			parse_fov.c \
-			parse_half_size.c \
-			parse_size.c
+			parse_half_size.c
 # system/builder
 SRCS	+=	build_scene.c
 # system/builder/accelerator

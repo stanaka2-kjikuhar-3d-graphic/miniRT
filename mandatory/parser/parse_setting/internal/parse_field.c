@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/19 22:51:27 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/10/24 06:41:43 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/19 16:31:36 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,13 +23,5 @@ bool	parse_field(enum e_field_type type, \
 		return (parser.color(element, value.color));
 	else if (type == FIELD_FLOAT)
 		return (parser.floating_point(element, value.floating_point));
-	else if (type == FIELD_INT)
-		return (parser.integer(element, value.integer));
-	else if (type == FIELD_LONG)
-		return (parser.long_integer(element, value.long_integer));
-	else if (type == FIELD_BOOL)
-		return (parser.boolean(element, value.boolean));
-	else if (type == FIELD_TEXTURE_ID)
-		return (parser.texture_id(element, value.texture_id));
 	return (false);
 }

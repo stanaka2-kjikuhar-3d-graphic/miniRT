@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/09 22:43:09 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/12 11:58:05 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/19 16:31:36 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,15 +34,9 @@ static const t_setting_parser	g_setting_parsers[SETTING_ID_COUNT] = {\
 		ERROR_ID_NO_CAMERA, ERROR_ID_DUP_CAMERA, parse_camera}, \
 	[SETTING_LIGHT] = {"L", \
 		ERROR_ID_NO_LIGHT, ERROR_ID_DUP_LIGHT, parse_point_light}, \
-	[SETTING_POINT_LIGHT] = {"pL", NULL, NULL, parse_point_light}, \
-	[SETTING_SPOT_LIGHT] = {"sL", NULL, NULL, parse_spot_light}, \
-	[SETTING_DIRECTIONAL_LIGHT] = {"dL", NULL, NULL, parse_directional_light}, \
 	[SETTING_SPHERE] = {"sp", NULL, NULL, parse_sphere}, \
 	[SETTING_PLANE] = {"pl", NULL, NULL, parse_plane}, \
-	[SETTING_CYLINDER] = {"cy", NULL, NULL, parse_cylinder}, \
-	[SETTING_CONE] = {"co", NULL, NULL, parse_cone}, \
-	[SETTING_HYPERBOLOID] = {"hb", NULL, NULL, parse_hyperboloid}, \
-	[SETTING_PARABOLOID] = {"pb", NULL, NULL, parse_paraboloid} \
+	[SETTING_CYLINDER] = {"cy", NULL, NULL, parse_cylinder} \
 };
 
 bool	parse_settings(t_list **line_list, t_list **scene_input)
@@ -80,6 +74,7 @@ static bool	parse_line(char *line, bool *used, t_list **scene_input)
 		free(input);
 		return (false);
 	}
+	ft_bzero(input, sizeof(*input));
 	elements = ft_split_set(line, " \f\r\t\v");
 	if (elements == NULL)
 	{
