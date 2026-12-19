@@ -12,8 +12,6 @@
 
 #include "object.h"
 
-#include "../../object_private.h"
-
 t_uv_pattern const	*get_uv_pattern(t_object_id id)
 {
 	t_object const	*object;

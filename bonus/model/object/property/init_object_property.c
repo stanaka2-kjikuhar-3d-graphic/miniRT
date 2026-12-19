@@ -15,7 +15,7 @@
 #include "../object_private.h"
 
 bool	init_object_property(t_object_id id, \
-	enum e_object_property type, t_object_property const *property)
+	enum e_object type, t_object_property const *property)
 {
 	t_object	*object;
 

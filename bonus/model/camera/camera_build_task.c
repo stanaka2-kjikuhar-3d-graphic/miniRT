@@ -11,9 +11,6 @@
 /* ************************************************************************** */
 
 #include <stdbool.h>
-#include <stdlib.h>
-
-#include "ft_lst.h"
 
 static bool		g_camera_build_task;
 

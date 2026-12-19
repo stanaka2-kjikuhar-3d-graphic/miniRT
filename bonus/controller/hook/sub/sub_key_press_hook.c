@@ -11,10 +11,8 @@
 /* ************************************************************************** */
 
 #include <X11/keysym.h>
+#include <stdbool.h>
 
-#include "mlx.h"
-
-#include "window.h"
 #include "controller.h"
 
 #include "../../controller_private.h"

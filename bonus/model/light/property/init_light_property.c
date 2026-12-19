@@ -10,8 +10,9 @@
 /*                                                                            */
 /* ************************************************************************** */
 
+#include <stdbool.h>
+
 #include "light.h"
-#include "vector.h"
 
 #include "../light_private.h"
 

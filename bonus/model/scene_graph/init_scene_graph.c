@@ -14,8 +14,6 @@
 
 #include "scene_graph.h"
 
-#include "./scene_graph_private.h"
-
 static t_scene_node_id	g_root_node;
 
 bool	init_scene_graph(void)

@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/18 12:00:00 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/18 12:00:00 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/19 08:38:39 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,7 +33,7 @@ bool	init_light_dirty_flags(t_light_id id, uint32_t flags)
 	t_light	*light;
 
 	light = get_mutable_light(id);
-	if (light->dirty_flags == 0 && !add_light_build_task(id))
+	if (!add_light_build_task(id))
 		return (false);
 	light->dirty_flags = flags;
 	return (true);

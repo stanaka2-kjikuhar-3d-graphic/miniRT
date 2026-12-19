@@ -17,7 +17,6 @@
 #include "ft_string.h"
 
 #include "window.h"
-#include "logger.h"
 #include "dynamic_array.h"
 #include "texture.h"
 

@@ -13,7 +13,7 @@
 #include <math.h>
 #include <stdbool.h>
 
-#include <ft_math.h>
+#include "ft_math.h"
 
 #include "object.h"
 #include "range.h"

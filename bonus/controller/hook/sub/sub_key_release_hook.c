@@ -11,9 +11,8 @@
 /* ************************************************************************** */
 
 #include <X11/keysym.h>
+#include <stdbool.h>
 
-#include "render_mode.h"
-#include "viewport.h"
 #include "controller.h"
 
 int	sub_key_release_hook(int keycode, void *param)

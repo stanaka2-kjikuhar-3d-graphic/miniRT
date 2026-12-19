@@ -12,7 +12,6 @@
 
 #include <math.h>
 
-#include "vector.h"
 #include "object.h"
 
 #include "../../object_private.h"

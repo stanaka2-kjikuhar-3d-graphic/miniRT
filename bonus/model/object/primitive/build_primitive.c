@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/14 00:39:44 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/19 06:05:20 by kjikuhar         ###   ########.fr       */
+/*   Updated: 2026/12/19 09:47:33 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,27 +19,26 @@
 
 bool	build_primitive(t_object_id id)
 {
-	enum e_object_property	type;
+	enum e_object	type;
 
 	type = get_object_property(id)->type;
-	get_mutable_object(id)->dirty_flags &= ~DIRTY_OBJECT_PRIMITIVE;
-	if (type == PROPERTY_SPHERE)
+	if (type == OBJECT_SPHERE)
 		return (build_sphere_primitive(id));
-	else if (type == PROPERTY_PLANE)
+	else if (type == OBJECT_PLANE)
 		return (build_plane_primitive(id));
-	else if (type == PROPERTY_CYLINDER)
+	else if (type == OBJECT_CYLINDER)
 		return (build_cylinder_primitive(id));
-	else if (type == PROPERTY_CYLINDER_LOWER_CAP \
-		|| type == PROPERTY_CYLINDER_UPPER_CAP \
-		|| type == PROPERTY_CONE_CAP \
-		|| type == PROPERTY_HYPERBOLOID_LOWER_CAP \
-		|| type == PROPERTY_HYPERBOLOID_UPPER_CAP)
+	else if (type == OBJECT_CYLINDER_LOWER_CAP \
+		|| type == OBJECT_CYLINDER_UPPER_CAP \
+		|| type == OBJECT_CONE_CAP \
+		|| type == OBJECT_HYPERBOLOID_LOWER_CAP \
+		|| type == OBJECT_HYPERBOLOID_UPPER_CAP)
 		return (build_cap_disc_primitive(id));
-	else if (type == PROPERTY_CONE)
+	else if (type == OBJECT_CONE)
 		return (build_cone_primitive(id));
-	else if (type == PROPERTY_HYPERBOLOID)
+	else if (type == OBJECT_HYPERBOLOID)
 		return (build_hyperboloid_primitive(id));
-	else if (type == PROPERTY_PARABOLOID)
+	else if (type == OBJECT_PARABOLOID)
 		return (build_paraboloid_primitive(id));
 	return (false);
 }

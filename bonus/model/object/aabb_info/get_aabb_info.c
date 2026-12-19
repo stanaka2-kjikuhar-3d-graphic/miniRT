@@ -13,8 +13,6 @@
 #include "object.h"
 #include "aabb.h"
 
-#include "../object_private.h"
-
 t_aabb_info const	*get_aabb_info(t_object_id id)
 {
 	t_object const	*object;

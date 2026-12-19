@@ -12,13 +12,11 @@
 
 #include <stdint.h>
 
-#include "ft_math.h"
-#include "config.h"
+#include "color.h"
 #include "vector.h"
 #include "render_mode.h"
 #include "viewport.h"
 
-#include "renderer.h"
 #include "./renderer_private.h"
 
 void	render_pixel(t_ivec2 pixel, uint32_t *seed)

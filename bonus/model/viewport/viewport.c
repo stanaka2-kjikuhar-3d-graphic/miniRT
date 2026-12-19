@@ -12,9 +12,7 @@
 
 #include <stdlib.h>
 #include <stdbool.h>
-#include <math.h>
 
-#include "ft_math.h"
 #include "ft_string.h"
 #include "logger.h"
 

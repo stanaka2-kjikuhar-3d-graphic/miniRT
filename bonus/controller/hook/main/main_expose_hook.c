@@ -12,7 +12,6 @@
 
 #include <mlx.h>
 
-#include "image.h"
 #include "window.h"
 #include "window_buffer.h"
 

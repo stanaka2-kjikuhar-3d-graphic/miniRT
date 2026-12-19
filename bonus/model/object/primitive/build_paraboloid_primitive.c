@@ -17,7 +17,6 @@
 #include "primitive.h"
 #include "object.h"
 #include "range.h"
-#include "camera.h"
 #include "camera_space.h"
 
 #include "../object_private.h"

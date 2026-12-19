@@ -29,6 +29,7 @@ int		sub_expose_hook(void *param);
 int		sub_key_press_hook(int keycode, void *param);
 int		sub_key_release_hook(int keycode, void *param);
 int		sub_button_press_hook(int button, int x, int y, void *param);
+int		sub_button_release_hook(int button, int x, int y, void *param);
 int		sub_button1_motion_hook(int x, int y, void *param);
 int		sub_client_message_hook(void *param);
 

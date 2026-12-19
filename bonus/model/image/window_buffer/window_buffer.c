@@ -16,7 +16,6 @@
 #include "mlx.h"
 #include "ft_string.h"
 
-#include "logger.h"
 #include "window.h"
 #include "window_buffer.h"
 

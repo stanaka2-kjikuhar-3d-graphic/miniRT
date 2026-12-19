@@ -13,10 +13,8 @@
 #include <stdlib.h>
 #include <stdbool.h>
 
-#include "mlx.h"
 #include "ft_string.h"
 
-#include "window.h"
 #include "logger.h"
 
 #include "./texture_private.h"

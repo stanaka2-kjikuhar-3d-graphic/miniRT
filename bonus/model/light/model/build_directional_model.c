@@ -11,7 +11,6 @@
 /* ************************************************************************** */
 
 #include "light.h"
-#include "color.h"
 
 #include "./light_model_private.h"
 #include "../light_private.h"

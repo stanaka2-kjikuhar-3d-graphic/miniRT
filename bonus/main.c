@@ -27,10 +27,9 @@
 #include "builder.h"
 #include "loader.h"
 #include "viewport.h"
-#include "camera.h"
+#include "controller.h"
 #include "image.h"
 #include "asset.h"
-#include "hook.h"
 
 static bool	is_valid_argument(int argc, char const *argv[]);
 static bool	init_settings(void);
@@ -60,6 +59,7 @@ int	main(int argc, char const *argv[])
 		cleanup();
 		return (EXIT_FAILURE);
 	}
+	init_ui_state();
 	if (!setup_mlx_window())
 	{
 		cleanup();

@@ -13,9 +13,10 @@
 #include <math.h>
 #include <stdbool.h>
 
-#include <ft_math.h>
+#include "ft_math.h"
 
 #include "object.h"
+#include "range.h"
 
 #include "../../object_private.h"
 
@@ -34,7 +35,7 @@ void	build_hyperboloid_cap_uv_layout(t_object_id id)
 		= (float)(2.0f * M_PI * property->hyperboloid.cap_radius) / len;
 	cap_ratio = property->hyperboloid.cap_radius / len;
 	layout->u_range = (t_range){.min = 0.0f, .max = 1.0f};
-	if (property->type == PROPERTY_HYPERBOLOID_UPPER_CAP)
+	if (property->type == OBJECT_HYPERBOLOID_UPPER_CAP)
 	{
 		layout->v_range = (t_range){.min = 0.0f, .max = cap_ratio};
 		layout->is_flip = false;

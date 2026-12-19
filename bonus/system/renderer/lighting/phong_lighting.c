@@ -17,6 +17,7 @@
 #include "color.h"
 #include "ray.h"
 #include "light.h"
+#include "vector.h"
 
 #include "./lighting_private.h"
 #include "../renderer_private.h"

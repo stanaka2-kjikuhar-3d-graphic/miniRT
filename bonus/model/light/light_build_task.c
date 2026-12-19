@@ -11,8 +11,6 @@
 /* ************************************************************************** */
 
 #include <stdbool.h>
-#include <stdint.h>
-#include <stdlib.h>
 
 #include "dynamic_array.h"
 #include "light.h"

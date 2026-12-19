@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/07 22:31:47 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/18 11:50:56 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/19 08:16:23 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,6 @@
 #include "camera_space.h"
 
 #include "../object_private.h"
-#include "./object_aabb_info_private.h"
 
 static t_vec3	get_cap_coordinate(t_object_property const *property);
 static float	get_cap_radius(t_object_property const *property);
@@ -46,22 +45,19 @@ void	build_disc_aabb_info(t_object_id id)
 
 static t_vec3	get_cap_coordinate(t_object_property const *property)
 {
-	if (property->type == PROPERTY_CYLINDER_LOWER_CAP)
+	if (property->type == OBJECT_CYLINDER_LOWER_CAP)
 	{
 		return (vec3_add(property->coordinate, \
 			vec3_scale(-1.0f * property->cylinder.half_height, property->dir)));
 	}
-	else if (property->type == PROPERTY_CYLINDER_UPPER_CAP)
+	else if (property->type == OBJECT_CYLINDER_UPPER_CAP)
 	{
 		return (vec3_add(property->coordinate, \
 			vec3_scale(property->cylinder.half_height, property->dir)));
 	}
-	else if (property->type == PROPERTY_CONE_CAP)
-	{
-		return (vec3_add(property->coordinate, \
-			vec3_scale(-1.0f * property->cone.height, property->dir)));
-	}
-	else if (property->type == PROPERTY_HYPERBOLOID_LOWER_CAP)
+	else if (property->type == OBJECT_CONE_CAP)
+		return (property->coordinate);
+	else if (property->type == OBJECT_HYPERBOLOID_LOWER_CAP)
 	{
 		return (vec3_add(property->coordinate, vec3_scale(\
 			-1.0f * property->hyperboloid.half_height, property->dir)));
@@ -75,12 +71,12 @@ static t_vec3	get_cap_coordinate(t_object_property const *property)
 
 static float	get_cap_radius(t_object_property const *property)
 {
-	if (property->type == PROPERTY_CYLINDER_LOWER_CAP \
-		|| property->type == PROPERTY_CYLINDER_UPPER_CAP)
+	if (property->type == OBJECT_CYLINDER_LOWER_CAP \
+		|| property->type == OBJECT_CYLINDER_UPPER_CAP)
 	{
 		return (property->cylinder.radius);
 	}
-	else if (property->type == PROPERTY_CONE_CAP)
+	else if (property->type == OBJECT_CONE_CAP)
 		return (property->cone.radius);
 	else
 		return (property->hyperboloid.cap_radius);

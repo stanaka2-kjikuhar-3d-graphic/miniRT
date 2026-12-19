@@ -13,7 +13,6 @@
 #include "config.h"
 #include "light.h"
 #include "color.h"
-#include "camera.h"
 #include "camera_space.h"
 
 #include "./light_model_private.h"

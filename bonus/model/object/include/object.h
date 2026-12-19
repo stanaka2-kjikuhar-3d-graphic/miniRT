@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/12 00:05:37 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/19 03:59:02 by kjikuhar         ###   ########.fr       */
+/*   Updated: 2026/12/19 09:47:16 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,19 +27,20 @@
 
 typedef t_id	t_object_id;
 
-enum e_object_property
+enum e_object
 {
-	PROPERTY_SPHERE,
-	PROPERTY_PLANE,
-	PROPERTY_CYLINDER,
-	PROPERTY_CYLINDER_LOWER_CAP,
-	PROPERTY_CYLINDER_UPPER_CAP,
-	PROPERTY_CONE,
-	PROPERTY_CONE_CAP,
-	PROPERTY_HYPERBOLOID,
-	PROPERTY_HYPERBOLOID_LOWER_CAP,
-	PROPERTY_HYPERBOLOID_UPPER_CAP,
-	PROPERTY_PARABOLOID
+	OBJECT_SPHERE,
+	OBJECT_PLANE,
+	OBJECT_CYLINDER,
+	OBJECT_CYLINDER_LOWER_CAP,
+	OBJECT_CYLINDER_UPPER_CAP,
+	OBJECT_CONE,
+	OBJECT_CONE_CAP,
+	OBJECT_HYPERBOLOID,
+	OBJECT_HYPERBOLOID_LOWER_CAP,
+	OBJECT_HYPERBOLOID_UPPER_CAP,
+	OBJECT_PARABOLOID,
+	OBJECT_COUNT
 };
 
 enum e_object_dirty_flag
@@ -53,7 +54,7 @@ enum e_object_dirty_flag
 
 typedef struct s_object_property
 {
-	enum e_object_property	type;
+	enum e_object	type;
 	uint32_t				dirty_flags;
 	t_vec3					coordinate;
 	union
@@ -148,7 +149,7 @@ bool					build_primitive(t_object_id id);
 bool					build_cap_primitive(t_object_id id);
 t_object_property const	*get_object_property(t_object_id id);
 bool					init_object_property(\
-							t_object_id id, enum e_object_property type, \
+							t_object_id id, enum e_object type, \
 							t_object_property const *property);
 void					set_object_coordinate(\
 							t_object_id id, t_vec3 coordinate);

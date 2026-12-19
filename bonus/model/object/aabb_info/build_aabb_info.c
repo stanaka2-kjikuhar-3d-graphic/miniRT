@@ -16,26 +16,26 @@
 
 void	build_aabb_info(t_object_id id)
 {
-	enum e_object_property	type;
+	enum e_object	type;
 
 	type = get_object_property(id)->type;
-	if (type == PROPERTY_SPHERE)
+	if (type == OBJECT_SPHERE)
 		build_sphere_aabb_info(id);
-	else if (type == PROPERTY_PLANE)
+	else if (type == OBJECT_PLANE)
 		build_plane_aabb_info(id);
-	else if (type == PROPERTY_CYLINDER)
+	else if (type == OBJECT_CYLINDER)
 		build_cylinder_aabb_info(id);
-	else if (type == PROPERTY_CYLINDER_LOWER_CAP \
-		|| type == PROPERTY_CYLINDER_UPPER_CAP \
-		|| type == PROPERTY_CONE_CAP \
-		|| type == PROPERTY_HYPERBOLOID_LOWER_CAP \
-		|| type == PROPERTY_HYPERBOLOID_UPPER_CAP)
+	else if (type == OBJECT_CYLINDER_LOWER_CAP \
+		|| type == OBJECT_CYLINDER_UPPER_CAP \
+		|| type == OBJECT_CONE_CAP \
+		|| type == OBJECT_HYPERBOLOID_LOWER_CAP \
+		|| type == OBJECT_HYPERBOLOID_UPPER_CAP)
 	{
 		build_disc_aabb_info(id);
 	}
-	else if (type == PROPERTY_CONE)
+	else if (type == OBJECT_CONE)
 		build_cone_aabb_info(id);
-	else if (type == PROPERTY_HYPERBOLOID)
+	else if (type == OBJECT_HYPERBOLOID)
 		build_hyperboloid_aabb_info(id);
 	else
 		build_paraboloid_aabb_info(id);

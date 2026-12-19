@@ -13,8 +13,6 @@
 #include "object.h"
 #include "material.h"
 
-#include "../object_private.h"
-
 t_material const	*get_object_material(t_object_id id)
 {
 	t_object const	*object;

@@ -47,6 +47,8 @@ void	setup_mlx_sub_hooks(t_window_ctx *ctx)
 								sub_key_release_hook, ctx);
 	mlx_hook(get_win_ptr(SUB_WINDOW), ButtonPress, ButtonPressMask, \
 								sub_button_press_hook, ctx);
+	mlx_hook(get_win_ptr(SUB_WINDOW), ButtonRelease, ButtonReleaseMask, \
+								sub_button_release_hook, ctx);
 	mlx_hook(get_win_ptr(SUB_WINDOW), MotionNotify, Button1MotionMask, \
 								sub_button1_motion_hook, ctx);
 }

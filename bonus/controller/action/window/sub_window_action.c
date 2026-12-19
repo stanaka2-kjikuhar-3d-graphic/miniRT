@@ -12,7 +12,6 @@
 
 #include <stdbool.h>
 
-#include "window.h"
 #include "../controller_private.h"
 
 bool	sub_window_action(t_window_ctx *ctx)

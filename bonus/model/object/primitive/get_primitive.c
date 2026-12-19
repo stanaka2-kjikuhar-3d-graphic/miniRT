@@ -13,8 +13,6 @@
 #include "object.h"
 #include "primitive.h"
 
-#include "../object_private.h"
-
 t_primitive const	*get_primitive(t_object_id id)
 {
 	t_object const	*object;

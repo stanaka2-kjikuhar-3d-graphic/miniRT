@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/19 20:28:56 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/18 18:55:41 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/19 01:06:56 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,8 +22,7 @@
 #include "window.h"
 #include "builder.h"
 #include "controller.h"
-
-#include "camera.h"
+#include "view.h"
 
 #ifndef DEBUG
 
@@ -41,7 +40,7 @@ int	loop_hook(void *param)
 	}
 	if (ctx->has_sub_window)
 	{
-		return (0);
+		render_control_panel();
 	}
 	return (0);
 }

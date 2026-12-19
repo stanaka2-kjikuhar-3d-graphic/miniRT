@@ -16,7 +16,7 @@
 
 void	build_uv_pattern(t_object_id id)
 {
-	if (get_object_property(id)->type == PROPERTY_PLANE)
+	if (get_object_property(id)->type == OBJECT_PLANE)
 		build_plane_uv_pattern(id);
 	get_mutable_object(id)->dirty_flags &= ~DIRTY_OBJECT_UV_PATTERN;
 }

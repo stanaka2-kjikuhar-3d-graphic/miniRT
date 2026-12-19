@@ -6,7 +6,7 @@
 #    By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/05/14 13:25:37 by kjikuhar          #+#    #+#              #
-#    Updated: 2026/12/19 07:03:47 by kjikuhar         ###   ########.fr        #
+#    Updated: 2026/12/19 09:47:40 by stanaka2         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -143,8 +143,10 @@ INCLUDE_DIRS	:=	bonus \
 					$(addsuffix /include, \
 						$(addprefix bonus/, \
 							logger \
-							controller \
-							controller/hook \
+							controller $(addprefix controller/, \
+								hook \
+							) \
+							view \
 							parser \
 							$(addprefix model/, \
 								camera \
@@ -196,6 +198,7 @@ SRC_DIRS	+= $(addprefix mandatory/, \
 					logger $(addprefix logger/, \
 						internal \
 					) \
+					view \
 					$(addprefix model/, \
 						camera $(addprefix camera/, \
 							model \
@@ -285,6 +288,7 @@ else
 
 SRC_DIRS	:= bonus
 SRC_DIRS	+= $(addprefix bonus/, \
+					view \
 					$(addprefix controller/, \
 						hook $(addprefix hook/, \
 							main \
@@ -744,13 +748,15 @@ SRCS	+=	calc_image_uv_pixel.c \
 			create_image_from_xpm.c \
 			get_image_pixel_addr.c \
 			get_image_pixel.c \
-			get_image_uv_pixel.c
+			get_image_uv_pixel.c \
+			put_image_to_image.c
 # model/image/window_buffer
 SRCS	+=	get_window_buffer_pixel.c \
 			put_color_window_buffer.c \
 			window_buffer.c \
 			create_image.c \
-			resolve_viewport_to_window_buffer.c
+			resolve_viewport_to_window_buffer.c \
+			put_asset_to_window_buffer.c
 # model/image/texture
 SRCS	+=	create_texture_image.c \
 			get_texture_pixel.c \
@@ -1123,6 +1129,12 @@ SRCS	+=	get_logging_fd.c \
 			print_log_level.c \
 			print_log_str.c \
 			print_log_nbr.c
+
+# view
+SRCS	+=	render_control_panel.c \
+			ui_area.c \
+			ui_state.c \
+			ui_property.c
 
 # types/aabb
 SRCS	+=	initial_aabb.c \

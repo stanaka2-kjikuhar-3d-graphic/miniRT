@@ -14,6 +14,7 @@
 
 #include "camera.h"
 #include "loader.h"
+#include "scene_graph.h"
 
 bool	load_camera(\
 	t_scene_input const *scene_input, t_scene_node_id parent_node_id)

@@ -13,8 +13,6 @@
 #include <stdbool.h>
 
 #include "object.h"
-#include "material.h"
-#include "vector.h"
 #include "scene_graph.h"
 #include "loader.h"
 
@@ -56,20 +54,20 @@ static bool	set_type_property(enum e_scene_input type, \
 	t_object_id object_id, t_object_property const *property)
 {
 	if (type == SPHERE_INPUT)
-		return (init_object_property(object_id, PROPERTY_SPHERE, property));
+		return (init_object_property(object_id, OBJECT_SPHERE, property));
 	else if (type == PLANE_INPUT)
-		return (init_object_property(object_id, PROPERTY_PLANE, property));
+		return (init_object_property(object_id, OBJECT_PLANE, property));
 	else if (type == CYLINDER_INPUT)
-		return (init_object_property(object_id, PROPERTY_CYLINDER, property));
+		return (init_object_property(object_id, OBJECT_CYLINDER, property));
 	else if (type == CONE_INPUT)
-		return (init_object_property(object_id, PROPERTY_CONE, property));
+		return (init_object_property(object_id, OBJECT_CONE, property));
 	else if (type == HYPERBOLOID_INPUT)
 	{
 		return (init_object_property(\
-					object_id, PROPERTY_HYPERBOLOID, property));
+					object_id, OBJECT_HYPERBOLOID, property));
 	}
 	else if (type == PARABOLOID_INPUT)
-		return (init_object_property(object_id, PROPERTY_PARABOLOID, property));
+		return (init_object_property(object_id, OBJECT_PARABOLOID, property));
 	return (false);
 }
 
@@ -78,21 +76,21 @@ static bool	load_part_object(enum e_scene_input type, \
 {
 	if (type == CYLINDER_INPUT)
 	{
-		return (load_cap_disc(PROPERTY_CYLINDER_UPPER_CAP, \
+		return (load_cap_disc(OBJECT_CYLINDER_UPPER_CAP, \
 					parent_object_id, parent_node_id) \
-			&& load_cap_disc(PROPERTY_CYLINDER_LOWER_CAP, \
+			&& load_cap_disc(OBJECT_CYLINDER_LOWER_CAP, \
 					parent_object_id, parent_node_id));
 	}
 	else if (type == CONE_INPUT)
 	{
-		return (load_cap_disc(PROPERTY_CONE_CAP, \
+		return (load_cap_disc(OBJECT_CONE_CAP, \
 					parent_object_id, parent_node_id));
 	}
 	else if (type == HYPERBOLOID_INPUT)
 	{
-		return (load_cap_disc(PROPERTY_HYPERBOLOID_UPPER_CAP, \
+		return (load_cap_disc(OBJECT_HYPERBOLOID_UPPER_CAP, \
 					parent_object_id, parent_node_id) \
-			&& load_cap_disc(PROPERTY_HYPERBOLOID_LOWER_CAP, \
+			&& load_cap_disc(OBJECT_HYPERBOLOID_LOWER_CAP, \
 					parent_object_id, parent_node_id));
 	}
 	else

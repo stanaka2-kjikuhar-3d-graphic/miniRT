@@ -18,7 +18,6 @@
 #include "camera_space.h"
 
 #include "../object_private.h"
-#include "./object_aabb_info_private.h"
 
 static t_aabb	calc_disc_aabb(t_object_property const *property);
 static t_aabb	calc_vertex_aabb(t_object_property const *property);

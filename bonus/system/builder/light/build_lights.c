@@ -14,16 +14,10 @@
 
 void	build_lights(void)
 {
-	size_t			i;
-	size_t			count;
-	t_light const	*light;
+	t_light_id	id;
 
-	count = get_light_count();
-	i = 0;
-	while (i < count)
+	while (pop_light_build_task(&id))
 	{
-		light = get_light_by_index(i);
-		build_light_model(light->id);
-		i++;
+		build_light_model(id);
 	}
 }

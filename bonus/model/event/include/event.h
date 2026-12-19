@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/17 21:54:30 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/18 14:57:00 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/19 07:34:09 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,13 +29,13 @@ enum e_event_property
 	EVENT_PROPERTY_DIR,
 	EVENT_PROPERTY_FOV,
 	EVENT_PROPERTY_PITCH,
-	EVENT_PROPERTY_YAW
+	EVENT_PROPERTY_YAW,
 };
 
 enum e_event_method
 {
 	EVENT_ASSIGN,
-	EVENT_TRANSFORM
+	EVENT_TRANSFORM,
 };
 
 union u_event_value

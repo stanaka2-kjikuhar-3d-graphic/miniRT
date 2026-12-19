@@ -10,11 +10,6 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include <math.h>
-
-#include "ft_math.h"
-
-#include "vector.h"
 #include "camera.h"
 #include "camera_space.h"
 #include "viewport.h"

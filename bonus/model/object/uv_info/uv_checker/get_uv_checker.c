@@ -12,8 +12,6 @@
 
 #include "object.h"
 
-#include "../../object_private.h"
-
 t_uv_checker const	*get_uv_checker(t_object_id id)
 {
 	t_object const	*object;

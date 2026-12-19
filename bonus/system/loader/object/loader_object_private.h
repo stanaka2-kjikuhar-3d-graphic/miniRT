@@ -20,7 +20,7 @@
 # include "loader.h"
 # include "material.h"
 
-bool	load_cap_disc(enum e_object_property type, \
+bool	load_cap_disc(enum e_object type, \
 			t_object_id parent_object_id, t_scene_node_id parent_node_id);
 
 #endif

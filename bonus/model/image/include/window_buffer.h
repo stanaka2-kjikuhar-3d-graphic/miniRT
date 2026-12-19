@@ -16,6 +16,7 @@
 # include <stdbool.h>
 
 # include "vector.h"
+# include "asset.h"
 
 enum e_window_buffer
 {
@@ -32,5 +33,7 @@ void			put_color_window_buffer(\
 					enum e_window_buffer type, t_ivec2 pixel, int color);
 unsigned int	get_window_buffer_pixel(\
 					enum e_window_buffer type, t_ivec2 pixel);
+void			put_asset_to_window_buffer(\
+					enum e_window_buffer dst, enum e_asset src, t_ivec2 pos);
 
 #endif

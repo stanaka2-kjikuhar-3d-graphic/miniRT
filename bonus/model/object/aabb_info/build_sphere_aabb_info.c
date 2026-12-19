@@ -16,7 +16,6 @@
 #include "camera_space.h"
 
 #include "../object_private.h"
-#include "./object_aabb_info_private.h"
 
 void	build_sphere_aabb_info(t_object_id id)
 {

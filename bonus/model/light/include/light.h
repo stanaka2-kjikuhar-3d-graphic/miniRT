@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/19 20:51:44 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/19 03:59:47 by kjikuhar         ###   ########.fr       */
+/*   Updated: 2026/12/19 09:47:08 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,7 +28,8 @@ enum e_light
 	AMBIENT_LIGHT,
 	POINT_LIGHT,
 	SPOT_LIGHT,
-	DIRECTIONAL_LIGHT
+	DIRECTIONAL_LIGHT,
+	LIGHT_COUNT
 };
 
 enum e_light_attr

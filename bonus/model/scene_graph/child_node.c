@@ -15,8 +15,6 @@
 #include "scene_graph.h"
 #include "dynamic_array.h"
 
-#include "./scene_graph_private.h"
-
 size_t	get_children_nodes_count(t_scene_node_id id)
 {
 	return (get_scene_node(id)->children.used);

@@ -13,7 +13,6 @@
 #include "color.h"
 #include "light.h"
 #include "vector.h"
-#include "config.h"
 
 #include "../../renderer_private.h"
 

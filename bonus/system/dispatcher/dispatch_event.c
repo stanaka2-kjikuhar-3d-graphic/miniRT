@@ -10,6 +10,8 @@
 /*                                                                            */
 /* ************************************************************************** */
 
+#include <stddef.h>
+
 #include "scene_graph.h"
 #include "event.h"
 #include "dispatcher.h"
