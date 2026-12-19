@@ -11,8 +11,7 @@
 /* ************************************************************************** */
 
 #include <math.h>
-
-#include <ft_math.h>
+#include <stdbool.h>
 
 #include "matrix.h"
 #include "object.h"

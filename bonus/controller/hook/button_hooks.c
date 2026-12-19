@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   main_button_hooks.c                                :+:      :+:    :+:   */
+/*   button_hooks.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/19 20:32:03 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/18 18:48:50 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/19 16:22:12 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,7 @@
 
 #include "../controller_private.h"
 
-int	main_button_press_hook(int button, int x, int y, void *param)
+int	button_press_hook(int button, int x, int y, void *param)
 {
 	t_window_ctx	*ctx;
 
@@ -32,7 +32,7 @@ int	main_button_press_hook(int button, int x, int y, void *param)
 	return (0);
 }
 
-int	main_button1_motion_hook(int x, int y, void *param)
+int	button1_motion_hook(int x, int y, void *param)
 {
 	t_window_ctx	*ctx;
 	t_ivec2			delta;

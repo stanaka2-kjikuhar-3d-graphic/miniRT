@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kjikuhar <kjikuhar@student.42tokyo.jp>     +#+  +:+       +#+        */
+/*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/09 21:08:44 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/19 15:57:44 by kjikuhar         ###   ########.fr       */
+/*   Updated: 2026/12/19 16:08:48 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,7 +29,7 @@
 #include "viewport.h"
 #include "camera.h"
 #include "image.h"
-#include "hook.h"
+#include "controller.h"
 
 static bool	is_valid_argument(int argc, char const *argv[]);
 static bool	initialize_program(char const *filename);
@@ -101,7 +101,7 @@ static bool	run_window(void)
 	if (!setup_mlx_window())
 		return (false);
 	ctx = (t_window_ctx){.focus = WINDOW_COUNT};
-	setup_mlx_main_hooks(&ctx);
+	setup_mlx_hooks(&ctx);
 	mlx_loop(get_mlx_ptr());
 	return (true);
 }

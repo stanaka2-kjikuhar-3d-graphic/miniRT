@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/18 06:23:09 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/18 19:38:00 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/19 16:17:40 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,6 +32,14 @@ enum e_camera_action
 	CAMERA_ACTION_ROTATE_YAW
 };
 
+int		loop_hook(void *param);
+
+int		expose_hook(void *param);
+int		key_press_hook(int keycode, void *param);
+int		key_release_hook(int keycode, void *param);
+int		button_press_hook(int button, int x, int y, void *param);
+int		button1_motion_hook(int x, int y, void *param);
+
 void	camera_move_action(enum e_camera_action action);
 void	camera_zoom_action(enum e_camera_action action);
 void	camera_rotate_action(enum e_camera_action action, float delta);
@@ -41,9 +49,5 @@ void	create_camera_translate_event(t_vec3 delta);
 void	create_camera_fov_event(float fov);
 void	create_camera_pitch_event(float pitch);
 void	create_camera_yaw_event(float yaw);
-
-bool	sub_window_action(t_window_ctx *ctx);
-bool	sub_window_create_action(t_window_ctx *ctx);
-void	sub_window_destroy_action(t_window_ctx *ctx);
 
 #endif

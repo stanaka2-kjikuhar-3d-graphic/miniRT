@@ -6,13 +6,13 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/12 12:20:38 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/10/26 21:12:19 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/19 16:39:48 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include <string.h>
 #include <errno.h>
 #include <stdbool.h>
+#include <string.h>
 
 #include "logger.h"
 

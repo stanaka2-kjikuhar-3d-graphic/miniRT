@@ -1,22 +1,19 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   main_key_release_hook.c                            :+:      :+:    :+:   */
+/*   key_release_hook.c                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kjikuhar <kjikuhar@student.42tokyo.jp>     +#+  +:+       +#+        */
+/*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/19 20:31:05 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/19 15:40:42 by kjikuhar         ###   ########.fr       */
+/*   Updated: 2026/12/19 16:38:15 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <X11/keysym.h>
 
-#include "mlx.h"
-
 #include "render_mode.h"
 #include "viewport.h"
-#include "window.h"
 #include "controller.h"
 
 #include "../controller_private.h"
@@ -24,7 +21,7 @@
 static void	switch_render_mode(void);
 static void	switch_phong_mode(void);
 
-int	main_key_release_hook(int keycode, void *param)
+int	key_release_hook(int keycode, void *param)
 {
 	t_window_ctx	*ctx;
 

@@ -1,25 +1,24 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   sub_window_create_action.c                         :+:      :+:    :+:   */
+/*   expose_hook.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/18 19:40:04 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/18 19:51:00 by stanaka2         ###   ########.fr       */
+/*   Created: 2026/12/19 16:22:25 by stanaka2          #+#    #+#             */
+/*   Updated: 2026/12/19 16:40:09 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include <stdbool.h>
+#include <mlx.h>
 
 #include "window.h"
-#include "controller.h"
+#include "window_buffer.h"
 
-bool	sub_window_create_action(t_window_ctx *ctx)
+int	expose_hook(void *param)
 {
-	if (!setup_mlx_sub_window())
-		return (false);
-	setup_mlx_sub_hooks(ctx);
-	ctx->has_sub_window = true;
-	return (true);
+	(void)param;
+	mlx_put_image_to_window(get_mlx_ptr(), get_win_ptr(MAIN_WINDOW), \
+					get_window_buffer_ptr(MAIN_WINDOW_BUFFER), 0, 0);
+	return (0);
 }

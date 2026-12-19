@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/19 20:28:56 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/18 18:55:41 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/19 16:38:24 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,9 +21,6 @@
 #include "renderer.h"
 #include "window.h"
 #include "builder.h"
-#include "controller.h"
-
-#include "camera.h"
 
 #ifndef DEBUG
 
@@ -31,17 +28,11 @@ static bool	frame_per_second(void);
 
 int	loop_hook(void *param)
 {
-	t_window_ctx	*ctx;
-
-	ctx = (t_window_ctx *)param;
+	(void)param;
 	if (frame_per_second())
 	{
 		if (!rebuild_scene() || !render_scene())
 			mlx_loop_end(get_mlx_ptr());
-	}
-	if (ctx->has_sub_window)
-	{
-		return (0);
 	}
 	return (0);
 }

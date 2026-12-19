@@ -1,7 +1,7 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   main_key_press_hook.c                              :+:      :+:    :+:   */
+/*   key_press_hook.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
@@ -19,7 +19,7 @@
 
 #include "../controller_private.h"
 
-int	main_key_press_hook(int keycode, void *param)
+int	key_press_hook(int keycode, void *param)
 {
 	t_window_ctx	*ctx;
 

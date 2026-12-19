@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   load_cap_disc.c                                   :+:      :+:    :+:   */
+/*   load_cap_disc.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/14 12:00:00 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/15 12:00:00 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/19 16:38:43 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,6 @@
 
 #include "object.h"
 #include "scene_graph.h"
-#include "loader.h"
 
 bool	load_cap_disc(enum e_object_property type, \
 	t_object_id parent_object_id, t_scene_node_id parent_node_id)

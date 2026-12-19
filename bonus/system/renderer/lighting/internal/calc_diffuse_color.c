@@ -1,7 +1,7 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   calc_diffuse_color.c                              :+:      :+:    :+:   */
+/*   calc_diffuse_color.c                               :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
@@ -13,7 +13,6 @@
 #include "color.h"
 #include "light.h"
 #include "vector.h"
-#include "config.h"
 
 #include "../../renderer_private.h"
 

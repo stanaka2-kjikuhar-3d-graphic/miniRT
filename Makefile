@@ -155,7 +155,6 @@ INCLUDE_DIRS	:=	bonus \
 								window \
 								render_mode \
 								scene_graph \
-								event \
 							) \
 							system \
 							$(addprefix system/, \
@@ -168,6 +167,7 @@ INCLUDE_DIRS	:=	bonus \
 								aabb \
 								color \
 								dynamic_array \
+								event \
 								id \
 								matrix \
 								primitive \
@@ -289,7 +289,6 @@ SRC_DIRS	+= $(addprefix bonus/, \
 						hook \
 						$(addprefix action/, \
 							camera \
-							window \
 						) \
 						$(addprefix event/, \
 							camera \
@@ -751,12 +750,11 @@ SRCS	+=	create_texture_image.c \
 
 # controller/hook
 SRCS	+=	loop_hook.c \
-			setup_mlx_hooks.c
-# controller/hook/main
-SRCS	+=	main_expose_hook.c \
-			main_key_press_hook.c \
-			main_key_release_hook.c \
-			main_button_hooks.c
+			setup_mlx_hooks.c \
+			expose_hook.c \
+			key_press_hook.c \
+			key_release_hook.c \
+			button_hooks.c
 # controller/action/camera
 SRCS	+=	camera_move_action.c \
 			camera_zoom_action.c \
