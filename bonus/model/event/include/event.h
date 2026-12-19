@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/17 21:54:30 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/19 07:34:09 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/19 14:40:30 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,6 +15,7 @@
 
 # include "scene_graph.h"
 # include "vector.h"
+# include "color.h"
 
 enum e_event
 {
@@ -30,6 +31,16 @@ enum e_event_property
 	EVENT_PROPERTY_FOV,
 	EVENT_PROPERTY_PITCH,
 	EVENT_PROPERTY_YAW,
+	EVENT_PROPERTY_BRIGHTNESS,
+	EVENT_PROPERTY_COLOR,
+	EVENT_PROPERTY_SPOT_ANGLE,
+	EVENT_PROPERTY_SCALE,
+	EVENT_PROPERTY_NORMAL,
+	EVENT_PROPERTY_DIAMETER,
+	EVENT_PROPERTY_HEIGHT,
+	EVENT_PROPERTY_CAP_DIAMETER,
+	EVENT_PROPERTY_CENTER_DIAMETER,
+	EVENT_PROPERTY_QUADRATIC_COEFFICIENT,
 };
 
 enum e_event_method
@@ -41,6 +52,7 @@ enum e_event_method
 union u_event_value
 {
 	t_vec3	vector;
+	t_color	color;
 	float	floating_point;
 };
 
