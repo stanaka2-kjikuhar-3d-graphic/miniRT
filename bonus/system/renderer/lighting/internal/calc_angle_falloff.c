@@ -21,7 +21,7 @@ float	calc_angle_falloff(t_light const *light, t_vec3 light_dir)
 	float	dot;
 	float	angle_ratio;
 
-	dot = vec3_dot(light->model.dir, light_dir);
+	dot = vec3_dot(light->model.dir, vec3_scale(-1.0f, light_dir));
 	if (dot <= light->model.angle.cos_half_outer)
 		return (0.0f);
 	if (dot > light->model.angle.cos_half_inner)
