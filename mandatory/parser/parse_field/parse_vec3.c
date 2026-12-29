@@ -6,18 +6,17 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/10 09:47:15 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/29 12:48:42 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/29 16:16:22 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
+#include <math.h>
 #include <stdbool.h>
 #include <ft_stdlib.h>
 #include <ft_ctype.h>
 
 #include "vector.h"
 #include "logger.h"
-
-#include "../parser_private.h"
 
 static bool	parse_axis(const char *element);
 static bool	check_separator(const char *element, enum e_axis axis);
@@ -32,6 +31,12 @@ bool	parse_vec3(char const *element, t_vec3 *vector)
 		if (!parse_axis(element))
 			return (false);
 		vector->e[axis] = (float)ft_strtod(element, (char **)&element);
+		if (isinf(vector->e[axis]))
+		{
+			print_log_field(LOG_ERROR, ERROR_MUST_BE_FINITE);
+			print_log_hint(LOG_ERROR, HINT_FLOAT_FINITE);
+			return (false);
+		}
 		if (!check_separator(element, axis))
 			return (false);
 		++element;
