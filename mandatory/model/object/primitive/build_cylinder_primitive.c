@@ -12,6 +12,7 @@
 
 #include <stdbool.h>
 
+#include "matrix.h"
 #include "vector.h"
 #include "primitive.h"
 #include "object.h"

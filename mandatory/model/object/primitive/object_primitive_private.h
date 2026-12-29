@@ -31,7 +31,6 @@ typedef struct s_primitive_frame
 }	t_primitive_frame;
 
 bool	build_primitive_frame(t_primitive_frame const *frame, t_primitive *out);
-t_mat3	mat3_build_onb(t_vec3 n);
 
 bool	build_sphere_primitive(t_object_id id);
 bool	build_plane_primitive(t_object_id id);

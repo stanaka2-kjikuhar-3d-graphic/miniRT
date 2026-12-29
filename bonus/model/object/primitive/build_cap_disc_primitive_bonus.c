@@ -12,6 +12,7 @@
 
 #include <stdbool.h>
 
+#include "matrix_bonus.h"
 #include "vector_bonus.h"
 #include "primitive_bonus.h"
 #include "object_bonus.h"
