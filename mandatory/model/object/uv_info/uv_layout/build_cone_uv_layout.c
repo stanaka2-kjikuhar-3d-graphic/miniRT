@@ -6,13 +6,12 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 00:36:38 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/29 12:22:14 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/29 12:48:42 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <math.h>
 #include <stdbool.h>
-
 #include <ft_math.h>
 
 #include "object.h"

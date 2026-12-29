@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/15 22:11:43 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/10/13 23:46:19 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/29 12:48:42 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,6 @@
 #include <stdlib.h>
 
 #include "logger_bonus.h"
-
 #include "bvh_bonus.h"
 
 static t_bvh_node	*g_bvh_nodes = NULL;

@@ -6,13 +6,12 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/22 16:50:32 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/29 12:39:59 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/29 12:48:42 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <X11/keysym.h>
 #include <stdbool.h>
-
 #include <mlx.h>
 
 #include "window_bonus.h"

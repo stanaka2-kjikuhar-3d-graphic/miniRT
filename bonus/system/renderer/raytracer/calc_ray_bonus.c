@@ -6,12 +6,11 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/11 21:04:16 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/29 12:39:59 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/29 12:48:42 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <stdint.h>
-
 #include <ft_math.h>
 
 #include "ray_bonus.h"

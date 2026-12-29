@@ -6,12 +6,11 @@
 /*   By: kjikuhar <kjikuhar@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/29 05:38:03 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/29 12:39:59 by kjikuhar         ###   ########.fr       */
+/*   Updated: 2026/12/29 12:48:42 by kjikuhar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <stdbool.h>
-
 #include <mlx.h>
 
 #include "config.h"

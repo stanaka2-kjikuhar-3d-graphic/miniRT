@@ -6,13 +6,12 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/07 01:12:02 by kjikuhar          #+#    #+#             */
-/*   Updated: 2026/10/25 22:26:02 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/29 12:49:40 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "matrix.h"
 #include "vector.h"
-
 #include "primitive.h"
 
 /*

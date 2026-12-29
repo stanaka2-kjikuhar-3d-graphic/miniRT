@@ -6,17 +6,16 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/25 22:53:11 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/29 12:39:59 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/29 12:48:42 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <stdbool.h>
 #include <stdlib.h>
+#include <ft_stdlib.h>
 
 #include "logger_bonus.h"
 #include "dynamic_array_bonus.h"
-
-#include <ft_stdlib.h>
 
 bool	grow_dynamic_array(t_dynamic_array *dynamic_array)
 {

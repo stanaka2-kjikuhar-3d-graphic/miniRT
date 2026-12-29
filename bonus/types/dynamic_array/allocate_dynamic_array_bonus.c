@@ -6,17 +6,16 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/16 01:45:00 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/29 12:39:59 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/29 12:48:42 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <stdbool.h>
 #include <stdlib.h>
+#include <ft_stdlib.h>
 
 #include "logger_bonus.h"
 #include "dynamic_array_bonus.h"
-
-#include <ft_stdlib.h>
 
 bool	allocate_dynamic_array(t_dynamic_array *dynamic_array, size_t new_size)
 {

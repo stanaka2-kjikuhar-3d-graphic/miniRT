@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/13 22:51:42 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/10/18 10:01:54 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/29 12:50:50 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,7 @@
 #include "object.h"
 #include "dynamic_array.h"
 
-#include "object_private.h"
+#include "./object_private.h"
 
 size_t	get_object_count(void)
 {
