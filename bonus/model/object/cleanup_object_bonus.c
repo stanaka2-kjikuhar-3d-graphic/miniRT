@@ -10,8 +10,6 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "object_bonus.h"
-
 #include "./object_private_bonus.h"
 
 void	cleanup_object(void)

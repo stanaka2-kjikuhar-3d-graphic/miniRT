@@ -14,7 +14,7 @@
 #include "viewport.h"
 #include "vector.h"
 
-#include "../controller_private.h"
+#include "../../controller_private.h"
 
 void	camera_move_action(enum e_camera_action action)
 {

@@ -17,7 +17,6 @@
 #include "logger.h"
 
 #include "./read_file_private.h"
-#include "../parser_private.h"
 
 bool	read_file_as_line_list(int fd, t_list **line_list)
 {

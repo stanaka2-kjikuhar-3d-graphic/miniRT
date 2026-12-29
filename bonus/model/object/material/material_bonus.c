@@ -10,6 +10,8 @@
 /*                                                                            */
 /* ************************************************************************** */
 
+#include <stdbool.h>
+
 #include "material_bonus.h"
 #include "dynamic_array_bonus.h"
 

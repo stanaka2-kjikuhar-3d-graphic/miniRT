@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/20 00:57:00 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/19 16:08:59 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/29 16:39:42 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,7 +25,6 @@
 
 # define THREAD_COUNT 16
 
-# define PIXEL_SAMPLE_JITTER 1
 # define PIXEL_SAMPLE_SEED 1
 
 # define EPSILON 0.000001f // 1e-6

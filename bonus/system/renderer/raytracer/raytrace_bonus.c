@@ -17,7 +17,6 @@
 #include "color_bonus.h"
 
 #include "./raytracer_private_bonus.h"
-#include "../renderer_private_bonus.h"
 
 t_color	raytrace(t_ivec2 pixel, uint32_t *seed)
 {

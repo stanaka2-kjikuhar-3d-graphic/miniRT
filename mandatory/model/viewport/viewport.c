@@ -15,7 +15,6 @@
 #include <ft_string.h>
 
 #include "logger.h"
-#include "vector.h"
 #include "config.h"
 #include "viewport.h"
 #include "color.h"

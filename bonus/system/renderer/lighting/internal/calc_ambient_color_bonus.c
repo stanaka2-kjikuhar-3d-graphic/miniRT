@@ -13,7 +13,6 @@
 #include "color_bonus.h"
 #include "light_bonus.h"
 
-#include "../lighting_private_bonus.h"
 #include "../../renderer_private_bonus.h"
 
 t_color	calc_ambient_color(t_hit const *hit, t_light const *light)

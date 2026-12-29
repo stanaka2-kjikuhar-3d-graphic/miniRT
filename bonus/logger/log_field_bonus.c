@@ -10,10 +10,6 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "logger_bonus.h"
-
-#include "./logger_private_bonus.h"
-
 static char const	*g_log_field;
 static char const	*g_log_token;
 
