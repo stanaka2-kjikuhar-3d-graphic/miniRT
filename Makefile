@@ -6,7 +6,7 @@
 #    By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/05/14 13:25:37 by kjikuhar          #+#    #+#              #
-#    Updated: 2026/12/19 17:03:43 by stanaka2         ###   ########.fr        #
+#    Updated: 2026/12/29 13:12:33 by stanaka2         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -1414,7 +1414,7 @@ $(LIBMLX_DIR):
 LIBMLX		:= $(LIBMLX_DIR)/libmlx.a
 
 $(LIBMLX): | $(LIBMLX_DIR)
-	@-$(MAKE) -s -C $(LIBMLX_DIR) > /dev/null 2>&1
+	@$(MAKE) -s -C $(LIBMLX_DIR) > /dev/null
 	@printf "[$(NAME)] $(GREEN)Build Complete:$(DEF_COLOR) $@\n"
 
 override CPPFLAGS	+= -I$(LIBMLX_DIR)
@@ -1443,16 +1443,7 @@ all: $(NAME)
 
 bonus: $(NAME)
 
-# Relink when switching between mandatory and bonus
-TARGET_STAMP	:= $(OBJ_ROOT)/.build_target
-ifneq ($(shell cat $(TARGET_STAMP) 2>/dev/null),$(BUILD_TARGET))
-.PHONY: $(TARGET_STAMP)
-endif
-
-$(TARGET_STAMP): | $(OBJ_DIR)
-	@echo $(BUILD_TARGET) > $@
-
-$(NAME): $(OBJS) $(TARGET_STAMP) | $(LIBFT) $(LIBMLX)
+$(NAME): $(OBJS) | $(LIBFT) $(LIBMLX)
 	@$(CC) $(CFLAGS) $(CPPFLAGS) $(OBJS) -o $@ $(LDFLAGS) $(LDLIBS)
 	@printf "[$(NAME)] $(GREEN)Build Complete:$(DEF_COLOR) $@\n"
 
