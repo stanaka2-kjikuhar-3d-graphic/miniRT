@@ -26,7 +26,7 @@ int	key_release_hook(int keycode, void *param)
 
 	ctx = param;
 	if (keycode == XK_Shift_L || keycode == XK_Shift_R)
-		ctx->main.shift = false;
+		ctx->state.shift = false;
 	else if (keycode == XK_m)
 		switch_render_mode();
 	else if (keycode == XK_b)

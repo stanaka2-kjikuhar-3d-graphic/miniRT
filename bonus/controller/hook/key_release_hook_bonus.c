@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/19 20:31:05 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/29 12:22:14 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/29 17:26:44 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,7 +26,7 @@ int	key_release_hook(int keycode, void *param)
 
 	ctx = param;
 	if (keycode == XK_Shift_L || keycode == XK_Shift_R)
-		ctx->main.shift = false;
+		ctx->state.shift = false;
 	else if (keycode == XK_m)
 		switch_render_mode();
 	else if (keycode == XK_b)

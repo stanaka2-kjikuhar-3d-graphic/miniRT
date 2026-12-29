@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/09 21:08:44 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/29 12:48:42 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/29 17:40:36 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,23 +31,28 @@
 
 static bool	is_valid_argument(int argc, char const *argv[]);
 static bool	initialize_program(char const *filename);
-static bool	run_window(void);
 static void	cleanup(void);
 
 int	main(int argc, char const *argv[])
 {
+	t_window_ctx	ctx;
+
 	if (!is_valid_argument(argc, argv))
 	{
 		print_log_program(LOG_ERROR, argv[0]);
 		return (EXIT_FAILURE);
 	}
-	if (!initialize_program(argv[1]) \
-		|| !run_window())
+	if (!initialize_program(argv[1]))
 	{
 		cleanup();
 		return (EXIT_FAILURE);
 	}
+	ctx = (t_window_ctx){0};
+	setup_mlx_hooks(&ctx);
+	mlx_loop(get_mlx_ptr());
 	cleanup();
+	if (ctx.has_error)
+		return (EXIT_FAILURE);
 	return (EXIT_SUCCESS);
 }
 
@@ -89,18 +94,8 @@ static bool	initialize_program(char const *filename)
 		return (false);
 	}
 	ft_lstclear(&scene_input, free);
-	return (true);
-}
-
-static bool	run_window(void)
-{
-	t_window_ctx	ctx;
-
 	if (!setup_mlx_window())
 		return (false);
-	ctx = (t_window_ctx){.focus = WINDOW_COUNT};
-	setup_mlx_hooks(&ctx);
-	mlx_loop(get_mlx_ptr());
 	return (true);
 }
 
