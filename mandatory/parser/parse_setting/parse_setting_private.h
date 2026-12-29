@@ -18,7 +18,6 @@
 
 # include "vector.h"
 # include "color.h"
-# include "loader.h"
 
 enum e_required_field
 {
@@ -40,12 +39,12 @@ enum e_field_type
 	FIELD_FLOAT
 };
 
-typedef union u_field_parser
+union u_field_parser
 {
 	bool	(*vector)(char const *, t_vec3 *);
 	bool	(*color)(char const *, t_color *);
 	bool	(*floating_point)(char const *, float *);
-}	t_field_parser;
+};
 
 union u_field_value
 {
@@ -66,7 +65,6 @@ typedef struct s_required_field
 size_t				count_split(char const **split);
 t_required_field	bind_required_field(\
 						enum e_required_field field, void *value);
-void				init_object_input_defaults(t_object_input *input);
 void				bind_field_value(enum e_field_type type, bool *is_set, \
 						union u_field_value *value, void *ptr);
 bool				parse_required_fields(char const **elements, \

@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/23 23:56:42 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/29 12:15:10 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/29 15:19:07 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,6 @@
 # include "object.h"
 # include "vector.h"
 # include "color.h"
-# include "material.h"
 # include "ray.h"
 # include "viewport.h"
 
@@ -27,17 +26,13 @@ typedef struct s_hit
 {
 	t_object const		*object;
 	float				t;
-	t_material const	*material;
 	t_vec3				point;
-	t_vec2				uv;
 	t_vec3				normal;
-	t_vec3				shading_normal;
 	t_color				color;
 	bool				is_front_face;
 }	t_hit;
 
 void					render_pixel(t_ivec2 pixel, uint32_t *seed);
-t_color					raytrace(t_ivec2 pixel, uint32_t *seed);
 t_color					phong_pixel(t_ivec2 pixel, uint32_t *seed);
 enum e_buffering_mode	get_buffering_mode(void);
 
@@ -49,6 +44,6 @@ bool					is_in_shadow(t_hit const *hit, \
 void					set_hit_record(t_ray const *ray, t_hit *hit);
 
 // lighting
-t_color					phong_lighting(t_ray const *ray, t_hit const *hit);
+t_color					phong_lighting(t_hit const *hit);
 
 #endif

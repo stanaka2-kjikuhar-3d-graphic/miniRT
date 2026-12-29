@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/10 20:25:01 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/29 12:07:45 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/29 14:29:06 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,7 +35,6 @@ bool	parse_cylinder(char const **elements, t_scene_input *input)
 		return (false);
 	}
 	input->type = CYLINDER_INPUT;
-	init_object_input_defaults(&(input->object));
 	return (parse_cylinder_required(elements, &(input->object)));
 }
 

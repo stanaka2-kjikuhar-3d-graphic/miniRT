@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/20 00:57:00 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/19 16:52:00 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/29 15:10:50 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,6 @@
 #  define WINDOW_HEIGHT 1080
 # endif
 
-# define PIXEL_SAMPLE_JITTER 1
 # define PIXEL_SAMPLE_SEED 1
 
 # define EPSILON 0.000001f // 1e-6
@@ -39,19 +38,9 @@
 
 # define PIXEL_PER_ROTATE 16
 
-# define SPOT_LIGHT_FALLOFF 1.0
 # define LIGHT_RANGE 3250.0f
 # define LIGHT_COLOR_CUTOFF 0.000001f // 1e-6
 
-# define DEFAULT_SHININESS 32.0f
-
-# define DEFAULT_PATTERN_SIZE 10.0f
-# define DEFAULT_BUMP_STRENGTH 1.0f
-# define DEFAULT_CHECKER_COUNT 4
-# define DEFAULT_REFLECTIVITY 0.0f
-# define DEFAULT_IOR 0.0f
-
-# define MAX_RECURSION_DEPTH 10
 # define MAX_SAMPLE_COUNT 4096
 
 # define BVH_BIN 16

@@ -31,8 +31,6 @@ typedef struct s_image
 	int		endian;
 }	t_image;
 
-void			cleanup_textures(void);
-void			cleanup_texture_ids(void);
 void			cleanup_window_buffers(void);
 
 bool			create_image_from_xpm(t_image *image, char *xpm);

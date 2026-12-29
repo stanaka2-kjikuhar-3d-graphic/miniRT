@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 22:00:00 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/19 16:48:52 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/29 14:42:25 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,6 +22,6 @@ t_color	calc_diffuse_color(t_hit const *hit, t_light const *light,
 	t_color	diffuse;
 
 	diffuse = scale_color(\
-		vec3_dot(hit->shading_normal, light_dir), light->model.radiance);
+		vec3_dot(hit->normal, light_dir), light->model.radiance);
 	return (mul_color(hit->color, diffuse));
 }

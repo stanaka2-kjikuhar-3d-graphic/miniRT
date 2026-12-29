@@ -41,18 +41,10 @@
 
 /* Field value */
 # define ERROR_OUT_OF_RANGE "out of range"
-# define ERROR_MUST_BE_BOOL "must be true or false"
 # define ERROR_MUST_BE_NORMALIZED "must be a unit vector"
-# define ERROR_MUST_BE_EVEN "must be an even number"
 # define ERROR_MUST_BE_FINITE "must be a finite number"
 # define ERROR_TOO_SMALL "too small, half of it underflows to 0"
-# define ERROR_HB_RADIUS "must exceed center_diameter"
 # define ERROR_DEGENERATE_SCALE "shape is too small to place in the scene"
-
-/* Material option */
-# define ERROR_OPTION_FORMAT "missing '=' separator"
-# define ERROR_OPTION_UNKNOWN "unknown key"
-# define ERROR_OPTION_DUP "duplicate key"
 
 /* MLX */
 # define ERROR_MLX_CONNECTION "failed to create X-Window connection"
@@ -65,31 +57,20 @@
 # define HINT_AMBIENT "A brightness R,G,B"
 # define HINT_LIGHT "L x,y,z brightness R,G,B"
 # define HINT_CAMERA "C x,y,z nx,ny,nz fov"
-# define HINT_POINT_LIGHT "pL x,y,z brightness R,G,B"
-# define HINT_SPOT_LIGHT "sL x,y,z brightness R,G,B nx,ny,nz angle"
-# define HINT_DIRECTIONAL_LIGHT "dL nx,ny,nz brightness R,G,B"
 # define HINT_SP "sp x,y,z diameter R,G,B"
 # define HINT_PL "pl x,y,z nx,ny,nz R,G,B"
 # define HINT_CY "cy x,y,z nx,ny,nz diameter height R,G,B"
-# define HINT_CO "co x,y,z nx,ny,nz diameter height R,G,B"
-# define HINT_HB "hb x,y,z nx,ny,nz center_diameter cap_diameter height R,G,B"
-# define HINT_PB "pb x,y,z nx,ny,nz coefficient height R,G,B"
 
 /* Hint: field value range */
 # define HINT_POSITIVE "0 < x"
-# define HINT_NON_NEGATIVE "0 <= x"
 # define HINT_FOV_RANGE "0 < x < 180"
-# define HINT_ANGLE_RANGE "0 <= x <= 180"
 # define HINT_COLOR_RANGE "0 <= x <= 255"
 # define HINT_RATIO_RANGE "0.0 <= x <= 1.0"
-# define HINT_CHECKER_COUNT "2 <= n <= 1024"
-# define HINT_CHECKER_COUNT_EVEN "2 <= n <= 1024, even number"
 # define HINT_FLOAT_FINITE "FLT_MIN <= x <= FLT_MAX"
 
 /* Hint: field syntax */
 # define HINT_VECTOR "x,y,z"
 # define HINT_COLOR "R,G,B (0-255)"
-# define HINT_OPTION_FORMAT "key=value"
 
 enum e_log_level
 {

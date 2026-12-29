@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/07 01:12:33 by kjikuhar          #+#    #+#             */
-/*   Updated: 2026/10/26 21:09:21 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/29 15:15:09 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,14 +24,11 @@
     | basis  (R)  |                | to_world  = M   |
     | origin (T)  |  ---- M --->   | to_local  = M^-1|
     | scale  (S)  |                | z_range         |
-    | z_range     |                |   or half_size  |
-    |   or        |                +-----------------+
-    |   half_size |
+    | z_range     |                +-----------------+
     +-------------+
 
-  z_range and half_size share a union, so only the member the type
-  actually reads is written: half_size for INFINITE_PLANE, z_range for
-  the quadrics. UNIT_PLANE and UNIT_DISC read neither.
+  z_range is written only for the quadrics.
+  INFINITE_PLANE and UNIT_DISC do not read it.
 
   false when a scale component is too small to invert.
 */
@@ -48,9 +45,7 @@ bool	build_primitive_frame(\
 			&(frame->basis), frame->origin, frame->scale);
 	result->to_local = mat4_world_to_local(\
 			&(frame->basis), frame->origin, frame->scale);
-	if (frame->type == INFINITE_PLANE)
-		result->half_size = frame->half_size;
-	else if (is_quadric_primitive(frame->type))
+	if (is_quadric_primitive(frame->type))
 		result->z_range = frame->z_range;
 	return (true);
 }
