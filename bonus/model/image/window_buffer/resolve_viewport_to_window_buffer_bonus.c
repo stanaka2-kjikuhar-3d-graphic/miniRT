@@ -6,11 +6,11 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/01 22:02:55 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/29 12:22:14 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/29 12:39:59 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "mlx.h"
+#include <mlx.h>
 
 #include "window_buffer_bonus.h"
 #include "viewport_bonus.h"

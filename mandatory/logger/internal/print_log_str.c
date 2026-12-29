@@ -6,13 +6,13 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/23 22:56:20 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/09/24 00:48:01 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/29 12:39:59 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <stdbool.h>
 
-#include "ft_stdio.h"
+#include <ft_stdio.h>
 
 bool	print_log_str(char const *s, int fd, bool result)
 {

@@ -6,14 +6,14 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/22 16:31:08 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/19 16:37:57 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/29 12:39:59 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <stddef.h>
 #include <X11/X.h>
 
-#include "mlx.h"
+#include <mlx.h>
 
 #include "window.h"
 #include "controller.h"
