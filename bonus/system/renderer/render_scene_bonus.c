@@ -6,18 +6,18 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/19 21:38:45 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/29 12:48:42 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/29 16:39:25 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <stdbool.h>
 #include <pthread.h>
+#include <string.h>
 #include <stddef.h>
 #include <stdint.h>
 #include <mlx.h>
 
 #include "config_bonus.h"
-#include "renderer_bonus.h"
 #include "viewport_bonus.h"
 #include "vector_bonus.h"
 #include "logger_bonus.h"
@@ -47,27 +47,27 @@ bool	render_scene(void)
 
 static bool	multi_threads_rendering(void)
 {
-	bool					res;
 	pthread_t				threads[THREAD_COUNT];
+	int						res;
 	static t_render_thread	states[THREAD_COUNT];
 	size_t					i;
 
-	res = true;
+	res = 0;
 	i = 0;
 	while (i < THREAD_COUNT)
 	{
 		states[i].id = (int)i;
-		if (pthread_create(&(threads[i]), NULL, rendering, &(states[i])) != 0)
+		res = pthread_create(&(threads[i]), NULL, rendering, &(states[i]));
+		if (res != 0)
 		{
-			print_log_errno(LOG_ERROR);
-			res = false;
+			print_log_msg(LOG_ERROR, strerror(res));
 			break ;
 		}
 		++i;
 	}
 	while (i > 0)
 		pthread_join(threads[--i], NULL);
-	return (res);
+	return (res == 0);
 }
 
 static void	*rendering(void *arg)
