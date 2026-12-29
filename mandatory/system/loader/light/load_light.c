@@ -33,7 +33,8 @@ bool	load_light(\
 	set_scene_node_type(scene_node_id, NODE_LIGHT);
 	if (!set_scene_node_relation(parent_node_id, scene_node_id))
 		return (false);
-	set_light(scene_input->type, light_id, &(scene_input->light));
+	if (!set_light(scene_input->type, light_id, &(scene_input->light)))
+		return (false);
 	return (true);
 }
 
