@@ -6,15 +6,10 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/11 23:37:14 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/29 12:48:42 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/29 13:38:57 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-/*
-#include <unicode/utypes.h> is workaround for #include <float.h>
-due to norminette=3.3.55 bug.
-*/
-#include <unicode/utypes.h>
 #include <math.h>
 #include <stdbool.h>
 #include <ft_string.h>
@@ -25,6 +20,14 @@ due to norminette=3.3.55 bug.
 #include "logger_bonus.h"
 
 #include "../parser_private_bonus.h"
+
+/*
+#define FLT_MAX is workaround for #include <float.h>
+due to norminette=3.3.55 bug.
+*/
+#ifndef FLT_MAX
+# define FLT_MAX 3.40282347e+38F
+#endif
 
 static bool	build_normalized_hint(t_vec3 dir, char *hint);
 
