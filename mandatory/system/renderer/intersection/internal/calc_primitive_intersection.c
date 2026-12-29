@@ -6,13 +6,12 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/07 02:04:11 by kjikuhar          #+#    #+#             */
-/*   Updated: 2026/10/26 21:08:11 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/29 16:03:18 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <math.h>
 
-#include "config.h"
 #include "ray.h"
 #include "vector.h"
 #include "primitive.h"
@@ -34,7 +33,7 @@ float	calc_primitive_intersection(\
 	else
 	{
 		len = vec3_length(local.dir);
-		if (len < EPSILON)
+		if (len == 0.0f)
 			return (NAN);
 		local.dir = vec3_div(len, local.dir);
 		return (calc_quadric_intersection(prim, &local) / len);
