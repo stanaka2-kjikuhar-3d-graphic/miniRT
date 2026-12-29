@@ -6,11 +6,12 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/31 21:05:45 by kjikuhar          #+#    #+#             */
-/*   Updated: 2026/11/03 19:26:25 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/29 12:14:12 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <stddef.h>
+#include <stdint.h>
 
 #include "vector.h"
 #include "ray.h"

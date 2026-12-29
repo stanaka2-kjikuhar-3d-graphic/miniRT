@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/07 22:31:55 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/16 23:34:38 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/29 11:51:28 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,6 @@
 #include "primitive.h"
 
 #include "../object_private.h"
-#include "./object_aabb_info_private.h"
 
 void	build_paraboloid_aabb_info(t_object_id id)
 {

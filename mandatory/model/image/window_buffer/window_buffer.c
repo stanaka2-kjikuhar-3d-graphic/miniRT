@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/29 16:03:43 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/18 16:28:51 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/29 11:49:37 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,6 @@
 #include "mlx.h"
 #include "ft_string.h"
 
-#include "logger.h"
 #include "window.h"
 #include "window_buffer.h"
 

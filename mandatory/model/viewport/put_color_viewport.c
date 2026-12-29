@@ -6,9 +6,11 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/01 21:01:36 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/11/03 06:11:34 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/29 11:59:28 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
+
+#include <stddef.h>
 
 #include "color.h"
 #include "viewport.h"

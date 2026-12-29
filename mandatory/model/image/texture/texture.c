@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/27 19:06:13 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/11/01 17:17:57 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/29 11:48:46 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,6 @@
 #include "ft_string.h"
 
 #include "window.h"
-#include "logger.h"
 #include "dynamic_array.h"
 #include "texture.h"
 

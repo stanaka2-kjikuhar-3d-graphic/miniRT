@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/10 20:17:38 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/19 16:35:05 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/29 12:22:14 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,6 +16,8 @@
 #include "config.h"
 #include "loader.h"
 #include "logger.h"
+#include "color.h"
+#include "material.h"
 
 #include "./parse_setting_private.h"
 

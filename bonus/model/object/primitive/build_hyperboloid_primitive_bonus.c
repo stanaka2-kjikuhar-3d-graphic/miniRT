@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/06 21:29:58 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/19 17:37:14 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/29 12:22:14 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,8 +16,8 @@
 #include "vector_bonus.h"
 #include "primitive_bonus.h"
 #include "object_bonus.h"
-#include "camera_bonus.h"
 #include "camera_space_bonus.h"
+#include "range_bonus.h"
 
 #include "../object_private_bonus.h"
 #include "./object_primitive_private_bonus.h"

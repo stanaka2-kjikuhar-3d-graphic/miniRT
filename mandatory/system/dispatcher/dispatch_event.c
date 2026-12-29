@@ -6,9 +6,11 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/17 07:54:16 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/19 16:48:52 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/29 12:10:52 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
+
+#include <stddef.h>
 
 #include "scene_graph.h"
 #include "event.h"

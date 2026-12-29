@@ -6,9 +6,11 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 21:00:00 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/18 10:57:24 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/29 11:54:07 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
+
+#include <stdbool.h>
 
 #include "object.h"
 

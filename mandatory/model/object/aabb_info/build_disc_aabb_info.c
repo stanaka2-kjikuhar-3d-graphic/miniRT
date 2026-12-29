@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   build_disc_aabb_info.c                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kjikuhar <kjikuhar@student.42tokyo.jp>     +#+  +:+       +#+        */
+/*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/07 22:31:47 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/19 15:29:52 by kjikuhar         ###   ########.fr       */
+/*   Updated: 2026/12/29 11:51:21 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,6 @@
 #include "camera_space.h"
 
 #include "../object_private.h"
-#include "./object_aabb_info_private.h"
 
 static t_vec3	get_cap_coordinate(t_object_property const *property);
 static float	get_cap_radius(t_object_property const *property);

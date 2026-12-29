@@ -6,11 +6,12 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 22:31:25 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/19 17:37:14 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/29 12:22:14 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "camera_bonus.h"
+#include "vector_bonus.h"
 
 #include "../camera_private_bonus.h"
 

@@ -6,13 +6,14 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/18 06:24:20 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/18 14:38:59 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/29 12:22:14 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "event_bonus.h"
 #include "dispatcher_bonus.h"
 #include "scene_graph_bonus.h"
+#include "vector_bonus.h"
 
 void	create_camera_coordinate_event(t_vec3 coordinate)
 {

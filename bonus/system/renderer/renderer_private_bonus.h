@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/23 23:56:42 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/11/06 06:40:29 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/29 12:22:38 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,6 +21,7 @@
 # include "color_bonus.h"
 # include "material_bonus.h"
 # include "ray_bonus.h"
+# include "viewport_bonus.h"
 
 typedef struct s_hit
 {

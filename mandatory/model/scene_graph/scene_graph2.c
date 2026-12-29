@@ -6,13 +6,14 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 12:00:00 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/13 09:37:20 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/29 11:58:17 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <stdbool.h>
 #include <stddef.h>
 
+#include "object.h"
 #include "scene_graph.h"
 #include "dynamic_array.h"
 

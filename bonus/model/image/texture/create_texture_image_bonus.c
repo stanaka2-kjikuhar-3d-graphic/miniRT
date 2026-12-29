@@ -6,17 +6,15 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/01 16:55:11 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/19 17:37:14 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/29 12:22:14 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <stdlib.h>
 #include <stdbool.h>
 
-#include "mlx.h"
 #include "ft_string.h"
 
-#include "window_bonus.h"
 #include "logger_bonus.h"
 
 #include "./texture_private_bonus.h"

@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/06 21:30:03 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/10/18 09:59:18 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/29 11:53:52 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,6 @@
 #include "vector.h"
 #include "primitive.h"
 #include "object.h"
-#include "camera.h"
 #include "camera_space.h"
 
 #include "../object_private.h"

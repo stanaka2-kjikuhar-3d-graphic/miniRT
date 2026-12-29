@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 11:34:59 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/17 06:36:26 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/29 12:22:14 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,8 +20,6 @@
 # include "object_bonus.h"
 # include "light_bonus.h"
 # include "dynamic_array_bonus.h"
-# include "matrix_bonus.h"
-# include "vector_bonus.h"
 
 typedef t_id	t_scene_node_id;
 

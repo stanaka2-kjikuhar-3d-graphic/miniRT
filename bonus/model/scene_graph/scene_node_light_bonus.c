@@ -6,10 +6,11 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 12:00:00 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/19 17:37:14 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/29 12:22:14 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
+#include "light_bonus.h"
 #include "scene_graph_bonus.h"
 
 #include "./scene_graph_private_bonus.h"

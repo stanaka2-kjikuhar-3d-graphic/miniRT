@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/17 07:54:37 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/17 22:34:08 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/29 12:22:14 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,6 @@
 # define DISPATCHER_BONUS_H
 
 # include "event_bonus.h"
-# include "scene_graph_bonus.h"
 # include "light_bonus.h"
 # include "object_bonus.h"
 

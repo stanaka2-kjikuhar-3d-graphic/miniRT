@@ -6,9 +6,11 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/17 03:08:57 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/18 11:36:04 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/29 12:10:10 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
+
+#include <stddef.h>
 
 #include "camera.h"
 #include "camera_space.h"

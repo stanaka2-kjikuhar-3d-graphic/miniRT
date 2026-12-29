@@ -6,13 +6,14 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/24 00:24:54 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/17 04:11:05 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/29 11:59:03 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef VIEWPORT_H
 # define VIEWPORT_H
 
+# include <stddef.h>
 # include <stdint.h>
 # include <stdbool.h>
 

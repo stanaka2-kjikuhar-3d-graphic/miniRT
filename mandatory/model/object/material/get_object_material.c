@@ -6,14 +6,12 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/09 22:10:45 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/12 13:35:34 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/29 11:52:31 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "object.h"
 #include "material.h"
-
-#include "../object_private.h"
 
 t_material const	*get_object_material(t_object_id id)
 {

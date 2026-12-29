@@ -6,15 +6,10 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/21 15:48:08 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/18 07:25:13 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/29 11:47:07 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include <math.h>
-
-#include "ft_math.h"
-
-#include "vector.h"
 #include "camera.h"
 #include "camera_space.h"
 #include "viewport.h"

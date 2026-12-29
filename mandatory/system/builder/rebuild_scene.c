@@ -6,9 +6,11 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/19 16:25:03 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/19 16:25:10 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/29 12:10:38 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
+
+#include <stdbool.h>
 
 #include "camera.h"
 #include "object.h"

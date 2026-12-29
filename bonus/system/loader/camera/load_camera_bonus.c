@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/13 15:32:32 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/17 06:38:19 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/29 12:22:14 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,6 +14,7 @@
 
 #include "camera_bonus.h"
 #include "loader_bonus.h"
+#include "scene_graph_bonus.h"
 
 bool	load_camera(\
 	t_scene_input const *scene_input, t_scene_node_id parent_node_id)

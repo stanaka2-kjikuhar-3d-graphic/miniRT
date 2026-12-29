@@ -6,17 +6,16 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/19 20:31:05 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/19 17:37:14 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/29 12:22:14 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <X11/keysym.h>
+#include <stdbool.h>
 
 #include "render_mode_bonus.h"
 #include "viewport_bonus.h"
 #include "controller_bonus.h"
-
-#include "../controller_private_bonus.h"
 
 static void	switch_render_mode(void);
 static void	switch_phong_mode(void);

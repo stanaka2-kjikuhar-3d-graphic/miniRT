@@ -6,12 +6,14 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/30 16:39:37 by kjikuhar          #+#    #+#             */
-/*   Updated: 2026/11/03 19:26:56 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/29 12:14:29 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef RAYTRACER_PRIVATE_H
 # define RAYTRACER_PRIVATE_H
+
+# include <stdint.h>
 
 # include "ray.h"
 # include "color.h"

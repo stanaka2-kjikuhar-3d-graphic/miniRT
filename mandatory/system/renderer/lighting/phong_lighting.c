@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/24 02:56:58 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/18 23:34:12 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/29 12:13:52 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,6 +17,7 @@
 #include "color.h"
 #include "ray.h"
 #include "light.h"
+#include "vector.h"
 
 #include "./lighting_private.h"
 #include "../renderer_private.h"

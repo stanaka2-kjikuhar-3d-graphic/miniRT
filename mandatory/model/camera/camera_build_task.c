@@ -6,14 +6,11 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/18 09:07:17 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/19 16:48:52 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/29 11:46:57 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <stdbool.h>
-#include <stdlib.h>
-
-#include "ft_lst.h"
 
 static bool		g_camera_build_task;
 

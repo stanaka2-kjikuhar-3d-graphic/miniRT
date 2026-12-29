@@ -6,18 +6,17 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/10 23:10:00 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/17 04:10:40 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/29 12:00:15 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <stdlib.h>
 #include <stdbool.h>
-#include <math.h>
 
-#include "ft_math.h"
 #include "ft_string.h"
-#include "logger.h"
 
+#include "logger.h"
+#include "vector.h"
 #include "config.h"
 #include "viewport.h"
 #include "color.h"

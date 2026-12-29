@@ -6,12 +6,13 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/31 21:06:09 by kjikuhar          #+#    #+#             */
-/*   Updated: 2026/12/19 17:40:50 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/29 12:15:00 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <stdint.h>
 
+#include "color.h"
 #include "vector.h"
 #include "render_mode.h"
 #include "viewport.h"

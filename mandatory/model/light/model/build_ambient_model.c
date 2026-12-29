@@ -6,12 +6,11 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 07:50:31 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/17 05:32:48 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/29 11:50:03 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "light.h"
-#include "color.h"
 
 #include "./light_model_private.h"
 #include "../light_private.h"

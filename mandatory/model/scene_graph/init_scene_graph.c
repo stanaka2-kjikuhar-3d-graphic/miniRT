@@ -6,15 +6,13 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 12:00:00 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/13 12:00:00 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/29 11:58:07 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <stdbool.h>
 
 #include "scene_graph.h"
-
-#include "./scene_graph_private.h"
 
 static t_scene_node_id	g_root_node;
 

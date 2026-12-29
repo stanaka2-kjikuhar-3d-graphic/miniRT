@@ -6,12 +6,14 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/18 06:32:04 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/18 06:32:18 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/29 11:45:15 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "camera.h"
 #include "viewport.h"
+
+#include "vector.h"
 
 #include "../controller_private.h"
 

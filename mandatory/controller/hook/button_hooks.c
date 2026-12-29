@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/19 20:32:03 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/19 16:22:12 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/29 11:46:20 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,6 +14,8 @@
 
 #include "config.h"
 #include "controller.h"
+#include "vector.h"
+#include "window.h"
 
 #include "../controller_private.h"
 

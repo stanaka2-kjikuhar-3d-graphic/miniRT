@@ -6,13 +6,11 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/18 09:08:11 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/19 16:48:52 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/29 11:49:44 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <stdbool.h>
-#include <stdint.h>
-#include <stdlib.h>
 
 #include "dynamic_array.h"
 #include "light.h"

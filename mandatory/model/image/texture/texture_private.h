@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/04 17:01:07 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/19 18:01:32 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/29 11:49:09 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,6 @@
 # include <stddef.h>
 
 # include "texture.h"
-# include "dynamic_array.h"
 
 # include "../image_private.h"
 

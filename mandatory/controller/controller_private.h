@@ -6,17 +6,14 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/18 06:23:09 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/19 16:17:40 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/29 11:45:23 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef CONTROLLER_PRIVATE_H
 # define CONTROLLER_PRIVATE_H
 
-# include <stdbool.h>
-
 # include "vector.h"
-# include "controller.h"
 
 enum e_camera_action
 {

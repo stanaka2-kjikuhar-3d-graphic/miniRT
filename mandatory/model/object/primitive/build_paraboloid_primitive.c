@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/06 21:30:01 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/10/26 22:12:22 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/29 11:53:41 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,6 @@
 #include "primitive.h"
 #include "object.h"
 #include "range.h"
-#include "camera.h"
 #include "camera_space.h"
 
 #include "../object_private.h"

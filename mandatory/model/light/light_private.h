@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/11 19:31:12 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/10/18 09:31:33 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/29 11:49:59 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,6 +15,7 @@
 
 # include <stdbool.h>
 # include <stddef.h>
+# include <stdint.h>
 
 # include "light.h"
 # include "dynamic_array.h"

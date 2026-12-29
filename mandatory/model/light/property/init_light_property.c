@@ -6,12 +6,13 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 23:50:53 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/18 10:28:39 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/29 11:50:32 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
+#include <stdbool.h>
+
 #include "light.h"
-#include "vector.h"
 
 #include "../light_private.h"
 

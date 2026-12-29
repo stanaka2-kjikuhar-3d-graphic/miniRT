@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/12 00:05:37 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/18 10:22:21 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/29 11:52:27 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,6 @@
 # include "material.h"
 # include "primitive.h"
 # include "id.h"
-# include "matrix.h"
 
 typedef t_id	t_object_id;
 

@@ -3,23 +3,20 @@
 /*                                                        :::      ::::::::   */
 /*   load_object.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kjikuhar <kjikuhar@student.42tokyo.jp>     +#+  +:+       +#+        */
+/*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 07:51:16 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/19 15:26:54 by kjikuhar         ###   ########.fr       */
+/*   Updated: 2026/12/29 12:11:53 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <stdbool.h>
 
 #include "object.h"
-#include "material.h"
-#include "vector.h"
 #include "scene_graph.h"
 #include "loader.h"
 
 #include "./loader_object_private.h"
-#include "../loader_private.h"
 
 static bool	set_type_property(enum e_scene_input type, \
 				t_object_id object_id, t_object_property const *property);

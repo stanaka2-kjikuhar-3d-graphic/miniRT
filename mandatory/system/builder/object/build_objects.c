@@ -3,16 +3,17 @@
 /*                                                        :::      ::::::::   */
 /*   build_objects.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kjikuhar <kjikuhar@student.42tokyo.jp>     +#+  +:+       +#+        */
+/*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 01:30:00 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/19 15:34:31 by kjikuhar         ###   ########.fr       */
+/*   Updated: 2026/12/29 12:10:26 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <stdbool.h>
 
 #include "object.h"
+#include "aabb.h"
 
 bool	build_objects(void)
 {

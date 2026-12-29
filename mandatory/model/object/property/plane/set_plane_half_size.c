@@ -6,11 +6,12 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/17 06:41:00 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/17 06:41:00 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/29 11:54:16 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "object.h"
+#include "vector.h"
 
 #include "../../object_private.h"
 
