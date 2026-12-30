@@ -31,7 +31,7 @@ if (prim->type == INFINITE_PLANE || prim->type == UNIT_PLANE)
 local = mat4_transform_point(&(prim->to_local), point);
 if (local.x * local.x + local.y * local.y < EPSILON * EPSILON)
 	return (vec3(1.0f, 0.0f, 0.0f));
-if (uv_type == UV_LOWER_CAP)
+if (is_flip)
 	return (vec3(local.y, -local.x, 0.0f));
 return (vec3(-local.y, local.x, 0.0f));
 ```
@@ -83,7 +83,7 @@ world ではどの形状も `v` が上から下へ流れるが、円錐だけロ
 以前はこのために円盤と円柱だけ `B` を先に求めて `T = N × B` で回す別経路を持っていたが、
 接線を交点から取れば縮退そのものが起きないので、経路は1本で足りる。
 
-`UV_LOWER_CAP` で `u` が反転する分岐がここにあるのも、下キャップの `T` を反転させるためである
+`is_flip == true` で `u` が反転する分岐がここにあるのも、下キャップの `T` を反転させるためである
 （[primitive_uv.md](primitive_uv.md) 2節。`disc_uv` は `u` と `v` の両方を反転するので、
 `T` を反転させれば `B` は外積の側から自動的に反転する）。
 

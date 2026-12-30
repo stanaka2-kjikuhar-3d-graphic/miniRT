@@ -11,13 +11,14 @@
 A ray tracing renderer implemented in C. This project renders 3D scenes described in `.rt` files using the Phong reflection model and supports various geometric primitives and lighting types.
 
 ### Mandatory Features
-- **Phong Lighting Model**: Ambient, diffuse, and specular reflection
+- **Phong Lighting Model**: Ambient and diffuse reflection
 - **Primitives**: Sphere (`sp`), Plane (`pl`), Cylinder (`cy`)
 - **Lights**: Ambient light (`A`), Point light (`L`)
 - **Camera**: Configurable position, direction, and field of view (`C`)
 - **BVH Acceleration**: Bounding Volume Hierarchy for efficient ray-object intersection
 
 ### Bonus Features
+- **Specular Reflection**: Specular highlights to complete the Phong model
 - **Additional Primitives**: Cone (`co`), Hyperboloid (`hb`), Paraboloid (`pb`)
 - **Additional Lights**: Directional light (`dl`), Spotlight (`sl`)
 - **Texture Mapping**: XPM texture support
@@ -30,12 +31,25 @@ A ray tracing renderer implemented in C. This project renders 3D scenes describe
 
 ## Instructions
 
+### Requirements
+
+- Linux (tested on Ubuntu 22.04) or macOS
+- `cc`, `gcc` (used by minilibx) and GNU Make
+- X11 (on macOS, install [XQuartz](https://www.xquartz.org/))
+
+#### minilibx
+
+Download the Linux version of minilibx from the miniRT project page on the 42 intra,
+extract it at the root of this repository, and rename the directory to `minilibx`.
+
+``` bash
+tar -xzf minilibx-linux.tgz
+mv minilibx-linux minilibx
+```
+
 ### Build
 
 ``` bash
-# Install minilibx (required for first build)
-make install
-
 # Build mandatory version
 make
 
@@ -67,8 +81,8 @@ make san
 | `A` / `D` | Move left / right |
 | `↑` / `↓` | Move up / down |
 | `←` / `→` | Move left / right |
-| `M` | Switch render mode |
-| `B` | Switch Phong mode |
+| `M` | Switch render mode (bonus only) |
+| `B` | Switch Phong mode (bonus only) |
 | `I` | Toggle interpolation |
 
 ### Mouse

@@ -6,19 +6,12 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/01 21:52:54 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/06/04 00:38:37 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/29 13:38:36 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef FLOATING_POINT_INTERNAL_H
 # define FLOATING_POINT_INTERNAL_H
-
-// # include <float.h>
-/*
-#include <unicode/utypes.h> is workaround for #include <float.h>
-due to norminette=3.3.55 bug.
-*/
-# include <unicode/utypes.h>
 
 # include <stdint.h>
 # include <stdbool.h>

@@ -1,0 +1,27 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   render_pixel.c                                     :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/10/31 21:06:09 by kjikuhar          #+#    #+#             */
+/*   Updated: 2026/12/29 15:19:52 by stanaka2         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include <stdint.h>
+
+#include "color.h"
+#include "vector.h"
+#include "viewport.h"
+
+#include "./renderer_private.h"
+
+void	render_pixel(t_ivec2 pixel, uint32_t *seed)
+{
+	t_color	color;
+
+	color = phong_pixel(pixel, seed);
+	put_color_viewport(get_buffering_mode(), pixel, color);
+}
