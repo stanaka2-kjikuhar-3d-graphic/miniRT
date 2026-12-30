@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 20:30:00 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/18 10:27:28 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/29 16:04:45 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,7 +33,8 @@ bool	load_light(\
 	set_scene_node_type(scene_node_id, NODE_LIGHT);
 	if (!set_scene_node_relation(parent_node_id, scene_node_id))
 		return (false);
-	set_light(scene_input->type, light_id, &(scene_input->light));
+	if (!set_light(scene_input->type, light_id, &(scene_input->light)))
+		return (false);
 	return (true);
 }
 
@@ -47,12 +48,5 @@ static bool	set_light(\
 	}
 	else if (type == POINT_LIGHT_INPUT)
 		return (init_light_property(light_id, POINT_LIGHT, &(input->property)));
-	else if (type == SPOT_LIGHT_INPUT)
-		return (init_light_property(light_id, SPOT_LIGHT, &(input->property)));
-	else if (type == DIRECTIONAL_LIGHT_INPUT)
-	{
-		return (init_light_property(\
-					light_id, DIRECTIONAL_LIGHT, &(input->property)));
-	}
 	return (false);
 }

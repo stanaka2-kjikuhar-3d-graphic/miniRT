@@ -14,7 +14,7 @@
 #include "viewport_bonus.h"
 #include "vector_bonus.h"
 
-#include "../controller_private_bonus.h"
+#include "../../controller_private_bonus.h"
 
 void	camera_move_action(enum e_camera_action action)
 {

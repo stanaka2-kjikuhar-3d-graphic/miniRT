@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/02 00:01:03 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/29 12:48:42 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/29 16:20:32 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,8 +16,6 @@
 #include <ft_ctype.h>
 
 #include "logger_bonus.h"
-
-#include "../parser_private_bonus.h"
 
 static bool	parse_format(const char *element);
 

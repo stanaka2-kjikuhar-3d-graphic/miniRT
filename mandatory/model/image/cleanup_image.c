@@ -15,6 +15,4 @@
 void	cleanup_image(void)
 {
 	cleanup_window_buffers();
-	cleanup_textures();
-	cleanup_texture_ids();
 }

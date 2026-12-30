@@ -15,7 +15,6 @@
 
 #include "config_bonus.h"
 #include "vector_bonus.h"
-#include "matrix_bonus.h"
 
 /*
 scale near 0  ->  M is singular  ->  mat4_inverse(M) blows up

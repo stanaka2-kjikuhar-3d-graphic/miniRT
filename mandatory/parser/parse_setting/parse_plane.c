@@ -6,15 +6,13 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/10 20:22:24 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/29 12:07:58 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/29 15:10:57 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <stddef.h>
 #include <stdbool.h>
-#include <math.h>
 
-#include "config.h"
 #include "loader.h"
 #include "logger.h"
 
@@ -37,10 +35,6 @@ bool	parse_plane(char const **elements, t_scene_input *input)
 		return (false);
 	}
 	input->type = PLANE_INPUT;
-	init_object_input_defaults(&(input->object));
-	input->object.property.plane.pattern_size = DEFAULT_PATTERN_SIZE;
-	input->object.property.plane.half_size.u = INFINITY;
-	input->object.property.plane.half_size.v = INFINITY;
 	return (parse_plane_required(elements, &(input->object)));
 }
 

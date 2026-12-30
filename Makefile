@@ -115,7 +115,6 @@ INCLUDE_DIRS	:=	mandatory \
 								object \
 								viewport \
 								window \
-								render_mode \
 								scene_graph \
 							) \
 							system \
@@ -214,7 +213,6 @@ SRC_DIRS	+= $(addprefix mandatory/, \
 						image $(addprefix image/, \
 							internal \
 							window_buffer \
-							texture \
 						) \
 						light $(addprefix light/, \
 							model $(addprefix model/, \
@@ -233,21 +231,11 @@ SRC_DIRS	+= $(addprefix mandatory/, \
 							) \
 							property $(addprefix property/, \
 								sphere \
-								plane \
 								cylinder \
-								cone \
-								hyperboloid \
-								paraboloid \
-							) \
-							$(addprefix uv_info/, \
-								uv_checker \
-								uv_layout \
-								uv_pattern \
 							) \
 						) \
 						viewport \
 						window \
-						render_mode \
 						scene_graph \
 					) \
 					parser $(addprefix parser/, \
@@ -472,13 +460,6 @@ SRCS	+=	get_window_buffer_pixel.c \
 			window_buffer.c \
 			create_image.c \
 			resolve_viewport_to_window_buffer.c
-# model/image/texture
-SRCS	+=	create_texture_image.c \
-			get_texture_pixel.c \
-			get_texture_size.c \
-			get_texture_uv_pixel.c \
-			texture_id.c \
-			texture.c
 
 # controller/hook
 SRCS	+=	loop_hook.c \
@@ -578,11 +559,7 @@ SRCS	+=	render_scene.c \
 			get_buffering_mode.c
 # system/renderer/raytracer
 SRCS	+=	phong_pixel.c \
-			calc_ray.c \
-			calc_weights.c \
-			raytrace.c \
-			spawn_ray.c \
-			trace_ray.c
+			calc_ray.c
 # system/renderer/intersection
 SRCS	+=	find_closest_hit.c \
 			is_in_shadow.c
@@ -603,23 +580,13 @@ SRCS	+=	phong_lighting.c
 # system/renderer/lighting/internal
 SRCS	+=	calc_ambient_color.c \
 			calc_diffuse_color.c \
-			calc_specular_color.c \
 			calc_dist_attenuation.c \
-			calc_angle_falloff.c \
 			check_cutoff.c
 # system/renderer/surface
 SRCS	+=	calc_object_normal.c \
-			set_hit_record.c \
-			calc_bump_mapping.c \
-			calc_normal_mapping.c \
-			calc_object_color.c \
-			calc_object_tbn.c \
-			calc_object_uv.c
+			set_hit_record.c
 # system/renderer/surface/internal
-SRCS	+=	calc_primitive_normal.c \
-			adjust_uv_range.c \
-			calc_primitive_tbn.c \
-			calc_primitive_uv.c
+SRCS	+=	calc_primitive_normal.c
 
 # model/camera
 SRCS	+=	camera.c \
@@ -650,16 +617,13 @@ SRCS	+=	light.c \
 # model/light/property
 SRCS	+=	init_light_property.c \
 			set_light_coordinate.c \
-			set_light_dir.c \
 			set_light_brightness.c \
 			set_light_color.c \
 			translate_light.c
 # model/light/model
 SRCS	+=	build_light_model.c \
 			build_ambient_model.c \
-			build_point_model.c \
-			build_directional_model.c \
-			build_spot_model.c
+			build_point_model.c
 # model/light/radiance
 SRCS	+=	set_light_radiance.c
 # model/light/radiance/internal
@@ -685,9 +649,6 @@ SRCS	+=	get_aabb_info.c \
 			build_plane_aabb_info.c \
 			build_cylinder_aabb_info.c \
 			build_disc_aabb_info.c \
-			build_cone_aabb_info.c \
-			build_hyperboloid_aabb_info.c \
-			build_paraboloid_aabb_info.c \
 			build_aabb_info.c
 # model/object/aabb_info/internal
 SRCS	+=	mul_extent.c
@@ -702,9 +663,6 @@ SRCS	+=	get_primitive.c \
 			build_sphere_primitive.c \
 			build_plane_primitive.c \
 			build_cylinder_primitive.c \
-			build_cone_primitive.c \
-			build_hyperboloid_primitive.c \
-			build_paraboloid_primitive.c \
 			build_primitive.c \
 			build_cap_disc_primitive.c
 # model/object/primitive/internal
@@ -718,45 +676,9 @@ SRCS	+=	get_object_property.c \
 			set_object_yaw.c
 # model/object/property/sphere
 SRCS	+=	set_sphere_radius.c
-# model/object/property/plane
-SRCS	+=	set_plane_half_size.c \
-			set_plane_pattern_size.c
 # model/object/property/cylinder
 SRCS	+=	set_cylinder_radius.c \
 			set_cylinder_half_height.c
-# model/object/property/cone
-SRCS	+=	set_cone_radius.c \
-			set_cone_height.c
-# model/object/property/hyperboloid
-SRCS	+=	set_hyperboloid_center_radius.c \
-			set_hyperboloid_cap_radius.c \
-			set_hyperboloid_half_height.c
-# model/object/property/paraboloid
-SRCS	+=	set_paraboloid_quadratic_coefficient.c \
-			set_paraboloid_height.c
-# model/object/uv_info/uv_checker
-SRCS	+=	get_uv_checker.c \
-			build_uv_checker.c
-# model/object/uv_info/uv_layout
-SRCS	+=	get_uv_layout.c \
-			build_cone_uv_layout.c \
-			build_cylinder_uv_layout.c \
-			build_hyperboloid_uv_layout.c \
-			build_paraboloid_uv_layout.c \
-			build_plane_uv_layout.c \
-			build_sphere_uv_layout.c \
-			build_uv_layout.c \
-			build_cylinder_cap_uv_layout.c \
-			build_cone_cap_uv_layout.c \
-			build_hyperboloid_cap_uv_layout.c
-# model/object/uv_info/uv_pattern
-SRCS	+=	get_uv_pattern.c \
-			build_uv_pattern.c \
-			build_plane_uv_pattern.c
-
-# model/render_mode
-SRCS	+=	phong_mode.c \
-			render_mode.c
 
 # model/scene_graph
 SRCS	+=	scene_graph.c \

@@ -10,8 +10,6 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "scene_graph_bonus.h"
-
 #include "./scene_graph_private_bonus.h"
 
 void	cleanup_scene_graph(void)

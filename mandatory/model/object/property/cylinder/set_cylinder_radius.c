@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/17 06:41:00 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/17 06:41:00 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/29 15:16:23 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,6 +20,5 @@ void	set_cylinder_radius(t_object_id id, float radius)
 
 	object = get_mutable_object(id);
 	object->property.cylinder.radius = radius;
-	set_object_dirty_flags(id, DIRTY_OBJECT_PRIMITIVE | DIRTY_OBJECT_AABB \
-							| DIRTY_OBJECT_UV_LAYOUT);
+	set_object_dirty_flags(id, DIRTY_OBJECT_PRIMITIVE | DIRTY_OBJECT_AABB);
 }

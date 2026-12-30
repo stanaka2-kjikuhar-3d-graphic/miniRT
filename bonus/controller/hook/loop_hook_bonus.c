@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/19 20:28:56 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/29 12:48:42 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/29 17:42:55 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,6 +20,7 @@
 #include "renderer_bonus.h"
 #include "window_bonus.h"
 #include "builder_bonus.h"
+#include "controller_bonus.h"
 
 #ifndef DEBUG
 
@@ -27,11 +28,16 @@ static bool	frame_per_second(void);
 
 int	loop_hook(void *param)
 {
-	(void)param;
+	t_window_ctx	*ctx;
+
+	ctx = param;
 	if (frame_per_second())
 	{
 		if (!rebuild_scene() || !render_scene())
+		{
+			ctx->has_error = true;
 			mlx_loop_end(get_mlx_ptr());
+		}
 	}
 	return (0);
 }
@@ -55,9 +61,11 @@ static bool	frame_per_second(void)
 
 int	loop_hook(void *param)
 {
-	(void)param;
-	rebuild_scene();
-	render_scene();
+	t_window_ctx	*ctx;
+
+	ctx = param;
+	if (!rebuild_scene() || !render_scene())
+		ctx->has_error = true;
 	mlx_loop_end(get_mlx_ptr());
 	return (0);
 }

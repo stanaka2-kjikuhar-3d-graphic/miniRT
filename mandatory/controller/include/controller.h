@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/18 06:22:06 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/19 16:04:20 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/29 17:32:52 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,6 @@
 # include <stdbool.h>
 
 # include "vector.h"
-# include "window.h"
 
 typedef struct s_window_state
 {
@@ -26,8 +25,9 @@ typedef struct s_window_state
 
 typedef struct s_window_ctx
 {
-	enum e_window	focus;
-	t_window_state	main;
+	bool			has_error;
+	bool			has_focus;
+	t_window_state	state;
 }	t_window_ctx;
 
 void	setup_mlx_hooks(t_window_ctx *ctx);

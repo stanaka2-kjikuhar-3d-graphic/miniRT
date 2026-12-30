@@ -14,8 +14,6 @@
 #include <stddef.h>
 #include <ft_string.h>
 
-#include "../parse_setting_private_bonus.h"
-
 bool	is_option_id(char const *id, char const *optional_element)
 {
 	size_t	len;

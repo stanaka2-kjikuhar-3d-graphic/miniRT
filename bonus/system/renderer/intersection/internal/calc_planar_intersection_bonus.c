@@ -16,8 +16,6 @@
 #include "ray_bonus.h"
 #include "primitive_bonus.h"
 
-#include "../intersection_private_bonus.h"
-
 float	calc_planar_intersection(t_primitive const *prim, t_ray const *local)
 {
 	float	t;

@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 01:30:00 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/29 12:10:26 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/29 14:41:34 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,9 +24,6 @@ bool	build_objects(void)
 		if (!build_primitive(object_id))
 			return (false);
 		build_aabb_info(object_id);
-		build_uv_pattern(object_id);
-		build_uv_checker(object_id);
-		build_uv_layout(object_id);
 		if (has_bounded_aabb(&(get_aabb_info(object_id)->aabb)))
 			set_in_bvh(object_id);
 		else

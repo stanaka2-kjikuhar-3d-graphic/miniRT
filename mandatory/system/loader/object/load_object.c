@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 07:51:16 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/29 12:11:53 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/29 15:07:07 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,15 +58,6 @@ static bool	set_type_property(enum e_scene_input type, \
 		return (init_object_property(object_id, PROPERTY_PLANE, property));
 	else if (type == CYLINDER_INPUT)
 		return (init_object_property(object_id, PROPERTY_CYLINDER, property));
-	else if (type == CONE_INPUT)
-		return (init_object_property(object_id, PROPERTY_CONE, property));
-	else if (type == HYPERBOLOID_INPUT)
-	{
-		return (init_object_property(\
-					object_id, PROPERTY_HYPERBOLOID, property));
-	}
-	else if (type == PARABOLOID_INPUT)
-		return (init_object_property(object_id, PROPERTY_PARABOLOID, property));
 	return (false);
 }
 
@@ -78,18 +69,6 @@ static bool	load_part_object(enum e_scene_input type, \
 		return (load_cap_disc(PROPERTY_CYLINDER_UPPER_CAP, \
 					parent_object_id, parent_node_id) \
 			&& load_cap_disc(PROPERTY_CYLINDER_LOWER_CAP, \
-					parent_object_id, parent_node_id));
-	}
-	else if (type == CONE_INPUT)
-	{
-		return (load_cap_disc(PROPERTY_CONE_CAP, \
-					parent_object_id, parent_node_id));
-	}
-	else if (type == HYPERBOLOID_INPUT)
-	{
-		return (load_cap_disc(PROPERTY_HYPERBOLOID_UPPER_CAP, \
-					parent_object_id, parent_node_id) \
-			&& load_cap_disc(PROPERTY_HYPERBOLOID_LOWER_CAP, \
 					parent_object_id, parent_node_id));
 	}
 	else

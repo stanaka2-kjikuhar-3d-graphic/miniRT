@@ -17,8 +17,6 @@
 
 void	build_ambient_model(t_light_id id);
 void	build_point_model(t_light_id id);
-void	build_directional_model(t_light_id id);
-void	build_spot_model(t_light_id id);
 void	set_light_radiance(t_light_id id);
 void	set_dist_attenuation(t_light_id id, float range);
 

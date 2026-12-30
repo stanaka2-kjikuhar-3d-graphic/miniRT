@@ -18,7 +18,6 @@
 #include "vector_bonus.h"
 #include "render_mode_bonus.h"
 
-#include "../lighting_private_bonus.h"
 #include "../../renderer_private_bonus.h"
 
 static float	calc_specular_dot(\

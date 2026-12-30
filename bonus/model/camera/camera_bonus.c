@@ -12,8 +12,6 @@
 
 #include "camera_bonus.h"
 
-#include "./camera_private_bonus.h"
-
 static t_camera	g_camera;
 
 t_camera const	*get_camera(void)

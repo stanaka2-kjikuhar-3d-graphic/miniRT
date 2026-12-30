@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/07 22:31:47 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/29 11:51:21 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/29 15:05:58 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,36 +50,14 @@ static t_vec3	get_cap_coordinate(t_object_property const *property)
 		return (vec3_add(property->coordinate, \
 			vec3_scale(-1.0f * property->cylinder.half_height, property->dir)));
 	}
-	else if (property->type == PROPERTY_CYLINDER_UPPER_CAP)
-	{
-		return (vec3_add(property->coordinate, \
-			vec3_scale(property->cylinder.half_height, property->dir)));
-	}
-	else if (property->type == PROPERTY_CONE_CAP)
-	{
-		return (property->coordinate);
-	}
-	else if (property->type == PROPERTY_HYPERBOLOID_LOWER_CAP)
-	{
-		return (vec3_add(property->coordinate, vec3_scale(\
-			-1.0f * property->hyperboloid.half_height, property->dir)));
-	}
 	else
 	{
 		return (vec3_add(property->coordinate, \
-			vec3_scale(property->hyperboloid.half_height, property->dir)));
+			vec3_scale(property->cylinder.half_height, property->dir)));
 	}
 }
 
 static float	get_cap_radius(t_object_property const *property)
 {
-	if (property->type == PROPERTY_CYLINDER_LOWER_CAP \
-		|| property->type == PROPERTY_CYLINDER_UPPER_CAP)
-	{
-		return (property->cylinder.radius);
-	}
-	else if (property->type == PROPERTY_CONE_CAP)
-		return (property->cone.radius);
-	else
-		return (property->hyperboloid.cap_radius);
+	return (property->cylinder.radius);
 }

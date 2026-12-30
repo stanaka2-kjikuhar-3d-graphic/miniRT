@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/18 09:06:08 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/29 11:52:47 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/29 14:31:31 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,7 +28,7 @@ bool	pop_object_build_task(t_object_id *object_id)
 {
 	if (g_object_build_tasks.used == 0)
 		return (false);
-	--g_object_build_tasks.used;
+	--(g_object_build_tasks.used);
 	*object_id = *(t_object_id *)access_dynamic_array(\
 					&g_object_build_tasks, g_object_build_tasks.used);
 	return (true);

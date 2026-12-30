@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/22 16:31:08 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/29 12:48:42 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/29 17:27:03 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,7 @@
 
 void	setup_mlx_hooks(t_window_ctx *ctx)
 {
-	mlx_loop_hook(get_mlx_ptr(), loop_hook, NULL);
+	mlx_loop_hook(get_mlx_ptr(), loop_hook, ctx);
 	mlx_expose_hook(get_win_ptr(MAIN_WINDOW), expose_hook, NULL);
 	mlx_hook(get_win_ptr(MAIN_WINDOW), ClientMessage, NoEventMask, \
 								mlx_loop_end, get_mlx_ptr());

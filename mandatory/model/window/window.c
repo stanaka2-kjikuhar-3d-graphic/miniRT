@@ -17,8 +17,6 @@
 #include "logger.h"
 #include "window.h"
 
-#include "./window_private.h"
-
 static void	*g_win_ptrs[WINDOW_COUNT];
 
 void	*get_win_ptr(enum e_window id)

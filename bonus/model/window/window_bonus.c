@@ -17,8 +17,6 @@
 #include "logger_bonus.h"
 #include "window_bonus.h"
 
-#include "./window_private_bonus.h"
-
 static void	*g_win_ptrs[WINDOW_COUNT];
 
 void	*get_win_ptr(enum e_window id)

@@ -15,7 +15,6 @@
 #include <ft_string.h>
 
 #include "logger_bonus.h"
-#include "vector_bonus.h"
 #include "config_bonus.h"
 #include "viewport_bonus.h"
 #include "color_bonus.h"
