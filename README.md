@@ -30,12 +30,25 @@ A ray tracing renderer implemented in C. This project renders 3D scenes describe
 
 ## Instructions
 
+### Requirements
+
+- Linux (tested on Ubuntu 22.04) or macOS
+- `cc`, `gcc` (used by minilibx) and GNU Make
+- X11 (on macOS, install [XQuartz](https://www.xquartz.org/))
+
+#### minilibx
+
+Download the Linux version of minilibx from the miniRT project page on the 42 intra,
+extract it at the root of this repository, and rename the directory to `minilibx`.
+
+``` bash
+tar -xzf minilibx-linux.tgz
+mv minilibx-linux minilibx
+```
+
 ### Build
 
 ``` bash
-# Install minilibx (required for first build)
-make install
-
 # Build mandatory version
 make
 

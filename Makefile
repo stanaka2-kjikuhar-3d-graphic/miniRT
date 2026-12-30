@@ -6,7 +6,7 @@
 #    By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/05/14 13:25:37 by kjikuhar          #+#    #+#              #
-#    Updated: 2026/12/29 13:12:33 by stanaka2         ###   ########.fr        #
+#    Updated: 2026/12/30 16:36:40 by stanaka2         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -29,7 +29,7 @@ endif
 #       Phony Targets        #
 # -------------------------- #
 
-.PHONY: all bonus clean fclean re install uninstall norm san debug test unit help
+.PHONY: all bonus clean fclean re norm san debug test unit help
 
 # -------------------------- #
 #         Extra Flags        #
@@ -75,8 +75,6 @@ help:
 	@printf "$(GREEN)clean$(DEF_COLOR)      Remove object files, dependency files\n"
 	@printf "$(GREEN)fclean$(DEF_COLOR)     Remove all generated files and directories\n"
 	@printf "$(GREEN)re$(DEF_COLOR)         Rebuild with fclean and all\n"
-	@printf "$(BLUE)install$(DEF_COLOR)    Install minilibx\n"
-	@printf "$(BLUE)uninstall$(DEF_COLOR)  Remove minilibx\n"
 	@printf "$(YELLOW)san$(DEF_COLOR)        Build with -g -fsanitize=address,undefined\n"
 	@printf "$(YELLOW)debug$(DEF_COLOR)      Build with -g debug symbols\n"
 	@printf "$(YELLOW)norm$(DEF_COLOR)       Run norminette\n"
@@ -1399,17 +1397,9 @@ override LDLIBS		+= -lft
 
 LIBMLX_DIR	:= minilibx
 
-install:
-	@$(MAKE) uninstall
+$(LIBMLX_DIR):
 	@git clone https://github.com/42Paris/minilibx-linux.git $(LIBMLX_DIR)
 	@printf "[miniRT] $(GREEN)Install Complete:$(DEF_COLOR) $(LIBMLX_DIR)\n"
-
-uninstall:
-	@$(RM) -r $(LIBMLX_DIR)
-	@printf "[miniRT] $(GREEN)Remove Complete:$(DEF_COLOR) $(LIBMLX_DIR)\n"
-
-$(LIBMLX_DIR):
-	@$(MAKE) install
 
 LIBMLX		:= $(LIBMLX_DIR)/libmlx.a
 
