@@ -6,7 +6,7 @@
 #    By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/05/14 13:25:37 by kjikuhar          #+#    #+#              #
-#    Updated: 2026/12/30 16:36:40 by stanaka2         ###   ########.fr        #
+#    Updated: 2026/12/30 18:22:55 by stanaka2         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -1210,7 +1210,8 @@ SRCS	+=	vec3_bonus.c \
 			vec3_cross_bonus.c \
 			vec3_length_bonus.c \
 			vec3_normalize_bonus.c \
-			vec3_rotate_bonus.c
+			vec3_rotate_bonus.c \
+			vec3_safe_normalize_bonus.c
 
 # types/vector/vec4
 SRCS	+=	vec4_bonus.c \

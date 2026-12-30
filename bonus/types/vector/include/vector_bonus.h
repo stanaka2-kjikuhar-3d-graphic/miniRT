@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/09 16:33:20 by stanaka2          #+#    #+#             */
-/*   Updated: 2026/12/13 11:09:46 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/30 17:54:56 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -142,6 +142,7 @@ t_vec3	vec3_rotate(t_vec3 v, t_vec3 axis, float degree);
 t_vec3	vec3_scale(float t, t_vec3 v);
 t_vec3	vec3_sub(t_vec3 a, t_vec3 b);
 t_vec3	vec3(float x, float y, float z);
+t_vec3	vec3_safe_normalize(t_vec3 v);
 
 float	vec4_dot(t_vec4 a, t_vec4 b);
 t_vec4	vec4_from_point(t_vec3 v);

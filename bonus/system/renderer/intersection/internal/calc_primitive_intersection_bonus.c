@@ -6,7 +6,7 @@
 /*   By: stanaka2 <stanaka2@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/07 02:04:11 by kjikuhar          #+#    #+#             */
-/*   Updated: 2026/12/29 16:03:08 by stanaka2         ###   ########.fr       */
+/*   Updated: 2026/12/30 18:09:44 by stanaka2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,9 +33,9 @@ float	calc_primitive_intersection(\
 	else
 	{
 		len = vec3_length(local.dir);
-		if (len == 0.0f)
+		if (local.dir.x == 0.0f && local.dir.y == 0.0f && local.dir.z == 0.0f)
 			return (NAN);
-		local.dir = vec3_div(len, local.dir);
+		local.dir = vec3_safe_normalize(local.dir);
 		return (calc_quadric_intersection(prim, &local) / len);
 	}
 }
